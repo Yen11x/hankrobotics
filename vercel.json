@@ -16,6 +16,11 @@
       "source": "/hank-ai",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/services/commercial-roof-cleaning",
+      "destination": "/services/commercial-roof-cleaning-near-me",
+      "permanent": true
     }
   ],
   "functions": {

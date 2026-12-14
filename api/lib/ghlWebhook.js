@@ -43,7 +43,7 @@ function buildQuotePayload(s = {}) {
     text_updates: !!s.text_updates,
     estimate_low: low,
     estimate_high: high,
-    estimate_range: low != null && high != null ? `${money(low)} - ${money(high)}` : '',
+    estimate_range: low != null && high != null ? (low === high ? money(low) : `${money(low)} - ${money(high)}`) : '',
     page_url: s.page_url || '',
     submission_id: s.submission_id ?? '',
     submitted_at: s.submitted_at || new Date().toISOString(),

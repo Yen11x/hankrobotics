@@ -1,0 +1,15 @@
+{
+  "name": "hank-whatsapp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted WhatsApp bridge: receives lead webhooks from the website and sends WhatsApp notifications to the team. Runs on a DigitalOcean droplet.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.7.9",
+    "express": "^4.19.2",
+    "pino": "^9.3.2",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

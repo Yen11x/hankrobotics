@@ -357,6 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Facade and roof: flat per-sq-ft range, all heights, materials and conditions
+const FLAT_RATE_LOW = 0.21;
+const FLAT_RATE_HIGH = 0.25;
+
 // Pricing Calculation for Window Cleaning
 function calculateEstimate() {
   const floors = parseInt(document.getElementById('floors-input').value) || 1;
@@ -376,20 +380,9 @@ function calculateEstimate() {
     basePrice = sqft * pricePerSqft;
   }
 
-  // Multipliers
-  const multipliers = {
-    '6months': 0.9,
-    '1year': 1.0,
-    '2years': 1.1,
-    '4years': 1.2,
-    'not_sure': 1.1
-  };
-  
-  const multiplier = multipliers[lastCleaned] || 1.1;
-  const finalBasePrice = basePrice * multiplier;
-
-  const lowEstimate = finalBasePrice * 0.9;
-  const highEstimate = finalBasePrice * 1.25;
+  // Simplified pricing (Dec 2026): one price, no multipliers or range
+  const lowEstimate = basePrice;
+  const highEstimate = basePrice;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -397,7 +390,7 @@ function calculateEstimate() {
     maximumFractionDigits: 0
   });
 
-  document.getElementById('price-range').innerText = `${formatter.format(lowEstimate)} – ${formatter.format(highEstimate)}`;
+  document.getElementById('price-range').innerText = formatter.format(basePrice);
   
   // Store submission in Supabase
   storeToolSubmission('window', {
@@ -441,26 +434,9 @@ function calculateFacadeEstimate() {
     sqft = sizes[sizeType] || 0;
   }
 
-  let rate = 0.20; // 1-4 floors
-  if (floors >= 5 && floors <= 10) rate = 0.30;
-  else if (floors > 10) rate = 0.30;
-
-  let basePrice = sqft * rate;
-
-  // Multipliers
-  const multipliers = {
-    '6months': 0.9,
-    '1year': 1.0,
-    '2years': 1.1,
-    '4years': 1.2,
-    'not_sure': 1.1
-  };
-  
-  const multiplier = multipliers[lastCleaned] || 1.1;
-  const finalBasePrice = basePrice * multiplier;
-
-  const lowEstimate = finalBasePrice * 0.9;
-  const highEstimate = finalBasePrice * 1.3;
+  // Simplified pricing (Dec 2026): one rate for every building height, no multipliers
+  const lowEstimate = sqft * FLAT_RATE_LOW;
+  const highEstimate = sqft * FLAT_RATE_HIGH;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -514,33 +490,9 @@ function calculateRoofEstimate() {
     sqft = sizes[sizeType] || 0;
   }
 
-  // Base Rate (per sq ft)
-  let rate = 0.35; // Asphalt residential
-  if (material === 'tile') rate = 0.55;
-  if (material === 'metal') rate = 0.45;
-  if (material === 'tpo') rate = 0.30;
-  
-  // Pitch Multiplier
-  const pitchMultipliers = {
-    'flat': 0.9,
-    'low': 1.0,
-    'medium': 1.15,
-    'steep': 1.4
-  };
-  
-  // Condition Multiplier
-  const conditionMultipliers = {
-    'dirt': 1.0,
-    'moss': 1.25,
-    'stains': 1.3,
-    'maintenance': 0.9
-  };
-
-  let basePrice = sqft * rate;
-  const finalBasePrice = basePrice * (pitchMultipliers[pitch] || 1) * (conditionMultipliers[condition] || 1);
-
-  const lowEstimate = finalBasePrice * 0.9;
-  const highEstimate = finalBasePrice * 1.3;
+  // Simplified pricing (Dec 2026): one rate for every material, pitch and condition
+  const lowEstimate = sqft * FLAT_RATE_LOW;
+  const highEstimate = sqft * FLAT_RATE_HIGH;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
