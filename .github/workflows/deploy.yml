@@ -2,13 +2,14 @@ name: Deploy to Vercel
 
 # main    -> production (www.hankrobotics.com)
 # staging -> preview deployment, also aliased to a stable staging URL
+# edit/** -> preview deployment (site editor change branches)
 #
 # Needs one repository secret: VERCEL_TOKEN (Vercel account token with
 # access to the haibots-projects team). Org and project ids are not secret.
 
 on:
   push:
-    branches: [main, staging]
+    branches: [main, staging, 'edit/**']
   workflow_dispatch:
 
 concurrency:
@@ -51,8 +52,8 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
-      - name: Deploy preview (staging)
-        if: github.ref == 'refs/heads/staging'
+      - name: Deploy preview (staging and edit/* branches)
+        if: github.ref != 'refs/heads/main'
         id: preview
         run: |
           url=$(vercel deploy --yes --token="$VERCEL_TOKEN" 2>deploy.err) || { cat deploy.err; exit 1; }

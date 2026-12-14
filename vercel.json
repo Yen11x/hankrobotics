@@ -22,5 +22,13 @@
       "destination": "/services/commercial-roof-cleaning-near-me",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/site-editor/message.js": {
+      "maxDuration": 300
+    },
+    "api/site-editor/approve.js": {
+      "maxDuration": 60
+    }
+  }
 }
