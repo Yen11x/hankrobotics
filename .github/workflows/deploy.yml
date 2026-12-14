@@ -1,0 +1,75 @@
+name: Deploy to Vercel
+
+# main    -> production (www.hankrobotics.com)
+# staging -> preview deployment, also aliased to a stable staging URL
+#
+# Needs one repository secret: VERCEL_TOKEN (Vercel account token with
+# access to the haibots-projects team). Org and project ids are not secret.
+
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_oSWyOyp66blhBWFRQHEzt12s
+  VERCEL_PROJECT_ID: prj_39gg0QVdCTQwUTSAP9b9YzbhLaV4
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy production (main)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN" 2>deploy.err) || { cat deploy.err; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Production deployed"
+            echo ""
+            echo "- Deployment: $url"
+            echo "- Live: https://www.hankrobotics.com"
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy preview (staging)
+        if: github.ref == 'refs/heads/staging'
+        id: preview
+        run: |
+          url=$(vercel deploy --yes --token="$VERCEL_TOKEN" 2>deploy.err) || { cat deploy.err; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Staging preview deployed"
+            echo ""
+            echo "- Preview: $url"
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Alias preview to stable staging URL
+        if: github.ref == 'refs/heads/staging'
+        continue-on-error: true
+        run: |
+          vercel alias set "${{ steps.preview.outputs.url }}" hankrobotics-staging.vercel.app --token="$VERCEL_TOKEN" --scope haibots-projects
+          echo "- Stable: https://hankrobotics-staging.vercel.app" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
