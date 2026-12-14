@@ -80,7 +80,7 @@ function parseMarkdown(content) {
 }
 
 // Middleware
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: '6mb' }));
 // Retired page: send old links home (mirrors the redirect in vercel.json)
 app.get(['/hank-ai', '/hank-ai.html'], (req, res) => res.redirect(301, '/'));
 
