@@ -357,18 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Rates match the published prices on the service, location and home pages
-// (Dec 2026): roof from $0.21 per sq ft, windows $5 to $15 per window,
-// facade $0.30 to $0.65 per sq ft. Keep these in sync with the page copy.
-const ROOF_RATE_LOW = 0.21;
-const ROOF_RATE_HIGH = 0.25;
-const FACADE_RATE_LOW = 0.30;
-const FACADE_RATE_HIGH = 0.65;
-const WINDOW_RATE_LOW = 5;     // per window, low-rise
-const WINDOW_RATE_MID = 10;    // per window, boundary between low-rise and high-rise
-const WINDOW_RATE_HIGH = 15;   // per window, high-rise
-const GLASS_SQFT_PER_WINDOW = 15; // average pane used to convert glass area to a window count
-
 // Pricing Calculation for Window Cleaning
 function calculateEstimate() {
   const floors = parseInt(document.getElementById('floors-input').value) || 1;
@@ -378,20 +366,30 @@ function calculateEstimate() {
   let basePrice = 0;
   const isHighRise = floors >= 5;
 
-  // $5 to $15 per window overall: low-rise buildings price at $5 to $10,
-  // buildings of five floors or more at $10 to $15.
-  let windowCount = 0;
   if (method === 'count') {
-    windowCount = parseInt(document.getElementById('window-count-input').value) || 0;
+    const windowCount = parseInt(document.getElementById('window-count-input').value) || 0;
+    const pricePerWindow = isHighRise ? 20 : 10;
+    basePrice = windowCount * pricePerWindow;
   } else if (method === 'sqft') {
     const sqft = parseInt(document.getElementById('sqft-input').value) || 0;
-    windowCount = Math.ceil(sqft / GLASS_SQFT_PER_WINDOW);
+    const pricePerSqft = isHighRise ? 0.30 : 0.15;
+    basePrice = sqft * pricePerSqft;
   }
-  const rateLow = isHighRise ? WINDOW_RATE_MID : WINDOW_RATE_LOW;
-  const rateHigh = isHighRise ? WINDOW_RATE_HIGH : WINDOW_RATE_MID;
-  const lowEstimate = windowCount * rateLow;
-  const highEstimate = windowCount * rateHigh;
-  basePrice = lowEstimate;
+
+  // Multipliers
+  const multipliers = {
+    '6months': 0.9,
+    '1year': 1.0,
+    '2years': 1.1,
+    '4years': 1.2,
+    'not_sure': 1.1
+  };
+  
+  const multiplier = multipliers[lastCleaned] || 1.1;
+  const finalBasePrice = basePrice * multiplier;
+
+  const lowEstimate = finalBasePrice * 0.9;
+  const highEstimate = finalBasePrice * 1.25;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -443,9 +441,26 @@ function calculateFacadeEstimate() {
     sqft = sizes[sizeType] || 0;
   }
 
-  // Simplified pricing (Dec 2026): one rate for every building height, no multipliers
-  const lowEstimate = sqft * FACADE_RATE_LOW;
-  const highEstimate = sqft * FACADE_RATE_HIGH;
+  let rate = 0.20; // 1-4 floors
+  if (floors >= 5 && floors <= 10) rate = 0.30;
+  else if (floors > 10) rate = 0.30;
+
+  let basePrice = sqft * rate;
+
+  // Multipliers
+  const multipliers = {
+    '6months': 0.9,
+    '1year': 1.0,
+    '2years': 1.1,
+    '4years': 1.2,
+    'not_sure': 1.1
+  };
+  
+  const multiplier = multipliers[lastCleaned] || 1.1;
+  const finalBasePrice = basePrice * multiplier;
+
+  const lowEstimate = finalBasePrice * 0.9;
+  const highEstimate = finalBasePrice * 1.3;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -499,9 +514,33 @@ function calculateRoofEstimate() {
     sqft = sizes[sizeType] || 0;
   }
 
-  // Simplified pricing (Dec 2026): one rate for every material, pitch and condition
-  const lowEstimate = sqft * ROOF_RATE_LOW;
-  const highEstimate = sqft * ROOF_RATE_HIGH;
+  // Base Rate (per sq ft)
+  let rate = 0.35; // Asphalt residential
+  if (material === 'tile') rate = 0.55;
+  if (material === 'metal') rate = 0.45;
+  if (material === 'tpo') rate = 0.30;
+  
+  // Pitch Multiplier
+  const pitchMultipliers = {
+    'flat': 0.9,
+    'low': 1.0,
+    'medium': 1.15,
+    'steep': 1.4
+  };
+  
+  // Condition Multiplier
+  const conditionMultipliers = {
+    'dirt': 1.0,
+    'moss': 1.25,
+    'stains': 1.3,
+    'maintenance': 0.9
+  };
+
+  let basePrice = sqft * rate;
+  const finalBasePrice = basePrice * (pitchMultipliers[pitch] || 1) * (conditionMultipliers[condition] || 1);
+
+  const lowEstimate = finalBasePrice * 0.9;
+  const highEstimate = finalBasePrice * 1.3;
 
   const formatter = new Intl.NumberFormat('en-US', {
     style: 'currency',

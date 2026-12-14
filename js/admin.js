@@ -849,15 +849,6 @@ function handleImagePreview(event) {
   }
 }
 
-// Single price when low and high match (windows), otherwise a range
-function formatEstimate(item) {
-  const low = Number(item.low_estimate || 0);
-  const high = Number(item.high_estimate || 0);
-  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  return low === high ? fmt(low) : `${fmt(low)} - ${fmt(high)}`;
-}
-
-
 function handleImageSourceChange(event) {
   const fileInputEl = document.getElementById('blog-image-file');
   if (!fileInputEl) return;
@@ -1113,7 +1104,7 @@ async function loadToolSubmissions() {
       const dateObj = new Date(item.created_at);
       const formattedDate = dateObj.toLocaleDateString('en-US');
       const name = `${item.first_name || ''} ${item.last_name || ''}`.trim() || '-';
-      const estimate = formatEstimate(item);
+      const estimate = `$${item.low_estimate || 0} - $${item.high_estimate || 0}`;
       
       let details = `Floors: ${item.floors || '-'}<br>`;
       if (item.type === 'window') {
@@ -1167,7 +1158,7 @@ async function exportToolSubmissions() {
     const processedSubmissions = submissions.map(item => ({
       ...item,
       full_name: `${item.first_name || ''} ${item.last_name || ''}`.trim(),
-      estimate: formatEstimate(item),
+      estimate: `$${item.low_estimate || 0} - $${item.high_estimate || 0}`,
       details: `Floors: ${item.floors || '-'}, ${item.type === 'window' ? 'Method: ' + (item.estimate_method || '-') : 'Surface: ' + (item.surface_type || '-')}`
     }));
 
