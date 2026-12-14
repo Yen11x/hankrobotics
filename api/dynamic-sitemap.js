@@ -200,7 +200,9 @@ module.exports = async (req, res) => {
       '/locations/hialeah',
       '/locations/miami-lakes',
       '/locations/miami-springs',
-      '/locations/north-miami'
+      '/locations/north-miami',
+      '/locations/pinecrest',
+      '/locations/south-miami'
     ];
 
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';

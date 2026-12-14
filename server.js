@@ -83,6 +83,8 @@ function parseMarkdown(content) {
 app.use(bodyParser.json());
 // Retired page: send old links home (mirrors the redirect in vercel.json)
 app.get(['/hank-ai', '/hank-ai.html'], (req, res) => res.redirect(301, '/'));
+// Doc URL for the commercial roof page: alias to the existing page (mirrors vercel.json)
+app.get(['/services/commercial-roof-cleaning', '/services/commercial-roof-cleaning.html'], (req, res) => res.redirect(301, '/services/commercial-roof-cleaning-near-me'));
 
 app.use(express.static(path.join(__dirname, '/')));
 
