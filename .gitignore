@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+.vercel/
+.DS_Store
+*.log
+MISSING.txt
+.vercel
+*.py
+*.sql
+AGENTS.md
+.claude/
+--full-page
+downloaded-document.*
+all_html_files.txt

@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog-detail"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/dynamic-sitemap"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/hank-ai",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

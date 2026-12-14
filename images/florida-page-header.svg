@@ -1,0 +1,36 @@
+<svg width="1440" height="721" viewBox="0 0 1440 721" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <filter id="text-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="4" in="SourceAlpha" result="offset" />
+      <feGaussianBlur stdDeviation="3" in="offset" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0" in="blur" result="shadow" />
+      <feBlend mode="normal" in="SourceGraphic" in2="shadow" result="blend" />
+    </filter>
+  </defs>
+
+  <!-- Background Image Filling the section -->
+  <image width="1440" height="721" preserveAspectRatio="xMidYMid slice" href="/images/image%20256@2x.png" xlink:href="/images/image%20256@2x.png"/>
+  
+  <!-- Overlay to darken image for text readability -->
+  <rect width="1440" height="721" fill="black" fill-opacity="0.4"/>
+
+  <!-- Symmetrized bottom curve transitioning to black -->
+  <path d="M0 408C360 680 1080 680 1440 408V721H0V408Z" fill="#000000"/>
+
+  <g filter="url(#text-shadow)">
+    <!-- Main Heading -->
+    <text x="50%" y="280" text-anchor="middle" fill="white" style="font-family: 'Libre Franklin', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -1.28px;">Best Drone Window &amp;</text>
+    <text x="50%" y="350" text-anchor="middle" fill="white" style="font-family: 'Libre Franklin', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -1.28px;">Facade Cleaning In <tspan fill="#E5F937">Florida</tspan></text>
+    
+    <!-- Subheading -->
+    <text x="50%" y="420" text-anchor="middle" fill="white" style="font-family: 'Libre Franklin', sans-serif; font-size: 18px; font-weight: 500;">At Hank Robotics, we deliver precision drone facade and window cleaning across Florida — from Miami's</text>
+    <text x="50%" y="445" text-anchor="middle" fill="white" style="font-family: 'Libre Franklin', sans-serif; font-size: 18px; font-weight: 500;">iconic luxury high-rises and Aventura's resort-style towers to Doral's corporate parks and the coastal</text>
+    <text x="50%" y="470" text-anchor="middle" fill="white" style="font-family: 'Libre Franklin', sans-serif; font-size: 18px; font-weight: 500;">communities of Key Biscayne and Toms River. No scaffolding. No chemicals. Just exceptional results.</text>
+  </g>
+
+  <!-- Button -->
+  <a xlink:href="/contact">
+    <rect x="579" y="525" width="282" height="54" rx="4" fill="#E2F830"/>
+    <text x="720" y="558" text-anchor="middle" fill="#101100" style="font-family: 'Libre Franklin', sans-serif; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.54px;">Schedule Site Assessment</text>
+  </a>
+</svg>

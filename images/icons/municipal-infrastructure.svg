@@ -1,0 +1,33 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Main building base -->
+  <rect x="14" y="32" width="36" height="20" fill="none" stroke="#2c2c00" stroke-width="1.5"/>
+  
+  <!-- Center section/columns -->
+  <line x1="28" y1="32" x2="28" y2="52" stroke="#2c2c00" stroke-width="1"/>
+  <line x1="36" y1="32" x2="36" y2="52" stroke="#2c2c00" stroke-width="1"/>
+  
+  <!-- Windows -->
+  <rect x="18" y="36" width="3" height="3" fill="#2c2c00"/>
+  <rect x="24" y="36" width="3" height="3" fill="#2c2c00"/>
+  <rect x="37" y="36" width="3" height="3" fill="#2c2c00"/>
+  <rect x="43" y="36" width="3" height="3" fill="#2c2c00"/>
+  
+  <rect x="18" y="44" width="3" height="3" fill="#2c2c00"/>
+  <rect x="24" y="44" width="3" height="3" fill="#2c2c00"/>
+  <rect x="37" y="44" width="3" height="3" fill="#2c2c00"/>
+  <rect x="43" y="44" width="3" height="3" fill="#2c2c00"/>
+  
+  <!-- Dome -->
+  <path d="M 20 32 Q 20 16 32 12 Q 44 16 44 32" fill="none" stroke="#2c2c00" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Dome details -->
+  <circle cx="32" cy="20" r="2" fill="none" stroke="#2c2c00" stroke-width="1"/>
+  <path d="M 30 18 L 32 14 L 34 18" fill="none" stroke="#2c2c00" stroke-width="1" stroke-linecap="round"/>
+  
+  <!-- Flag on dome top -->
+  <line x1="32" y1="14" x2="32" y2="10" stroke="#2c2c00" stroke-width="1.5"/>
+  <path d="M 32 10 L 38 12 L 32 14 Z" fill="#2c2c00"/>
+  
+  <!-- Dome dome lines for structure -->
+  <path d="M 24 26 Q 32 20 40 26" fill="none" stroke="#2c2c00" stroke-width="1" opacity="0.6"/>
+</svg>

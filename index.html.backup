@@ -1,0 +1,2291 @@
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Oct 21 2025 22:57:21 GMT+0000 (Coordinated Universal Time)  -->
+<html data-wf-page="688cca40da41a37b7554f7ef" data-wf-site="688cca40da41a37b7554f7ae" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Florida's Leading Robotic Drone Cleaning Services | Hank Robotics</title>
+  <meta content="Safer, faster robotic and drone cleaning for high-rises and commercial buildings in South Florida. Zero scaffolding, fully insured, zero-risk solutions for Miami, Fort Lauderdale, Palm Beach & beyond." name="description">
+  <meta content="Florida's Leading Robotic Drone Cleaning Services | Hank Robotics" property="og:title">
+  <meta content="Safer, faster robotic and drone cleaning for high-rises and commercial buildings in South Florida. Zero scaffolding, fully insured, zero-risk solutions for Miami, Fort Lauderdale, Palm Beach & beyond." property="og:description">
+  <meta content="Florida's Leading Robotic Drone Cleaning Services | Hank Robotics" property="twitter:title">
+  <meta content="Safer, faster robotic and drone cleaning for high-rises and commercial buildings in South Florida. Zero scaffolding, fully insured, zero-risk solutions for Miami, Fort Lauderdale, Palm Beach & beyond." property="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link rel="canonical" href="https://www.hankrobotics.com/">
+  <meta content="googlefc88c2b1dff7a3ed.html" name="google-site-verification">
+  <meta content="Webflow" name="generator">
+  <style>
+/*! normalize.css v3.0.3 | MIT License | github.com/necolas/normalize.css */
+html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}article,aside,details,figcaption,figure,footer,header,hgroup,main,menu,nav,section,summary{display:block}audio,canvas,progress,video{display:inline-block;vertical-align:baseline}audio:not([controls]){display:none;height:0}[hidden],template{display:none}a{background-color:transparent}a:active,a:hover{outline:0}abbr[title]{border-bottom:1px dotted}b,strong{font-weight:bold}dfn{font-style:italic}h1{font-size:2em;margin:.67em 0}mark{background:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sup{top:-.5em}sub{bottom:-.25em}img{border:0}svg:not(:root){overflow:hidden}figure{margin:1em 40px}hr{box-sizing:content-box;height:0}pre{overflow:auto}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}button,input,optgroup,select,textarea{color:inherit;font:inherit;margin:0}button{overflow:visible}button,select{text-transform:none}button,html input[type="button"],input[type="reset"]{-webkit-appearance:button;appearance:button;cursor:pointer}button[disabled],html input[disabled]{cursor:default}button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}input{line-height:normal}input[type='checkbox'],input[type='radio']{box-sizing:border-box;padding:0}input[type='number']::-webkit-inner-spin-button,input[type='number']::-webkit-outer-spin-button{height:auto}input[type='search']{-webkit-appearance:none;appearance:none}input[type='search']::-webkit-search-cancel-button,input[type='search']::-webkit-search-decoration{-webkit-appearance:none;appearance:none}fieldset{border:1px solid #c0c0c0;margin:0 2px;padding:.35em .625em .75em}legend{border:0;padding:0}textarea{overflow:auto}optgroup{font-weight:bold}table{border-collapse:collapse;border-spacing:0}td,th{padding:0}
+  </style>
+  <link href="/css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/hank-robotics.webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/custom.css" rel="stylesheet" type="text/css">
+  <style>
+    .mega-menu { display: none; }
+  </style>
+  <link href="/images/favicon.jpg" rel="shortcut icon" type="image/x-icon">
+  <link href="/images/webclip.jpg" rel="apple-touch-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600&display=swap" rel="stylesheet">
+  <script src="/js/navbar-handler.js" type="text/javascript"></script>
+  <style>
+    /* Instant Quote Tool Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .modal-overlay.is-active {
+      display: flex;
+    }
+    .modal-container {
+      background: #fff;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+      background-repeat: repeat;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 10;
+      color: #000;
+      line-height: 1;
+    }
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid #eee;
+      background: #f9f9f9;
+    }
+    .modal-tab {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+    .modal-tab.active {
+      background: #fff;
+      border-bottom-color: #d9f132;
+      color: #000;
+    }
+    .modal-content-wrapper {
+      padding: 40px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .quote-step {
+      display: none;
+    }
+    .quote-step.active {
+      display: block;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #000;
+    }
+    .form-input-tool {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #000;
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input-tool:focus {
+      border-color: #d9f132;
+      box-shadow: 0 0 0 3px rgba(217, 241, 50, 0.2);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .option-button {
+      padding: 15px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+      color: #000;
+    }
+    .option-button:hover {
+      border-color: #d9f132;
+    }
+    .option-button.selected {
+      border-color: #d9f132;
+      background: rgba(217, 241, 50, 0.1);
+    }
+    .quote-navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .btn-next, .btn-prev, .btn-submit {
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-next, .btn-submit {
+      background: #d9f132;
+      color: #000;
+      border: none;
+    }
+    .btn-prev {
+      background: #eee;
+      color: #333;
+      border: none;
+    }
+    .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .estimate-range {
+      text-align: center;
+      padding: 30px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .estimate-price {
+      font-size: 36px;
+      font-weight: 800;
+      color: #000;
+      margin: 15px 0;
+    }
+    .estimate-disclaimer {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+      margin-top: 20px;
+    }
+    .selection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+    .selection-option {
+      border: 2px solid #eee;
+      padding: 25px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      color: #000;
+    }
+    .selection-option:hover {
+      border-color: #d9f132;
+      background: rgba(217, 241, 50, 0.05);
+    }
+    .selection-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    .selection-title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .tools-container-centered {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+    }
+    .tool-main-card {
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 60px 40px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    @media (max-width: 767px) {
+      .selection-grid {
+        grid-template-columns: 1fr;
+      }
+      .tools-container-centered {
+        padding: 40px 15px;
+      }
+      .modal-container {
+        max-height: 95vh;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Custom Sections Styling */
+    .service-card-new {
+      display: block;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .service-card-new:hover {
+      transform: translateY(-12px);
+    }
+    .service-card-new:hover .service-card-inner {
+      border-color: #E2F830 !important;
+      box-shadow: 0 20px 40px rgba(226, 248, 48, 0.05);
+      background: rgba(255,255,255,0.05) !important;
+    }
+    .service-card-new:hover .service-icon-box {
+      background: #E2F830 !important;
+      color: #000 !important;
+      transform: scale(1.1);
+    }
+    .location-tag {
+      transition: all 0.3s ease;
+    }
+    .location-tag:hover {
+      background: #E2F830 !important;
+      color: #000 !important;
+      border-color: #E2F830 !important;
+      transform: scale(1.05);
+    }
+    @media (max-width: 479px) {
+      .services-grid-layout {
+        grid-template-columns: 1fr !important;
+      }
+      .location-tag {
+        padding: 10px 20px !important;
+        font-size: 14px !important;
+      }
+    }
+  </style>
+  <style>@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="2e96e46b-9e54-1188-668a-5eb870831810"] {opacity:1;}html.w-mod-js:not(.w-mod-ix) [data-w-id="2e96e46b-9e54-1188-668a-5eb870831833"] {opacity:1;}html.w-mod-js:not(.w-mod-ix) [data-w-id="2e96e46b-9e54-1188-668a-5eb870831856"] {opacity:1;}html.w-mod-js:not(.w-mod-ix) [data-w-id="6d3535d5-b14b-9b2d-d8e7-572a0a1ed0f6"] {opacity:1;}}</style>
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="images/favicon.jpg" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.jpg" rel="apple-touch-icon">
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-LQWP6DPEV3"></script>
+  <script type="text/javascript">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('set', 'developer_id.dZGVlNj', true);gtag('config', 'G-LQWP6DPEV3');</script>
+  <script src="js/navbar-handler.js" type="text/javascript"></script>
+  <style>
+body {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+}
+</style>
+  <!--  Google Tag Manager  -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N87R7CBJ');</script>
+  <!--  End Google Tag Manager  -->
+  <script src="/js/webhook-integration.js" defer></script>
+  <!-- Schema.org Structured Data for Local Business & Services -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Hank Robotics",
+  "description": "Professional drone cleaning and robotic cleaning services for commercial and residential properties throughout Florida",
+  "url": "https://www.hankrobotics.com",
+  "image": "https://www.hankrobotics.com/images/Hank-Robotics-Logo-PNG.png",
+  "telephone": "+1-386-HANK-BOT",
+  "areaServed": [
+    {
+      "@type": "State",
+      "name": "Florida"
+    },
+    {
+      "@type": "City",
+      "name": "Miami"
+    },
+    {
+      "@type": "City",
+      "name": "Fort Lauderdale"
+    },
+    {
+      "@type": "City",
+      "name": "Palm Beach"
+    },
+    {
+      "@type": "City",
+      "name": "Orlando"
+    },
+    {
+      "@type": "City",
+      "name": "Tampa"
+    }
+  ],
+  "priceRange": "$$"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Drone Cleaning Services",
+  "description": "Professional drone and robotic cleaning for high-rise buildings, commercial properties, and industrial facilities in South Florida",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Hank Robotics"
+  },
+  "areaServed": [
+    {
+      "@type": "State",
+      "name": "Florida"
+    }
+  ],
+  "serviceType": "Cleaning",
+  "keywords": "drone cleaning Florida, robotic cleaning Miami, high-rise cleaning Fort Lauderdale, building cleaning Palm Beach, Florida drone cleaning services"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Hank Robotics",
+  "description": "Leading provider of drone cleaning and robotic cleaning services in Florida",
+  "url": "https://www.hankrobotics.com",
+  "logo": "https://www.hankrobotics.com/images/Hank-Robotics-Logo-PNG.png",
+  "sameAs": [
+    "https://www.facebook.com/hankrobotics",
+    "https://www.linkedin.com/company/hank-robotics"
+  ],
+  "knowsAbout": ["drone cleaning", "robotic cleaning", "high-rise cleaning", "building maintenance", "property cleaning"],
+  "jobTitle": "Cleaning Services Provider"
+}
+  </script>
+  <link rel="preload" href="videos/Jw-Marriotttt-poster-00001.jpg" as="image">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://d3e54v103j8qbb.cloudfront.net">
+  <link rel="preconnect" href="https://www.google-analytics.com">
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '26497487949884076');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=26497487949884076&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <style>
+    .home-page {
+      background-color: transparent !important;
+    }
+  </style>
+</head>
+<body class="home-page">
+  <div class="page-wrapper">
+    
+    <div class="global-styles w-embed">
+      <style>
+/* Make text look crisper and more legible in all browsers */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid #4d65ff;
+   outline-offset: 0.125rem;
+}
+/* Set color style to inherit */
+.inherit-color * {
+    color: inherit;
+}
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+/* Make sure containers never lose their center alignment */
+.container-medium,.container-small, .container-large {
+	margin-right: auto !important;
+  margin-left: auto !important;
+}
+/* 
+Make the following elements inherit typography styles from the parent and not have hardcoded values. 
+Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
+Uncomment this CSS to use it in the project. Leave this message for future hand-off.
+*/
+/*
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+*/
+/* Apply "..." after 3 lines of text */
+.text-style-3lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+/* Apply "..." after 2 lines of text */
+.text-style-2lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+@media screen and (max-width: 991px) {
+    .hide, .hide-tablet {
+        display: none !important;
+    }
+}
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape{
+      display: none !important;
+    }
+}
+  @media screen and (max-width: 479px) {
+    .hide-mobile{
+      display: none !important;
+    }
+}
+.margin-0 {
+  margin: 0rem !important;
+}
+.padding-0 {
+  padding: 0rem !important;
+}
+.spacing-clean {
+padding: 0rem !important;
+margin: 0rem !important;
+}
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+</style>
+    </div>
+    <div class="page-dimmer" id="page-dimmer"></div>
+    <div class="nav_fixed">
+      <div class="nav_component navbar-2" role="banner">
+        <div class="padding-global">
+          <div class="nav_container">
+            <a href="/" class="nav_brand"><img loading="lazy" src="images/HR-Web-logo-n43.png" alt="Hank Robotics" class="nav_logo"></a>
+            
+            <nav role="navigation" class="nav_menu" id="nav-menu">
+              <a href="/" class="nav_menu_link">Home</a>
+              <a href="/hank-ai" class="nav_menu_link">Hank AI</a>
+              <a href="/reviews.html" class="nav_menu_link">Reviews</a>
+              
+              <div class="dropdown-wrapper" data-dropdown="services">
+                <button class="dropdown-toggle">
+                  Services
+                  <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="mobile-submenu">
+                  <a href="/services/thermal-scan" class="mobile-submenu-link">Thermal Scan</a>
+                  <a href="/services/roof-cleaning" class="mobile-submenu-link">Roof Cleaning</a>
+                  <a href="/services/drone-window-cleaning" class="mobile-submenu-link">Drone Window Cleaning</a>
+                  <a href="/services/water-towers" class="mobile-submenu-link">Water Tower Cleaning</a>
+                  <a href="/services/building-facade-cleaning" class="mobile-submenu-link">Building Façade Cleaning</a>
+                  <a href="/services/infrastructure-cleaning" class="mobile-submenu-link">Infrastructure Cleaning</a>
+                </div>
+              </div>
+
+              <div class="dropdown-wrapper" data-dropdown="industries">
+                <button class="dropdown-toggle">
+                  Industries
+                  <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="mobile-submenu">
+                  <a href="/industries/commercial-real-estate" class="mobile-submenu-link">Commercial Real Estate</a>
+                  <a href="/industries/hospitality-hotels" class="mobile-submenu-link">Hospitality & Hotels</a>
+                  <a href="/industries/apartments-condos" class="mobile-submenu-link">Apartments & Condos</a>
+                  <a href="/industries/solar-farms" class="mobile-submenu-link">Solar Farms</a>
+                  <a href="/industries/water-towers-tanks" class="mobile-submenu-link">Water Towers & Tanks</a>
+                </div>
+              </div>
+
+              <div class="dropdown-wrapper" data-dropdown="resources">
+                <button class="dropdown-toggle">
+                  Resources
+                  <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="mobile-submenu">
+                  <a href="/about" class="mobile-submenu-link">About Us</a>
+                  <a href="/blog" class="mobile-submenu-link">Blog</a>
+                  <a href="/our-process" class="mobile-submenu-link">How We Work</a>
+                  <a href="/property-cleaning-tools" class="mobile-submenu-link">Get Instant-Quote</a>
+                  <a href="https://www.youtube.com/@HankRobotics/featured" target="_blank" class="mobile-submenu-link">Gallery</a>
+                  <a href="/locations/florida" class="mobile-submenu-link">Locations</a>
+                  <a href="/" class="mobile-submenu-link">Property Managers</a>
+                  <a href="/" class="mobile-submenu-link">Facilities Directors</a>
+                  <a href="/" class="mobile-submenu-link">Operations Managers</a>
+                </div>
+              </div>
+
+              <a href="/contact" class="nav_menu_link">Contact Us</a>
+            </nav>
+
+            <div class="nav-cta desktop">
+              <a href="/contact" class="button-main">Get a free estimate</a>
+            </div>
+
+            <button class="nav_button" id="menu-toggle">
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mega Menus (Desktop) -->
+        <div class="mega-menu" id="mega-services">
+          <div class="mega-menu-content">
+            <div class="mega-menu-column">
+              <div class="mega-menu-title">Explore Services</div>
+              <a href="/services/thermal-scan" class="mega-menu-link">Thermal Scan</a>
+              <a href="/services/roof-cleaning" class="mega-menu-link">Roof Cleaning</a>
+              <a href="/services/drone-window-cleaning" class="mega-menu-link">Drone Window Cleaning</a>
+              <a href="/services/water-towers" class="mega-menu-link">Water Tower Cleaning</a>
+              <a href="/services/building-facade-cleaning" class="mega-menu-link">Building Façade Cleaning</a>
+              <a href="/services/infrastructure-cleaning" class="mega-menu-link">Infrastructure Cleaning</a>
+            </div>
+            <div class="mega-menu-column"></div>
+            <div class="mega-menu-column mega-menu-cta">
+              <a href="/contact" class="button-main">Request a Service</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-menu" id="mega-industries">
+          <div class="mega-menu-content">
+            <div class="mega-menu-column">
+              <div class="mega-menu-title">Explore Industries</div>
+              <a href="/industries/commercial-real-estate" class="mega-menu-link">Commercial Real Estate</a>
+              <a href="/industries/hospitality-hotels" class="mega-menu-link">Hospitality & Hotels</a>
+              <a href="/industries/apartments-condos" class="mega-menu-link">Apartments & Condos</a>
+              <a href="/industries/solar-farms" class="mega-menu-link">Solar Farms</a>
+              <a href="/industries/water-towers-tanks" class="mega-menu-link">Water Towers & Tanks</a>
+            </div>
+            <div class="mega-menu-column"></div>
+            <div class="mega-menu-column mega-menu-cta">
+              <a href="/contact" class="button-main">Schedule a Site Assessment</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-menu" id="mega-resources">
+          <div class="mega-menu-content">
+            <div class="mega-menu-column">
+              <div class="mega-menu-title">Resources</div>
+              <a href="/about" class="mega-menu-link">About Us</a>
+              <a href="/blog" class="mega-menu-link">Blog</a>
+              <a href="/our-process" class="mega-menu-link">How We Work</a>
+              <a href="/property-cleaning-tools" class="mega-menu-link">Get Instant-Quote</a>
+              <a href="https://www.youtube.com/@HankRobotics/featured" target="_blank" class="mega-menu-link">Gallery</a>
+              <a href="/locations/florida" class="mega-menu-link">Locations</a>
+            </div>
+            <div class="mega-menu-column">
+              <div class="mega-menu-title">Personas</div>
+              <a href="/" class="mega-menu-link">Property Managers</a>
+              <a href="/" class="mega-menu-link">Facilities Directors / Chief Engineers</a>
+              <a href="/" class="mega-menu-link">Operations Managers</a>
+              <a href="/" class="mega-menu-link">Real Estate Developers / REIT Execs</a>
+              <a href="/" class="mega-menu-link">Renewable Energy Operators</a>
+              <a href="/" class="mega-menu-link">Homeowners Associations</a>
+            </div>
+            <div class="mega-menu-column"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main class="main-wrapper">
+      <section class="section_hero">
+        <div class="hero-background-home">
+          <div data-poster-url="videos/Jw-Marriotttt-poster-00001.jpg" data-video-urls="videos/Jw-Marriotttt-transcode.mp4,videos/Jw-Marriotttt-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="hero_bg_video-home w-background-video w-background-video-atom"><video id="69c40c59-ec08-73d4-62de-2f28df594320-video" autoplay="" loop="" style="background-image:url(&quot;videos/Jw-Marriotttt-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover" fetchpriority="high">
+              <source data-src="videos/Jw-Marriotttt-transcode.mp4" data-wf-ignore="true">
+              <source data-src="videos/Jw-Marriotttt-transcode.webm" data-wf-ignore="true">
+            </video></div>
+<script>
+  window.addEventListener('load', function() {
+    var video = document.getElementById('69c40c59-ec08-73d4-62de-2f28df594320-video');
+    var sources = video.querySelectorAll('source');
+    sources.forEach(function(source) {
+      source.src = source.getAttribute('data-src');
+    });
+    video.load();
+  });
+</script>
+        </div>
+        <div class="padding-global padding-section-large">
+          <div class="container-large">
+            <div class="hero_grid">
+              <div class="home_hero-content">
+                <h1 class="heading-style-h1"><span class="hero_text-span">WHY RISK LIVES?</span><br>Drones Clean Safer, Faster, Smarter</h1>
+                <div class="hero_subheading margin-top" style="margin-top: 2rem;">
+                  <div id="w-node-_8b0d4d1a-0a98-e5d4-65e1-19c656f950e7-7554f7ef" class="margin-top">
+                    <div class="hero_cta-grid">
+                      <a href="/contact" target="_blank" class="button-main is-large w-button">Get Started</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="section_trusted-by" style="background-color: #000; padding: 4rem 0;">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="trusted-by_wrapper" style="text-align: center; overflow: hidden; width: 100%;">
+              <h2 class="heading-style-h4" style="color: rgba(255,255,255,0.6); margin-bottom: 3rem; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem;">Trusted By</h2>
+              
+              <style>
+                .marquee-container {
+                  display: flex;
+                  overflow: hidden;
+                  user-select: none;
+                  gap: 4rem;
+                  width: 100%;
+                }
+                .marquee-content {
+                  flex-shrink: 0;
+                  display: flex;
+                  justify-content: space-around;
+                  min-width: 100%;
+                  gap: 4rem;
+                  animation: scroll-left-to-right 30s linear infinite;
+                }
+                @keyframes scroll-left-to-right {
+                  from { transform: translateX(-100%); }
+                  to { transform: translateX(0); }
+                }
+                .logo-item {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 1.2rem;
+                  flex-shrink: 0;
+                }
+                .logo-item img {
+                  height: 60px;
+                  width: auto;
+                  filter: grayscale(1) brightness(200%);
+                  transition: filter 0.3s ease;
+                }
+                .logo-item:hover img {
+                  filter: grayscale(0) brightness(100%);
+                }
+              </style>
+
+              <div class="marquee-container">
+                <div class="marquee-content">
+                  <div class="logo-item">
+                    <img src="images/png-clipart-logo-h-m-brand-clothing-logo-hm.png" alt="H&M Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">H&M</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group.png" alt="JW Marriott Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">JW Marriott</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-3.png" alt="Greystar Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">Greystar</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-2.png" alt="citizenM Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">citizenM</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-1.png" alt="River Landing Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">River Landing</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/image 590.png" alt="City of Hobbs Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">City of Hobbs</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Group 513476.png" alt="DuPage Water Commission Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">DuPage Water</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/MB-hotel-logo-text-WHITE.png" alt="MB Hotel Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">MB Hotel</div>
+                  </div>
+                </div>
+                <!-- Duplicate for loop -->
+                <div class="marquee-content" aria-hidden="true">
+                  <div class="logo-item">
+                    <img src="images/png-clipart-logo-h-m-brand-clothing-logo-hm.png" alt="H&M Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">H&M</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group.png" alt="JW Marriott Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">JW Marriott</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-3.png" alt="Greystar Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">Greystar</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-2.png" alt="citizenM Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">citizenM</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Mask group-1.png" alt="River Landing Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">River Landing</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/image 590.png" alt="City of Hobbs Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">City of Hobbs</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/Group 513476.png" alt="DuPage Water Commission Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">DuPage Water</div>
+                  </div>
+                  <div class="logo-item">
+                    <img src="images/MB-hotel-logo-text-WHITE.png" alt="MB Hotel Logo">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">MB Hotel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section_problem-and-solution">
+        <div class="padding-global padding-section-large">
+          <div class="container-large">
+            <div class="problem-and-solution_grid">
+              <div class="layout-grid-2col">
+                <div class="solution_content-copy">
+                  <h2 class="heading-style-h2 text-align-left">Outdated Industrial &amp; Commercial Cleaning Methods Are a Liability</h2>
+                  <p class="text-size-medium text-weight-light">What&#x27;s Really at Stake for Facilities that Delay Automation?</p>
+                  <ul role="list">
+                    <li>
+                      <h3 class="text-size-medium">Accidents waiting to happen</h3>
+                    </li>
+                    <li>
+                      <h3 class="text-size-medium">Wasted hours, wasted money</h3>
+                    </li>
+                    <li>
+                      <h3 class="text-size-medium">Safety risks you can&#x27;t afford</h3>
+                    </li>
+                  </ul>
+                  <div class="problem-and-solution-cta">
+                    <a href="/contact" class="button-main w-button">Talk to us</a>
+                  </div>
+                </div>
+                <div class="solution_image-wrapper"><img sizes="(max-width: 1228px) 100vw, 1228px" srcset="images/Cleaning-accident_1Cleaning-accident.avif 500w, images/Cleaning-accident_1Cleaning-accident.avif 800w, images/Cleaning-accident_1.avif 1228w" alt="High-rise window cleaners using outdated manual methods" src="images/Cleaning-accident_1.avif" loading="lazy" class="problem_img"></div>
+              </div>
+              <div class="layout-grid-2col">
+                <div class="solution_image-wrapper"><img alt="obotic drone cleaning services for commercial and industrial properties" src="images/ChatGPT%20Image%20Feb%208,%202026,%2003_52_45%20PM.png" loading="lazy" class="problem_img"></div>
+                <div class="solution_content">
+                  <h2 class="heading-style-h2 text-align-left">Enjoy a Cleaner, Safer Property with Robotic &amp; Drone Cleaning Services</h2>
+                  <ul role="list">
+                    <li>
+                      <h3 class="text-size-medium">3x Faster</h3>
+                    </li>
+                    <li>
+                      <h3 class="text-size-medium">100% Touch-Free</h3>
+                    </li>
+                    <li>
+                      <h3 class="text-size-medium">Fully Insured</h3>
+                    </li>
+                  </ul>
+                  <div class="problem-and-solution-cta">
+                    <a href="our-process" class="button-main is-large w-button">Learn about our process</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section_our-working-process">
+        <div class="padding-global padding-section-large">
+          <div class="container-large"></div>
+          <div class="rt-team-two-work-process-block">
+            <div class="rt-team-two-process-block-left">
+              <h2 class="rt-sticky rt-tab-sticky-off rttext-black">How <span class="rt-text-dark-black">We </span>Work</h2>
+            </div>
+            <div class="rt-service-process-2">
+              <div data-w-id="ed2c9cb0-20a0-c295-1b05-5439a23dca66" class="rt-service-process-step rt-team-two">
+                <div class="rt-service-step-num">
+                  <div class="heading-style-h1">01</div>
+                  <div class="rt-service-step-process-3"></div>
+                </div>
+                <div class="rt-service-step-info">
+                  <h3 class="rt-category-cards-text">01 — Aerial Assessment</h3>
+                  <p class="rt-body-font-color">We arrive on site and deploy a lightweight inspection drone to observe the building’s surfaces, exposure, and problem areas without touching the structure.</p>
+                </div>
+              </div>
+              <div data-w-id="ed2c9cb0-20a0-c295-1b05-5439a23dca70" class="rt-service-process-step">
+                <div class="rt-service-step-num">
+                  <div class="heading-style-h1">02</div>
+                  <div class="rt-service-step-process-3"></div>
+                </div>
+                <div class="rt-service-step-info">
+                  <h3 class="rt-category-cards-text">02 — Chemical Matching</h3>
+                  <p class="rt-body-font-color">Findings are reviewed by our in-house chemist, who selects the exact cleaning agent suited to the building’s materials and conditions.</p>
+                </div>
+              </div>
+              <div data-w-id="ed2c9cb0-20a0-c295-1b05-5439a23dca7a" class="rt-service-process-step rt-team-two-no-border">
+                <div class="rt-service-step-num">
+                  <div class="heading-style-h1">03</div>
+                  <div class="rt-service-step-process-3"></div>
+                </div>
+                <div class="rt-service-step-info">
+                  <h3 class="rt-category-cards-text">03 — Precision Cleaning</h3>
+                  <p class="rt-body-font-color">We schedule and execute the service using drones and robotics, applying the right chemistry for a consistent, damage-free finish every time.</p>
+                  <a href="our-process" class="button-main w-button" style="margin-top: 2rem;">Click to learn more</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="section_chemistry-expertise" style="position: relative; background-color: black; overflow: hidden; border-top: 2px solid rgba(255,255,255,0.15);">
+        <div class="video-background-wrapper" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+          <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; opacity: 0.6;">
+            <source src="images/ChemisHank.mp4" type="video/mp4">
+          </video>
+          <div class="video-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4);"></div>
+        </div>
+        <div class="padding-global padding-section-large" style="position: relative; z-index: 1; color: #fff; text-align: center; background-color: transparent; padding-bottom: 2rem;">
+          <div class="container-large">
+            <div class="section-heading flex-align-center">
+              <h2 class="heading-style-h2" style="margin-bottom: 1rem; color: #fff;">Engineered Cleaning.<br>Not Guesswork</h2>
+              <div class="text-size-medium" style="max-width: 600px; margin-left: auto; margin-right: auto; margin-bottom: 3rem; color: rgba(255,255,255,0.9);">In-house chemical expertise ensures the right cleaning agent is matched to every surface and building condition.</div>
+            </div>
+            <div class="chemistry-image-wrapper" style="position: relative; max-width: 900px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+              <img src="images/Group%20513418.png" loading="lazy" alt="Professional chemist selecting cleaning agents" class="chemistry-main-image" style="width: 100%; display: block; object-fit: cover;">
+              <div class="chemistry-labels" style="position: absolute; bottom: 8%; left: 0; right: 0; display: flex; justify-content: center; gap: 1rem; padding: 0 1rem;">
+                <div class="chemistry-label" style="background: #d9f132; color: #000; padding: 0.6rem 2rem; border-radius: 100px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">ACIDIC</div>
+                <div class="chemistry-label" style="background: #d9f132; color: #000; padding: 0.6rem 2rem; border-radius: 100px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">NEUTRAL</div>
+                <div class="chemistry-label" style="background: #d9f132; color: #000; padding: 0.6rem 2rem; border-radius: 100px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">ALKALINE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="padding-global padding-section-medium" style="position: relative; z-index: 1; color: #fff; text-align: center; background-color: transparent; padding-top: 2rem;">
+          <div class="container-large">
+            <div class="facade-types-divider" style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 2.5rem; font-weight: 700; letter-spacing: 3px; font-size: 0.9rem; text-transform: uppercase;">
+              <div style="width: 10px; height: 10px; background: #d9f132; border-radius: 50%;"></div>
+              FORMULATED FOR ALL FAÇADE TYPES
+              <div style="width: 10px; height: 10px; background: #d9f132; border-radius: 50%;"></div>
+            </div>
+            
+            <div class="downward-triangle" style="margin-bottom: 3.5rem;">
+              <div style="width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 18px solid #d9f132; margin: 0 auto;"></div>
+            </div>
+
+            <h2 class="heading-style-h2" style="margin-bottom: 1.5rem; color: #fff;">Science-driven. Fleet-ready. Fully insured.</h2>
+            <div class="text-size-medium" style="max-width: 700px; margin-left: auto; margin-right: auto; color: rgba(255,255,255,0.8);">Like a dishwasher, the right chemistry does the work — not scrubbing.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" style="height: 1px; background-color: rgba(255,255,255,0.1); width: 100%;"></div>
+
+      <section class="section_services-grid" style="background-color: #000; padding: 100px 0;">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="section-heading flex-align-center" style="margin-bottom: 4rem; text-align: center;">
+              <div class="text-size-small text-weight-bold" style="color: #E2F830; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">Our Expertise</div>
+              <h2 class="heading-style-h2" style="color: #fff; margin-bottom: 1rem;">Services We Provide</h2>
+              <div class="text-size-medium" style="max-width: 600px; margin-left: auto; margin-right: auto; color: rgba(255,255,255,0.7);">Cutting-edge robotic solutions for every surface of your property.</div>
+            </div>
+            
+            <div class="services-grid-layout" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+              <!-- Service Card 1 -->
+              <a href="/services/drone-window-cleaning" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/high-rise-cleaning-drone-1024x575.jpeg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="wind" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Drone Window Cleaning</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">High-precision, touch-free window cleaning for high-rise buildings and complex facades using advanced drone technology.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Service Card 2 -->
+              <a href="/services/building-facade-cleaning" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/drone-facade-cleaning-1-1024x504.webp'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="building-2" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Façade Cleaning</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">Comprehensive exterior cleaning for all building materials, removing dirt, mold, and pollution with targeted chemistry.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Service Card 3 -->
+              <a href="/services/roof-cleaning" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/pressure-washing-drone.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="home" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Roof Cleaning</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">Soft-wash and robotic roof cleaning that extends the life of your roofing assets while restoring aesthetic appeal.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Service Card 4 -->
+              <a href="/services/thermal-scan" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/facilities-management-thermal-imaging.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="thermometer" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Thermal Scan</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">AI-powered thermal inspections to detect energy loss, moisture intrusion, and structural anomalies.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Service Card 5 -->
+              <a href="/services/water-towers" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/drone-wash-watertower.jpg'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="droplet" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Water Tower Cleaning</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">Specialized cleaning for municipal and industrial water storage facilities without the need for scaffolding.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Service Card 6 -->
+              <a href="/services/infrastructure-cleaning" class="service-card-new">
+                <div class="service-card-inner" style="background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%), url('images/washdrone-zonnepanelen-reinigen-met-drones.webp'); background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 24px; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                  <div class="service-icon-box" style="width: 60px; height: 60px; background: rgba(226, 248, 48, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; color: #E2F830; transition: all 0.4s ease; position: relative; z-index: 2;">
+                    <i data-lucide="component" style="width: 30px; height: 30px;"></i>
+                  </div>
+                  <h3 style="color: #fff; font-size: 24px; margin-bottom: 15px; font-weight: 700; position: relative; z-index: 2;">Infrastructure Cleaning</h3>
+                  <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-size: 16px; position: relative; z-index: 2;">Maintenance for bridges, solar farms, and other critical infrastructure using robotic and drone systems.</p>
+                  <div class="service-link-text" style="color: #E2F830; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2;">
+                    Learn More <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_instant_quote" style="background-color: #000; padding: 100px 0;">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="section-heading flex-align-center" style="margin-bottom: 4rem; text-align: center;">
+              <div class="text-size-small text-weight-bold" style="color: #E2F830; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">Instant-Quote Tool</div>
+              <h2 class="heading-style-h2" style="color: #fff; margin-bottom: 1rem;">Instant Pricing. No Waiting.</h2>
+              <div class="text-size-medium" style="max-width: 600px; margin-left: auto; margin-right: auto; color: rgba(255,255,255,0.8);">Get a professional cleaning estimate for your property in just a few clicks.</div>
+            </div>
+            <div class="tools-container-centered" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/hank-ai-pattern.png'); background-size: cover; background-position: center;">
+              <div class="tool-main-card">
+                <h3 class="tool-title" style="font-size: 32px; margin-bottom: 15px; color: #000;">Experience The Future</h3>
+                <p class="tool-description" style="font-size: 18px; color: #444; margin-bottom: 35px; line-height: 1.6;">
+                  Get your personalized cleaning estimate in under 2 minutes with our Instant-Quote tool.
+                </p>
+                <div class="button-main" onclick="openToolModal()" style="padding: 18px 40px; font-size: 18px; display: inline-block; cursor: pointer;">Start My Estimate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section_case-studies">
+        <div class="padding-global padding-section-large">
+          <div class="container-large">
+            <div class="section-heading flex-align-center">
+              <h2 class="heading-style-h2">Trusted Across Industrial &amp; Commercial Sectors</h2>
+              <div class="text-size-medium text-weight-light text-align-center">From high-rises to renewable energy, our robotic cleaning solutions keep assets safe, clean, and compliant without putting people at risk.</div>
+            </div>
+            <div class="rt-home-three-about-main">
+              <a href="#" data-w-id="2e96e46b-9e54-1188-668a-5eb870831810" class="rt-home-three-about-box w-inline-block">
+                <div data-w-id="2e96e46b-9e54-1188-668a-5eb870831811" class="rt-home-three-about-image">
+                  <div data-poster-url="videos/JW-Marriot-Cleaning-poster-00001.jpg" data-video-urls="videos/JW-Marriot-Cleaning-transcode.mp4,videos/JW-Marriot-Cleaning-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="rt-auto-fit-5 rt-landskape-image-full-width w-background-video w-background-video-atom"><video id="cba9a193-5f89-a753-5771-7532f6bdaa0d-video" autoplay="" loop="" style="background-image:url(&quot;videos/JW-Marriot-Cleaning-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+                      <source src="videos/JW-Marriot-Cleaning-transcode.mp4" data-wf-ignore="true">
+                      <source src="videos/JW-Marriot-Cleaning-transcode.webm" data-wf-ignore="true">
+                    </video></div>
+                </div>
+                <div class="rt-home-three-about-text">
+                  <h3 class="text-size-large text-align-center">Hospitality &amp; Commercial Buildings</h3>
+                  <div class="rt-home-three-about-text-underline"></div>
+                  <div class="text-size-regular text-align-center">Hotels, offices, and high-rises  spotless facades without scaffolding.</div>
+                </div>
+              </a>
+              <a href="#" data-w-id="2e96e46b-9e54-1188-668a-5eb870831833" class="rt-home-three-about-box rt-padding-top-fourty w-inline-block">
+                <div data-w-id="2e96e46b-9e54-1188-668a-5eb870831834" class="rt-home-three-about-image">
+                  <div data-poster-url="videos/Riverlanding-poster-00001.jpg" data-video-urls="videos/Riverlanding-transcode.mp4,videos/Riverlanding-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="rt-auto-fit-5 rt-landskape-image-full-width w-background-video w-background-video-atom"><video id="3d44ea6b-9d82-b3c3-dd69-adb329fb0324-video" autoplay="" loop="" style="background-image:url(&quot;videos/Riverlanding-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+                      <source src="videos/Riverlanding-transcode.mp4" data-wf-ignore="true">
+                      <source src="videos/Riverlanding-transcode.webm" data-wf-ignore="true">
+                    </video></div>
+                </div>
+                <div class="rt-home-three-about-text">
+                  <h3 class="text-size-large text-align-center">Retail &amp; Shopping Centers</h3>
+                  <div class="rt-home-three-about-text-underline"></div>
+                  <div class="text-size-regular text-align-center">Malls and commercial complexes cleaned safely with no disruption.</div>
+                </div>
+              </a>
+              <a href="#" data-w-id="2e96e46b-9e54-1188-668a-5eb870831856" class="rt-home-three-about-box rt-padding-top-eighty w-inline-block">
+                <div data-w-id="2e96e46b-9e54-1188-668a-5eb870831857" class="rt-home-three-about-image">
+                  <div data-poster-url="videos/Timeline-1-poster-00001.jpg" data-video-urls="videos/Timeline-1-transcode.mp4,videos/Timeline-1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="rt-auto-fit-5 rt-landskape-image-full-width w-background-video w-background-video-atom"><video id="d7f9d976-fa07-2287-0c61-810a91c56b10-video" autoplay="" loop="" style="background-image:url(&quot;videos/Timeline-1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+                      <source src="videos/Timeline-1-transcode.mp4" data-wf-ignore="true">
+                      <source src="videos/Timeline-1-transcode.webm" data-wf-ignore="true">
+                    </video></div>
+                </div>
+                <div class="rt-home-three-about-text">
+                  <h3 class="text-size-large text-align-center">Renewable Energy<br>‍</h3>
+                  <div class="rt-home-three-about-text-underline"></div>
+                  <div class="text-size-regular text-align-center">Boost panel efficiency with drone-powered solar cleaning.</div>
+                </div>
+              </a>
+              <a href="#" data-w-id="6d3535d5-b14b-9b2d-d8e7-572a0a1ed0f6" class="rt-home-three-about-box rt-padding-top-120 w-inline-block">
+                <div data-w-id="6d3535d5-b14b-9b2d-d8e7-572a0a1ed0f7" class="rt-home-three-about-image">
+                  <div data-poster-url="videos/Windfarm-Use-case--poster-00001.jpg" data-video-urls="videos/Windfarm-Use-case--transcode.mp4,videos/Windfarm-Use-case--transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="rt-auto-fit-5 rt-landskape-image-full-width w-background-video w-background-video-atom"><video id="675b9f5a-b30b-9809-af90-58fc82db4798-video" autoplay="" loop="" style="background-image:url(&quot;videos/Windfarm-Use-case--poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+                      <source src="videos/Windfarm-Use-case--transcode.mp4" data-wf-ignore="true">
+                      <source src="videos/Windfarm-Use-case--transcode.webm" data-wf-ignore="true">
+                    </video></div>
+                </div>
+                <div class="rt-home-three-about-text">
+                  <h3 class="text-size-large text-align-center">Industrial &amp; Infrastructure</h3>
+                  <div class="rt-home-three-about-text-underline"></div>
+                  <div class="text-size-regular text-align-center">Water towers, storage tanks, and hard-to-reach assets cleaned with accuracy.</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section_testimonials">
+        <div class="padding-global padding-section-large">
+          <div class="container-large">
+            <div class="section-heading flex-align-center">
+              <h2 class="heading-style-h2">What Our Clients Say</h2>
+              <div class="text-size-medium text-weight-light text-align-center">Property managers, facility teams, and business owners trust HankRobotics to deliver safer, faster, and more cost-effective cleaning solutions.</div>
+              <div class="padding-vertical-xhuge">
+                <div class="w-layout-grid uui-testimonial10_component">
+                  <a href="#" data-w-id="6cbd8cb4-142f-c19a-dadd-2d4a763a34c8" class="uui-testimonial10_lightbox w-inline-block w-lightbox">
+                    <div class="lightbox_video-overlay-layer"><img src="images/play-icon.svg" loading="lazy" alt="Play video icon" class="uui-lightbox_play-icon"></div><img src="images/Screenshot-2025-09-22-at-21.19.59_1.avif" loading="lazy" sizes="100vw" srcset="images/Screenshot-2025-09-22-at-21.19.59_1Screenshot-2025-09-22-at-21.19.59.avif 500w, images/Screenshot-2025-09-22-at-21.19.59_1.avif 1533w" alt="Property manager testimonial " class="uui-testimonial10_lightbox-image">
+                    <script type="application/json" class="w-json">{
+  "items": [
+    {
+      "url": "https://vimeo.com/1114392753",
+      "originalUrl": "https://vimeo.com/1114392753",
+      "width": 940,
+      "height": 529,
+      "thumbnailUrl": "https://i.vimeocdn.com/video/2053124457-12b75b3650128cadcb201ab58bd88f1ed0e701b6dd09ae55488eb5f47cbfe4d3-d_1280?region=us",
+      "html": "<iframe class=\"embedly-embed\" src=\"//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F1114392753%3Fapp_id%3D122963&dntp=1&display_name=Vimeo&url=https%3A%2F%2Fvimeo.com%2F1114392753&image=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2053124457-12b75b3650128cadcb201ab58bd88f1ed0e701b6dd09ae55488eb5f47cbfe4d3-d_1280%3Fregion%3Dus&type=text%2Fhtml&schema=vimeo\" width=\"940\" height=\"529\" scrolling=\"no\" title=\"Vimeo embed\" frameborder=\"0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture;\" allowfullscreen=\"true\"></iframe>",
+      "type": "video"
+    }
+  ],
+  "group": ""
+}</script>
+                  </a>
+                  <div id="w-node-_6cbd8cb4-142f-c19a-dadd-2d4a763a34cc-7554f7ef" class="uui-testimonial10_content">
+                    <div class="uui-testimonial10_rating-wrapper">
+                      <div class="uui-testimonial10_rating-icon w-embed"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_28_8746)">
+                            <path d="M9.53834 1.60996C9.70914 1.19932 10.2909 1.19932 10.4617 1.60996L12.5278 6.57744C12.5998 6.75056 12.7626 6.86885 12.9495 6.88383L18.3123 7.31376C18.7556 7.3493 18.9354 7.90256 18.5976 8.19189L14.5117 11.6919C14.3693 11.8139 14.3071 12.0053 14.3506 12.1876L15.5989 17.4208C15.7021 17.8534 15.2315 18.1954 14.8519 17.9635L10.2606 15.1592C10.1006 15.0615 9.89938 15.0615 9.73937 15.1592L5.14806 17.9635C4.76851 18.1954 4.29788 17.8534 4.40108 17.4208L5.64939 12.1876C5.69289 12.0053 5.6307 11.8139 5.48831 11.6919L1.40241 8.19189C1.06464 7.90256 1.24441 7.3493 1.68773 7.31376L7.05054 6.88383C7.23744 6.86885 7.40024 6.75056 7.47225 6.57744L9.53834 1.60996Z" fill="currentColor"></path>
+                          </g>
+                        </svg></div>
+                      <div class="uui-testimonial10_rating-icon w-embed"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_28_8746)">
+                            <path d="M9.53834 1.60996C9.70914 1.19932 10.2909 1.19932 10.4617 1.60996L12.5278 6.57744C12.5998 6.75056 12.7626 6.86885 12.9495 6.88383L18.3123 7.31376C18.7556 7.3493 18.9354 7.90256 18.5976 8.19189L14.5117 11.6919C14.3693 11.8139 14.3071 12.0053 14.3506 12.1876L15.5989 17.4208C15.7021 17.8534 15.2315 18.1954 14.8519 17.9635L10.2606 15.1592C10.1006 15.0615 9.89938 15.0615 9.73937 15.1592L5.14806 17.9635C4.76851 18.1954 4.29788 17.8534 4.40108 17.4208L5.64939 12.1876C5.69289 12.0053 5.6307 11.8139 5.48831 11.6919L1.40241 8.19189C1.06464 7.90256 1.24441 7.3493 1.68773 7.31376L7.05054 6.88383C7.23744 6.86885 7.40024 6.75056 7.47225 6.57744L9.53834 1.60996Z" fill="currentColor"></path>
+                          </g>
+                        </svg></div>
+                      <div class="uui-testimonial10_rating-icon w-embed"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_28_8746)">
+                            <path d="M9.53834 1.60996C9.70914 1.19932 10.2909 1.19932 10.4617 1.60996L12.5278 6.57744C12.5998 6.75056 12.7626 6.86885 12.9495 6.88383L18.3123 7.31376C18.7556 7.3493 18.9354 7.90256 18.5976 8.19189L14.5117 11.6919C14.3693 11.8139 14.3071 12.0053 14.3506 12.1876L15.5989 17.4208C15.7021 17.8534 15.2315 18.1954 14.8519 17.9635L10.2606 15.1592C10.1006 15.0615 9.89938 15.0615 9.73937 15.1592L5.14806 17.9635C4.76851 18.1954 4.29788 17.8534 4.40108 17.4208L5.64939 12.1876C5.69289 12.0053 5.6307 11.8139 5.48831 11.6919L1.40241 8.19189C1.06464 7.90256 1.24441 7.3493 1.68773 7.31376L7.05054 6.88383C7.23744 6.86885 7.40024 6.75056 7.47225 6.57744L9.53834 1.60996Z" fill="currentColor"></path>
+                          </g>
+                        </svg></div>
+                      <div class="uui-testimonial10_rating-icon w-embed"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_28_8746)">
+                            <path d="M9.53834 1.60996C9.70914 1.19932 10.2909 1.19932 10.4617 1.60996L12.5278 6.57744C12.5998 6.75056 12.7626 6.86885 12.9495 6.88383L18.3123 7.31376C18.7556 7.3493 18.9354 7.90256 18.5976 8.19189L14.5117 11.6919C14.3693 11.8139 14.3071 12.0053 14.3506 12.1876L15.5989 17.4208C15.7021 17.8534 15.2315 18.1954 14.8519 17.9635L10.2606 15.1592C10.1006 15.0615 9.89938 15.0615 9.73937 15.1592L5.14806 17.9635C4.76851 18.1954 4.29788 17.8534 4.40108 17.4208L5.64939 12.1876C5.69289 12.0053 5.6307 11.8139 5.48831 11.6919L1.40241 8.19189C1.06464 7.90256 1.24441 7.3493 1.68773 7.31376L7.05054 6.88383C7.23744 6.86885 7.40024 6.75056 7.47225 6.57744L9.53834 1.60996Z" fill="currentColor"></path>
+                          </g>
+                        </svg></div>
+                      <div class="uui-testimonial10_rating-icon w-embed"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_28_8746)">
+                            <path d="M9.53834 1.60996C9.70914 1.19932 10.2909 1.19932 10.4617 1.60996L12.5278 6.57744C12.5998 6.75056 12.7626 6.86885 12.9495 6.88383L18.3123 7.31376C18.7556 7.3493 18.9354 7.90256 18.5976 8.19189L14.5117 11.6919C14.3693 11.8139 14.3071 12.0053 14.3506 12.1876L15.5989 17.4208C15.7021 17.8534 15.2315 18.1954 14.8519 17.9635L10.2606 15.1592C10.1006 15.0615 9.89938 15.0615 9.73937 15.1592L5.14806 17.9635C4.76851 18.1954 4.29788 17.8534 4.40108 17.4208L5.64939 12.1876C5.69289 12.0053 5.6307 11.8139 5.48831 11.6919L1.40241 8.19189C1.06464 7.90256 1.24441 7.3493 1.68773 7.31376L7.05054 6.88383C7.23744 6.86885 7.40024 6.75056 7.47225 6.57744L9.53834 1.60996Z" fill="currentColor"></path>
+                          </g>
+                        </svg></div>
+                    </div>
+                    <h3 class="heading-style-h3">Our tenants are always impressed watching the drones in action. HankRobotics delivers a safe, efficient service that turns cleaning into a seamless experience.</h3>
+                    <div class="uui-testimonial10_client">
+                      <div class="uui-testimonial10_client-info">
+                        <div class="uui-heading-tiny">Emily R</div>
+                        <div class="uui-text-size-medium">Property manager, NYC</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section_cta">
+        <div class="padding-global padding-section-medium overlay">
+          <div class="container-large">
+            <div class="uui-padding-vertical-xhuge">
+              <div class="uui-text-align-center">
+                <div class="cta_section-heading">
+                  <h2 class="heading-style-h2">Download Our Free Case Study</h2>
+                </div>
+                <div class="uui-space-xsmall"></div>
+                <div class="cta_subtile">
+                  <div class="text-size-medium">On How We Saved a Client $2,000,000 in Painting Cost</div>
+                </div>
+                <div class="uui-cta10_form w-form">
+                  <form id="wf-form-subscribe-email-form" name="wf-form-subscribe-email-form" data-name="subscribe-email-form" method="get" class="uui-form_component" data-wf-page-id="688cca40da41a37b7554f7ef" data-wf-element-id="625b112b-fb4d-69b4-a2c7-045c268f8361">
+                    <div class="uui-signup-form_wrapper"><input class="form-input w-input" maxlength="256" name="subscriber-email" data-name="subscriber-email" placeholder="Enter your email" type="email" id="subscriber-email" required=""><input type="submit" data-wait="Please wait..." class="button-main w-button" value="GET CASE STUDY"></div>
+                    <div class="cta_section-privacy-policy">
+                      <div class="text-size-small text-align-left">We care about your data in our <a href="https://www.hankrobotics.com/privacy-policy" class="cta-link">privacy policy</a>.</div>
+                    </div>
+                  </form>
+                  <div class="success-message w-form-done">
+                    <div class="success-text">Thank you! Your submission has been received!</div>
+                  </div>
+                  <div class="error-message w-form-fail">
+                    <div class="error-text">Oops! Something went wrong while submitting the form.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section_cta-video-bg">
+          <div data-poster-url="videos/Timeline-1-poster-00001.jpg" data-video-urls="videos/Timeline-1-transcode.mp4,videos/Timeline-1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="section_cta-bg-video w-background-video w-background-video-atom"><video id="30e3ce8c-8d18-bdf9-41b1-ff7533ef6e37-video" autoplay="" loop="" style="background-image:url(&quot;videos/Timeline-1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+              <source src="videos/Timeline-1-transcode.mp4" data-wf-ignore="true">
+              <source src="videos/Timeline-1-transcode.webm" data-wf-ignore="true">
+            </video></div>
+        </div>
+      </section>
+    </main>
+  
+  <!-- Tool Modal -->
+  <div id="toolModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-close" onclick="closeToolModal()">&times;</div>
+      
+      <div class="modal-content-wrapper">
+        <!-- Initial Selection Screen -->
+        <div id="selection-screen" class="tab-content active">
+          <div style="text-align: center; padding: 40px 20px;">
+            <h2 class="heading-style-h2" style="color: #000;">What would you like to estimate?</h2>
+            <p style="color: #666;">Select your service type below to get started.</p>
+            <div class="selection-grid">
+              <div class="selection-option" onclick="startQuote('window')">
+                <div class="selection-icon">
+                  <i data-lucide="monitor" style="width: 40px; height: 40px; color: #d9f132;"></i>
+                </div>
+                <div class="selection-title">Commercial Window Cleaning</div>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">Instant estimate for building glass</p>
+              </div>
+              <div class="selection-option" onclick="startQuote('facade')">
+                <div class="selection-icon">
+                  <i data-lucide="building" style="width: 40px; height: 40px; color: #d9f132;"></i>
+                </div>
+                <div class="selection-title">Facade Cleaning</div>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">Robotic exterior surface cleaning</p>
+              </div>
+              <div class="selection-option" onclick="startQuote('roof')">
+                <div class="selection-icon">
+                  <i data-lucide="layers" style="width: 40px; height: 40px; color: #d9f132;"></i>
+                </div>
+                <div class="selection-title">Roof Washing</div>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">Fast pricing for professional roof washing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Window Cleaning Quote Flow -->
+        <div id="tab-0" class="tab-content">
+          <div id="quote-flow">
+            <!-- Step 1: Address -->
+            <div class="quote-step active" data-step="1">
+              <h2 class="heading-style-h3" style="color: #000;">Property Address</h2>
+              <p style="color: #666;">Where is the building located?</p>
+              <div class="form-group">
+                <label class="form-label">Property Address</label>
+                <input type="text" id="address-input" class="form-input-tool" placeholder="Start typing your address...">
+              </div>
+              <div class="quote-navigation">
+                <div></div>
+                <button class="btn-next" onclick="nextStep(1)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Building Type -->
+            <div class="quote-step" data-step="2">
+              <h2 class="heading-style-h3" style="color: #000;">Building Type</h2>
+              <p style="color: #666;">What type of property is it?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="office">Office building</div>
+                <div class="option-button" data-value="retail">Retail / storefront</div>
+                <div class="option-button" data-value="apartment">Apartment / condo</div>
+                <div class="option-button" data-value="hotel">Hotel</div>
+                <div class="option-button" data-value="mall">Mall / mixed-use</div>
+                <div class="option-button" data-value="other">Other commercial</div>
+              </div>
+              <input type="hidden" id="building-type">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(2)">Back</button>
+                <button class="btn-next" onclick="nextStep(2)" id="btn-next-2" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Floors -->
+            <div class="quote-step" data-step="3">
+              <h2 class="heading-style-h3" style="color: #000;">Number of Floors</h2>
+              <p style="color: #666;">This helps us determine the equipment needed.</p>
+              <div class="form-group">
+                <label class="form-label">Number of floors</label>
+                <input type="number" id="floors-input" class="form-input-tool" placeholder="e.g. 10" min="1">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(3)">Back</button>
+                <button class="btn-next" onclick="nextStep(3)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Estimate Method -->
+            <div class="quote-step" data-step="4">
+              <h2 class="heading-style-h3" style="color: #000;">Estimate Method</h2>
+              <p style="color: #666;">How would you like to estimate your windows?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="count">Count windows</div>
+                <div class="option-button" data-value="sqft">Estimate by square footage</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="estimate-method">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(4)">Back</button>
+                <button class="btn-next" onclick="nextStep(4)" id="btn-next-4" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 5: Window Count (Conditional) -->
+            <div class="quote-step" data-step="5">
+              <h2 class="heading-style-h3" style="color: #000;">Window Count</h2>
+              <div class="form-group">
+                <label class="form-label">Approximate number of windows</label>
+                <input type="number" id="window-count-input" class="form-input-tool" placeholder="e.g. 150">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(5)">Back</button>
+                <button class="btn-next" onclick="nextStep(5)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 6: Sq Ft (Conditional) -->
+            <div class="quote-step" data-step="6">
+              <h2 class="heading-style-h3" style="color: #000;">Glass Square Footage</h2>
+              <div class="form-group">
+                <label class="form-label">Approximate glass square footage</label>
+                <input type="number" id="sqft-input" class="form-input-tool" placeholder="e.g. 5000">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(6)">Back</button>
+                <button class="btn-next" onclick="nextStep(6)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 7: Last Cleaned -->
+            <div class="quote-step" data-step="7">
+              <h2 class="heading-style-h3" style="color: #000;">Last Time Windows Were Cleaned</h2>
+              <div class="options-grid">
+                <div class="option-button" data-value="6months">6 months ago</div>
+                <div class="option-button" data-value="1year">1 year ago</div>
+                <div class="option-button" data-value="2years">2 years ago</div>
+                <div class="option-button" data-value="4years">4+ years ago</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="last-cleaned">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(7)">Back</button>
+                <button class="btn-next" onclick="nextStep(7)" id="btn-next-7" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 8: Contact Info -->
+            <div class="quote-step" data-step="8">
+              <h2 class="heading-style-h3" style="color: #000;">Contact Information</h2>
+              <p style="color: #666;">Almost there! Enter your details to see your estimate.</p>
+              <div class="form-group">
+                <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+                  <div>
+                    <label class="form-label">First Name</label>
+                    <input type="text" id="first-name" class="form-input-tool" required>
+                  </div>
+                  <div>
+                    <label class="form-label">Last Name</label>
+                    <input type="text" id="last-name" class="form-input-tool" required>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company Name</label>
+                <input type="text" id="company-name" class="form-input-tool">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="phone" class="form-input-tool" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input-tool" required>
+              </div>
+              <div class="form-group">
+                <label style="display: flex; align-items: center; cursor: pointer; color: #000;">
+                  <input type="checkbox" id="text-updates" style="margin-right: 10px;">
+                  Receive updates via text
+                </label>
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevStep(8)">Back</button>
+                <button class="btn-submit" onclick="calculateEstimate()">Show My Estimate</button>
+              </div>
+            </div>
+
+            <!-- Step 9: Results -->
+            <div class="quote-step" data-step="9">
+              <div id="estimate-result">
+                <div id="pdf-content-window">
+                  <h2 class="heading-style-h3" style="color: #000;">Estimated Window Cleaning Range</h2>
+                  <div class="estimate-range">
+                    <div class="estimate-price" id="price-range" style="color: #000;">$0 - $0</div>
+                    <p style="color: #666;">Based on your building information.</p>
+                  </div>
+                  <p class="estimate-disclaimer">
+                    Estimates are provided as a pricing guide only based on the information submitted and are not a final quote. Final pricing may vary depending on building conditions, access, and an on-site evaluation.
+                  </p>
+                </div>
+                <div class="result-actions" style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                  <button class="button-main" onclick="showPreview('window')" style="background: #000; color: #fff; grid-column: span 2;">
+                    <i data-lucide="eye" style="width: 18px; height: 18px; margin-right: 8px;"></i>Preview My Quote
+                  </button>
+                  <button class="button-main is-secondary" onclick="downloadPDF('window')" style="background: #f0f0f0; color: #333; border: 1px solid #ddd;">
+                    <i data-lucide="download" style="width: 18px; height: 18px; margin-right: 8px;"></i>Download PDF
+                  </button>
+                  <button class="button-main" onclick="emailQuote('window')" style="background: #d9f132; color: #000;">
+                    <i data-lucide="mail" style="width: 18px; height: 18px; margin-right: 8px;"></i>Email Quote
+                  </button>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button" style="width: 100%;">Schedule Free Consultation</a>
+                  <p style="margin-top: 15px; font-size: 14px; color: #666;">Scheduling a free consultation ensures the most accurate quote.</p>
+                </div>
+              </div>
+              <div id="not-sure-result" style="display: none; text-align: center;">
+                <h2 class="heading-style-h3" style="color: #000;">Let's Get a Precise Estimate</h2>
+                <p style="color: #666;">No worries, we would have one of our specialists take a look and get an estimate with you, alternatively you can schedule a Free Consultation with one of our specialists</p>
+                <div style="margin-top: 30px;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button">Schedule Free Consultation</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Facade Cleaning Quote Flow -->
+        <div id="tab-1" class="tab-content">
+          <div id="facade-quote-flow">
+            <!-- Step 1: Address -->
+            <div class="quote-step active" data-step="1">
+              <h2 class="heading-style-h3" style="color: #000;">Property Address</h2>
+              <p style="color: #666;">Where is the building located?</p>
+              <div class="form-group">
+                <label class="form-label">Property Address</label>
+                <input type="text" id="facade-address-input" class="form-input-tool" placeholder="Start typing your address...">
+              </div>
+              <div class="quote-navigation">
+                <div></div>
+                <button class="btn-next" onclick="nextFacadeStep(1)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Building Type -->
+            <div class="quote-step" data-step="2">
+              <h2 class="heading-style-h3" style="color: #000;">Building Type</h2>
+              <p style="color: #666;">What type of property is it?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="office">Office building</div>
+                <div class="option-button" data-value="apartment">Apartment / condo</div>
+                <div class="option-button" data-value="hotel">Hotel</div>
+                <div class="option-button" data-value="retail">Retail / storefront</div>
+                <div class="option-button" data-value="mall">Mall / mixed-use</div>
+                <div class="option-button" data-value="other">Other commercial</div>
+              </div>
+              <input type="hidden" id="facade-building-type">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(2)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(2)" id="facade-btn-next-2" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Floors -->
+            <div class="quote-step" data-step="3">
+              <h2 class="heading-style-h3" style="color: #000;">Number of Floors</h2>
+              <p style="color: #666;">This helps us determine the cleaning tier.</p>
+              <div class="form-group">
+                <label class="form-label">Number of floors</label>
+                <input type="number" id="facade-floors-input" class="form-input-tool" placeholder="e.g. 10" min="1">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(3)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(3)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Facade Surface Type -->
+            <div class="quote-step" data-step="4">
+              <h2 class="heading-style-h3" style="color: #000;">Facade Surface Type</h2>
+              <p style="color: #666;">What is the primary material of the facade?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="glass">Glass curtain wall</div>
+                <div class="option-button" data-value="concrete">Concrete</div>
+                <div class="option-button" data-value="brick">Brick</div>
+                <div class="option-button" data-value="stone">Stone</div>
+                <div class="option-button" data-value="metal">Metal panels</div>
+                <div class="option-button" data-value="mixed">Mixed materials</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="facade-surface-type">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(4)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(4)" id="facade-btn-next-4" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 5: Facade Size -->
+            <div class="quote-step" data-step="5">
+              <h2 class="heading-style-h3" style="color: #000;">Approximate Facade Size</h2>
+              <p style="color: #666;">Select a range or enter square footage manually.</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="small">Small (< 10k sq ft)</div>
+                <div class="option-button" data-value="medium">Medium (10k-50k sq ft)</div>
+                <div class="option-button" data-value="large">Large (50k-150k sq ft)</div>
+                <div class="option-button" data-value="very_large">Very Large (150k-300k sq ft)</div>
+                <div class="option-button" data-value="complex">Complex (300k+ sq ft)</div>
+                <div class="option-button" data-value="manual">Enter manually</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="facade-size-type">
+              <div id="facade-manual-sqft" style="display: none; margin-top: 20px;">
+                <label class="form-label">Facade square footage</label>
+                <input type="number" id="facade-sqft-input" class="form-input-tool" placeholder="e.g. 250000">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(5)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(5)" id="facade-btn-next-5" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 6: Primary Issue -->
+            <div class="quote-step" data-step="6">
+              <h2 class="heading-style-h3" style="color: #000;">Primary Issue</h2>
+              <p style="color: #666;">What is the main concern for the cleaning?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="pollution">Dirt / pollution buildup</div>
+                <div class="option-button" data-value="mold">Mold / algae</div>
+                <div class="option-button" data-value="stains">Hard water stains</div>
+                <div class="option-button" data-value="efflorescence">Efflorescence</div>
+                <div class="option-button" data-value="general">General maintenance</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="facade-issue">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(6)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(6)" id="facade-btn-next-6" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 7: Last Cleaned -->
+            <div class="quote-step" data-step="7">
+              <h2 class="heading-style-h3" style="color: #000;">Last Time the Facade Was Cleaned</h2>
+              <div class="options-grid">
+                <div class="option-button" data-value="6months">6 months ago</div>
+                <div class="option-button" data-value="1year">1 year ago</div>
+                <div class="option-button" data-value="2years">2 years ago</div>
+                <div class="option-button" data-value="4years">4+ years ago</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="facade-last-cleaned">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(7)">Back</button>
+                <button class="btn-next" onclick="nextFacadeStep(7)" id="facade-btn-next-7" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 8: Contact Info -->
+            <div class="quote-step" data-step="8">
+              <h2 class="heading-style-h3" style="color: #000;">Contact Information</h2>
+              <p style="color: #666;">Enter your details to reveal the estimate.</p>
+              <div class="form-group">
+                <div class="options-grid">
+                  <div>
+                    <label class="form-label">First Name</label>
+                    <input type="text" id="facade-first-name" class="form-input-tool" required>
+                  </div>
+                  <div>
+                    <label class="form-label">Last Name</label>
+                    <input type="text" id="facade-last-name" class="form-input-tool" required>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company Name</label>
+                <input type="text" id="facade-company-name" class="form-input-tool">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="facade-phone" class="form-input-tool" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="facade-email" class="form-input-tool" required>
+              </div>
+              <div class="form-group">
+                <label style="display: flex; align-items: center; cursor: pointer; color: #000;">
+                  <input type="checkbox" id="facade-text-updates" style="margin-right: 10px;">
+                  Receive updates via text
+                </label>
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevFacadeStep(8)">Back</button>
+                <button class="btn-submit" onclick="calculateFacadeEstimate()">Show My Estimate</button>
+              </div>
+            </div>
+
+            <!-- Step 9: Results -->
+            <div class="quote-step" data-step="9">
+              <div id="facade-estimate-result">
+                <div id="pdf-content-facade">
+                  <h2 class="heading-style-h3" style="color: #000;">Estimated Facade Cleaning Range</h2>
+                  <div class="estimate-range">
+                    <div class="estimate-price" id="facade-price-range" style="color: #000;">$0 - $0</div>
+                    <p style="color: #666;">Based on your facade information.</p>
+                  </div>
+                  <p class="estimate-disclaimer">
+                    Estimates are provided as a pricing guide only based on the information submitted and are not a final quote. Final pricing may vary depending on building conditions, access, and an on-site evaluation.
+                  </p>
+                </div>
+                <div class="result-actions" style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                  <button class="button-main" onclick="showPreview('facade')" style="background: #000; color: #fff; grid-column: span 2;">
+                    <i data-lucide="eye" style="width: 18px; height: 18px; margin-right: 8px;"></i>Preview My Quote
+                  </button>
+                  <button class="button-main is-secondary" onclick="downloadPDF('facade')" style="background: #f0f0f0; color: #333; border: 1px solid #ddd;">
+                    <i data-lucide="download" style="width: 18px; height: 18px; margin-right: 8px;"></i>Download PDF
+                  </button>
+                  <button class="button-main" onclick="emailQuote('facade')" style="background: #d9f132; color: #000;">
+                    <i data-lucide="mail" style="width: 18px; height: 18px; margin-right: 8px;"></i>Email Quote
+                  </button>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button" style="width: 100%;">Schedule Building Assessment</a>
+                </div>
+              </div>
+              <div id="facade-not-sure-result" style="display: none; text-align: center;">
+                <h2 class="heading-style-h3" style="color: #000;">Get a Precise Estimate</h2>
+                <p style="color: #666;">Some buildings require additional details to estimate accurately.</p>
+                <div style="margin-top: 30px;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button">Schedule Building Assessment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Roof Washing Quote Flow -->
+        <div id="tab-2" class="tab-content">
+          <div id="roof-quote-flow">
+            <!-- Step 1: Address -->
+            <div class="quote-step active" data-step="1">
+              <h2 class="heading-style-h3" style="color: #000;">Property Address</h2>
+              <p style="color: #666;">Where is the property located?</p>
+              <div class="form-group">
+                <label class="form-label">Property Address</label>
+                <input type="text" id="roof-address-input" class="form-input-tool" placeholder="Start typing your address...">
+              </div>
+              <div class="quote-navigation">
+                <div></div>
+                <button class="btn-next" id="roof-btn-next-1" onclick="nextRoofStep(1)">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Building Type -->
+            <div class="quote-step" data-step="2">
+              <h2 class="heading-style-h3" style="color: #000;">Building Type</h2>
+              <p style="color: #666;">What type of property is it?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="residential">Residential Home</div>
+                <div class="option-button" data-value="commercial">Commercial Building</div>
+                <div class="option-button" data-value="industrial">Industrial Facility</div>
+                <div class="option-button" data-value="hoa">HOA / Multi-family</div>
+              </div>
+              <input type="hidden" id="roof-building-type">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(2)">Back</button>
+                <button class="btn-next" onclick="nextRoofStep(2)" id="roof-btn-next-2" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Roof Pitch -->
+            <div class="quote-step" data-step="3">
+              <h2 class="heading-style-h3" style="color: #000;">Roof Pitch</h2>
+              <p style="color: #666;">How steep is the roof?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="flat">Flat</div>
+                <div class="option-button" data-value="low">Low Slope</div>
+                <div class="option-button" data-value="medium">Medium Slope</div>
+                <div class="option-button" data-value="steep">Steep / Complex</div>
+              </div>
+              <input type="hidden" id="roof-pitch">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(3)">Back</button>
+                <button class="btn-next" onclick="nextRoofStep(3)" id="roof-btn-next-3" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Roof Material -->
+            <div class="quote-step" data-step="4">
+              <h2 class="heading-style-h3" style="color: #000;">Roof Material</h2>
+              <p style="color: #666;">What is the primary material?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="asphalt">Asphalt Shingle</div>
+                <div class="option-button" data-value="tile">Clay / Concrete Tile</div>
+                <div class="option-button" data-value="metal">Metal</div>
+                <div class="option-button" data-value="tpo">TPO / Membrane</div>
+                <div class="option-button" data-value="other">Other</div>
+              </div>
+              <input type="hidden" id="roof-material">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(4)">Back</button>
+                <button class="btn-next" onclick="nextRoofStep(4)" id="roof-btn-next-4" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 5: Roof Size -->
+            <div class="quote-step" data-step="5">
+              <h2 class="heading-style-h3" style="color: #000;">Approximate Roof Size</h2>
+              <p style="color: #666;">Select a range or enter square footage manually.</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="small">Small (< 2k sq ft)</div>
+                <div class="option-button" data-value="medium">Medium (2k-5k sq ft)</div>
+                <div class="option-button" data-value="large">Large (5k-15k sq ft)</div>
+                <div class="option-button" data-value="commercial_large">Commercial Large (15k+ sq ft)</div>
+                <div class="option-button" data-value="manual">Enter manually</div>
+                <div class="option-button" data-value="not_sure">Not sure</div>
+              </div>
+              <input type="hidden" id="roof-size-type">
+              <div id="roof-manual-sqft" style="display: none; margin-top: 20px;">
+                <label class="form-label">Roof square footage</label>
+                <input type="number" id="roof-sqft-input" class="form-input-tool" placeholder="e.g. 3500">
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(5)">Back</button>
+                <button class="btn-next" onclick="nextRoofStep(5)" id="roof-btn-next-5" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 6: Roof Condition -->
+            <div class="quote-step" data-step="6">
+              <h2 class="heading-style-h3" style="color: #000;">Roof Condition</h2>
+              <p style="color: #666;">What is the primary cleaning issue?</p>
+              <div class="options-grid">
+                <div class="option-button" data-value="dirt">General Dirt / Dust</div>
+                <div class="option-button" data-value="moss">Moss / Algae Growth</div>
+                <div class="option-button" data-value="stains">Heavy Staining</div>
+                <div class="option-button" data-value="maintenance">Routine Maintenance</div>
+              </div>
+              <input type="hidden" id="roof-condition">
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(6)">Back</button>
+                <button class="btn-next" onclick="nextRoofStep(6)" id="roof-btn-next-6" disabled>Next</button>
+              </div>
+            </div>
+
+            <!-- Step 7: Contact Info -->
+            <div class="quote-step" data-step="7">
+              <h2 class="heading-style-h3" style="color: #000;">Contact Information</h2>
+              <p style="color: #666;">Enter your details to reveal the estimate.</p>
+              <div class="form-group">
+                <div class="options-grid">
+                  <div>
+                    <label class="form-label">First Name</label>
+                    <input type="text" id="roof-first-name" class="form-input-tool" required>
+                  </div>
+                  <div>
+                    <label class="form-label">Last Name</label>
+                    <input type="text" id="roof-last-name" class="form-input-tool" required>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="roof-phone" class="form-input-tool" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="roof-email" class="form-input-tool" required>
+              </div>
+              <div class="quote-navigation">
+                <button class="btn-prev" onclick="prevRoofStep(7)">Back</button>
+                <button class="btn-submit" onclick="calculateRoofEstimate()">Show My Estimate</button>
+              </div>
+            </div>
+
+            <!-- Step 8: Results -->
+            <div class="quote-step" data-step="8">
+              <div id="roof-estimate-result">
+                <div id="pdf-content-roof">
+                  <h2 class="heading-style-h3" style="color: #000;">Estimated Roof Wash Range</h2>
+                  <div class="estimate-range">
+                    <div class="estimate-price" id="roof-price-range" style="color: #000;">$0 - $0</div>
+                    <p style="color: #666;">Based on your roof information.</p>
+                  </div>
+                  <p class="estimate-disclaimer">
+                    Estimates are provided as a pricing guide only. Final pricing may vary depending on access, condition, and on-site evaluation.
+                  </p>
+                </div>
+                <div class="result-actions" style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                  <button class="button-main" onclick="showPreview('roof')" style="background: #000; color: #fff; grid-column: span 2;">
+                    <i data-lucide="eye" style="width: 18px; height: 18px; margin-right: 8px;"></i>Preview My Quote
+                  </button>
+                  <button class="button-main is-secondary" onclick="downloadPDF('roof')" style="background: #f0f0f0; color: #333; border: 1px solid #ddd;">
+                    <i data-lucide="download" style="width: 18px; height: 18px; margin-right: 8px;"></i>Download PDF
+                  </button>
+                  <button class="button-main" onclick="emailQuote('roof')" style="background: #d9f132; color: #000;">
+                    <i data-lucide="mail" style="width: 18px; height: 18px; margin-right: 8px;"></i>Email Quote
+                  </button>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button" style="width: 100%;">Schedule Roof Inspection</a>
+                </div>
+              </div>
+              <div id="roof-not-sure-result" style="display: none; text-align: center;">
+                <h2 class="heading-style-h3" style="color: #000;">Get a Precise Estimate</h2>
+                <p style="color: #666;">No worries, we would have one of our specialists take a look and get an estimate with you.</p>
+                <div style="margin-top: 30px;">
+                  <a href="https://calendly.com/ops-hankrobotics/30min" class="button-main w-button">Schedule Roof Inspection</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000 !important; background: rgba(0,0,0,0.9);">
+    <div class="modal-container" style="max-width: 900px; height: 85vh; padding: 0; z-index: 100001 !important; box-shadow: 0 0 50px rgba(0,0,0,0.5);">
+      <div style="background: #000; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="color: #fff; margin: 0; font-size: 18px;">Quote Preview</h3>
+        <span class="modal-close" onclick="closePreview()" style="color: #fff; position: relative; top: 0; right: 0; font-size: 24px;">&times;</span>
+      </div>
+      <div id="previewContent" style="flex: 1; overflow-y: auto; padding: 40px; background: #555; display: flex; justify-content: center; align-items: flex-start;">
+      </div>
+      <div style="background: #f9f9f9; padding: 20px 25px; display: flex; justify-content: flex-end; gap: 15px; border-top: 1px solid #eee;">
+        <button class="button-main" id="previewDownloadBtn" style="background: #d9f132; color: #000; padding: 10px 25px;">Download PDF</button>
+        <button class="button-main is-secondary" onclick="closePreview()" style="background: #eee; color: #333; border: 1px solid #ddd; padding: 10px 25px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtoM346Xm-ZO5WuaW_tVLsES1auomzu1g&libraries=places"></script>
+  <script src="js/property-cleaning-tools.js" type="text/javascript"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+    
+    function openToolModal() {
+      document.getElementById('toolModal').classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeToolModal() {
+      document.getElementById('toolModal').classList.remove('is-active');
+      document.body.style.overflow = '';
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').style.display = 'none';
+    }
+  </script>
+
+
+
+    <section class="section_footer">
+      <div class="footer-top-grid">
+        <div class="container-large">
+          <div class="padding-global padding-section-medium">
+            <div class="div-block-116">
+              <div data-w-id="aaf728a2-a8c7-d9f6-ef66-201c062bed35" class="logo-and-contact">
+                <div class="div-block-66"><img src="images/Hank-Robotics-Logo-PNG.png" loading="lazy" sizes="100vw" srcset="images/Hank-Robotics-Logo-PNG-p-500.png 500w, images/Hank-Robotics-Logo-PNG-p-800.png 800w, images/Hank-Robotics-Logo-PNG-p-1080.png 1080w, images/Hank-Robotics-Logo-PNG.png 1456w" alt="" class="footer_logo"></div>
+                <div class="div-block-67">
+                  <div class="text-block-15">Contact Info</div>
+                  <div class="text-block-19">Hank Robotics<br></div>
+                  <div class="text-block-16">78 SW 7th St #500, Miami, FL 33130</div>
+                  <div class="text-block-17">‍<strong class="bold-text-6">E-mail:</strong> ops@hankrobotics.com</div>
+                  <div class="text-block-17"><strong class="bold-text-7">Phone:</strong> +1(786) 849-6871</div>
+                </div>
+              </div>
+              <div data-w-id="1e71063e-b762-8d19-b081-3fca7186a7de" class="div-block-69">
+                <div class="div-block-68">
+                  <div class="text-block-18">Sign up for our weekly newsletter<br></div>
+                </div>
+                <div class="div-block-70">
+                  <div class="w-form">
+                    <form id="wf-form-Newsletter-email-form" name="wf-form-Newsletter-email-form" data-name="Newsletter-email-form" method="get" class="form-4" data-wf-page-id="688cca40da41a37b7554f7ef" data-wf-element-id="60e35cb2-93b3-53ca-f12e-417adc189d9f"><input class="form-input w-input" maxlength="256" name="Newsletter-email" data-name="Newsletter-email" placeholder="Your email address" type="email" id="Newsletter-email" required=""><input type="submit" data-wait="Please wait..." class="button-main w-button" value="Subscribe"></form>
+                    <div class="w-form-done">
+                      <div class="text-block-62">Thank you! Your submission has been received!</div>
+                    </div>
+                    <div class="w-form-fail">
+                      <div>Oops! Something went wrong while submitting the form.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="div-block-71">
+                  <div class="text-block-20">Follow us on social media</div>
+                </div>
+                <div class="div-block-72">
+                  <div class="footer_social-icon">
+                    <a href="https://x.com/hankrobotics?s=21" target="_blank" class="w-inline-block">
+                      <div class="icon-1x1-medium w-embed"><svg aria-hidden="true" role="img" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                          <title>X icon</title>
+                          <g>
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                          </g>
+                        </svg></div>
+                    </a>
+                  </div>
+                  <div class="footer_social-icon">
+                    <a href="https://youtube.com/@hankrobotics?feature=shared" target="_blank" class="w-inline-block">
+                      <div class="icon-1x1-medium w-embed"><svg aria-hidden="true" role="img" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                          <title>YouTube icon</title>
+                          <path d="M23.499 6.203a3.008 3.008 0 00-2.089-2.089c-1.87-.501-9.4-.501-9.4-.501s-7.509-.01-9.399.501a3.008 3.008 0 00-2.088 2.09A31.258 31.26 0 000 12.01a31.258 31.26 0 00.523 5.785 3.008 3.008 0 002.088 2.089c1.869.502 9.4.502 9.4.502s7.508 0 9.399-.502a3.008 3.008 0 002.089-2.09 31.258 31.26 0 00.5-5.784 31.258 31.26 0 00-.5-5.808zm-13.891 9.4V8.407l6.266 3.604z"></path>
+                        </svg></div>
+                    </a>
+                  </div>
+                  <div class="footer_social-icon">
+                    <a href="https://www.instagram.com/hankrobotics/" target="_blank" class="w-inline-block">
+                      <div class="icon-1x1-medium w-embed"><svg aria-hidden="true" role="img" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <title>Instagram icon</title>
+                          <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"></path>
+                        </svg></div>
+                    </a>
+                  </div>
+                  <div class="footer_social-icon">
+                    <a href="https://www.linkedin.com/company/hank-robotics-llc/" target="_blank" class="w-inline-block">
+                      <div class="icon-1x1-medium w-embed"><svg aria-hidden="true" role="img" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <title>LinkedIn icon</title>
+                          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                        </svg></div>
+                    </a>
+                  </div>
+                </div>
+                <div class="footer_links">
+                  <a href="terms-of-service" class="footer_link">Terms of Service </a>
+                  <a href="privacy-policy" class="footer_link">Privacy Policy</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-grid">
+        <div class="padding-global">
+          <div class="w-layout-blockcontainer container-large w-container">
+            <div data-w-id="9e14a837-11cc-048f-c55f-1f4aebb95a39" class="text-block-21"><strong class="bold-text-12">Hank Robotics</strong><strong class="bold-text-9">®<br>is a registered trademark and trade name of My Hank Inc.  <br>For inquiries please use our listed contact info.<br><br>Copyright 2026 © My Hank Inc. All rights reserved</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=688cca40da41a37b7554f7ae" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="js/webflow.js" type="text/javascript"></script><!--  Google Tag Manager (noscript)  -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N87R7CBJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!--  End Google Tag Manager (noscript)  -->
+  <!--  GSAP core + ScrollTrigger (load once site-wide)  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
+  <style>
+  /* optional but helps smoothness */
+  .section_hero [data-will] { will-change: transform, opacity; }
+</style>
+  <script>
+(function () {
+  // Run once when the page is fully loaded
+  window.addEventListener("load", initAnimations);
+  function initAnimations() {
+    gsap.registerPlugin(ScrollTrigger);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    gsap.defaults({ ease: "power2.out", duration: 0.9 });
+    /* =========================
+       HERO
+       ========================= */
+    (function heroBlock(){
+      const hero      = document.querySelector(".section_hero");
+      if (!hero) return;
+    })();
+    /* =========================
+       PROBLEM & SOLUTION (2-col blocks)
+       ========================= */
+    (function problemSolution(){
+      gsap.utils.toArray(".section_problem-and-solution .layout-grid-2col").forEach(block => {
+        // content cols
+        block.querySelectorAll("[class*='solution_content']").forEach(col => {
+          const items = col.querySelectorAll("h2, h3, p, .button-main");
+          if (!items.length) return;
+          gsap.from(items, {
+            y: 24, autoAlpha: 0, stagger: 0.08,
+            scrollTrigger: { trigger: col, start: "top 75%", toggleActions: "play none none reverse" }
+          });
+        });
+        // images
+        block.querySelectorAll(".solution_image-wrap").forEach(wrap => {
+          const img = wrap.querySelector("img, .problem_img") || wrap;
+          gsap.from(wrap, {
+            y: 30, scale: 0.98, autoAlpha: 0,
+            scrollTrigger: { trigger: wrap, start: "top 80%", toggleActions: "play none none reverse" }
+          });
+          gsap.from(img, {
+            rotate: 1.5, duration: 0.8,
+            scrollTrigger: { trigger: wrap, start: "top 80%", toggleActions: "play none none reverse" }
+          });
+          gsap.to(img, {
+            yPercent: -10,
+            scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: 0.4 }
+          });
+        });
+      });
+      // gentle nudge for first H2 on load
+      const firstH2 = document.querySelector(".section_problem-and-solution [class*='solution_content'] h2");
+      if (firstH2) gsap.from(firstH2, { y: 18, autoAlpha: 0, duration: 0.7, delay: 0.1 });
+    })();
+    /* =========================
+       OUR WORKING PROCESS (rows)
+       ========================= */
+    (function workingProcess(){
+      const section = document.querySelector(".section_our-working-process");
+      if (!section) return;
+      const stickyTitle = section.querySelector("[class*='RT Sticky']");
+      if (stickyTitle) {
+        gsap.from(stickyTitle, {
+          x: -30, autoAlpha: 0, duration: 0.8,
+          scrollTrigger: { trigger: section, start: "top 75%", toggleActions: "play none none reverse" }
+        });
+      }
+      section.querySelectorAll("[class*='Service Process Step']").forEach(row => {
+        const numCol  = row.querySelector("[class*='Service Step Num']");
+        const infoCol = row.querySelector("[class*='Service Step Info']");
+        const h3 = infoCol ? infoCol.querySelector("h3") : null;
+        const p  = infoCol ? infoCol.querySelector("p")  : null;
+        const lines = row.querySelectorAll("hr, [class*='divider'], [class*='line']");
+        if (numCol)  gsap.set(numCol,  { y: 18, autoAlpha: 0, scale: 0.96 });
+        if (infoCol) gsap.set(infoCol, { y: 18, autoAlpha: 0 });
+        lines.forEach(l => gsap.set(l, { transformOrigin: "left center", scaleX: 0 }));
+        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 75%", toggleActions: "play none none reverse" }});
+        if (numCol) tl.to(numCol, { y: 0, autoAlpha: 1, scale: 1, duration: 0.6 });
+        if (lines.length) tl.to(lines, { scaleX: 1, duration: 0.5 }, "-=0.3");
+        if (infoCol) {
+          const toStagger = [h3, p].filter(Boolean);
+          tl.to(infoCol, { y: 0, autoAlpha: 1, duration: 0.6 }, "-=0.25");
+          if (toStagger.length) tl.from(toStagger, { y: 12, autoAlpha: 0, stagger: 0.08, duration: 0.45 }, "<");
+        }
+      });
+      gsap.to(section.querySelectorAll("[class*='Service Step Num']"), {
+        yPercent: -10,
+        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.4 }
+      });
+    })();
+    /* =========================
+       CHEMISTRY EXPERTISE
+       ========================= */
+    (function chemistrySection(){
+      const section = document.querySelector(".section_chemistry-expertise");
+      if (!section) return;
+      const topContent = section.querySelector(".padding-section-large");
+      const bottomContent = section.querySelector(".padding-section-medium");
+      
+      if (topContent) {
+        gsap.from(topContent.querySelectorAll("h2, .text-size-medium"), {
+          y: 20, autoAlpha: 0, stagger: 0.1, duration: 0.7,
+          scrollTrigger: { trigger: topContent, start: "top 80%", toggleActions: "play none none reverse" }
+        });
+        gsap.from(topContent.querySelector(".chemistry-image-wrapper"), {
+          y: 30, autoAlpha: 0, scale: 0.98, duration: 0.8, delay: 0.2,
+          scrollTrigger: { trigger: topContent, start: "top 70%", toggleActions: "play none none reverse" }
+        });
+        gsap.from(topContent.querySelectorAll(".chemistry-label"), {
+          scale: 0.8, autoAlpha: 0, stagger: 0.1, duration: 0.5, delay: 0.6,
+          scrollTrigger: { trigger: topContent, start: "top 60%", toggleActions: "play none none reverse" }
+        });
+      }
+      
+      if (bottomContent) {
+        gsap.from(bottomContent.querySelectorAll(".facade-types-divider, .downward-triangle, h2, .text-size-medium"), {
+          y: 15, autoAlpha: 0, stagger: 0.1, duration: 0.6,
+          scrollTrigger: { trigger: bottomContent, start: "top 85%", toggleActions: "play none none reverse" }
+        });
+      }
+    })();
+    /* =========================
+       TESTIMONIALS
+       ========================= */
+    (function testimonials(){
+      const testiSection = document.querySelector(".section_testimonials");
+      if (!testiSection) return;
+      const headingWrap = testiSection.querySelector(".section-heading");
+      if (headingWrap) {
+        gsap.from(headingWrap.querySelectorAll("h2, .text-size-medium"), {
+          y: 22, autoAlpha: 0, stagger: 0.08, duration: 0.7,
+          scrollTrigger: { trigger: headingWrap, start: "top 80%", toggleActions: "play none none reverse" }
+        });
+      }
+      const card     = testiSection.querySelector(".uui-testimonial10_component");
+      const lightbox = card?.querySelector(".uui-testimonial10_lightbox");
+      const content  = card?.querySelector(".uui-testimonial10_content");
+      if (card) {
+        gsap.from(card, {
+          y: 28, autoAlpha: 0, scale: 0.98, duration: 0.8,
+          scrollTrigger: { trigger: card, start: "top 75%", toggleActions: "play none none reverse" }
+        });
+      }
+      if (lightbox) {
+        const supportsClip = CSS.supports("clip-path", "inset(0% 0% 0% 0% round 24px)");
+        if (supportsClip) {
+          gsap.set(lightbox, { clipPath: "inset(0% 100% 0% 0% round 24px)" });
+          gsap.to(lightbox, {
+            clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 0.8,
+            scrollTrigger: { trigger: card || lightbox, start: "top 75%", toggleActions: "play none none reverse" }
+          });
+        } else {
+          gsap.from(lightbox, {
+            x: -30, autoAlpha: 0, duration: 0.8,
+            scrollTrigger: { trigger: card || lightbox, start: "top 75%", toggleActions: "play none none reverse" }
+          });
+        }
+        const playBtn = lightbox.querySelector("[class*='play-icon']");
+        if (playBtn) gsap.to(playBtn, { scale: 1.06, repeat: -1, yoyo: true, duration: 1.2, ease: "power1.inOut" });
+      }
+      if (content) {
+        const stars   = content.querySelectorAll(".uui-testimonial10_rating-icon");
+        const quoteH3 = content.querySelector("h3, .heading-style-h3");
+        const client  = content.querySelector(".uui-testimonial10_client, [class*='client-info']");
+        if (stars.length) {
+          gsap.from(stars, {
+            scale: 0, rotate: -20, transformOrigin: "center", stagger: 0.06, duration: 0.35,
+            scrollTrigger: { trigger: content, start: "top 80%", toggleActions: "play none none reverse" }
+          });
+        }
+        gsap.from([quoteH3, client], {
+          y: 16, autoAlpha: 0, stagger: 0.08, duration: 0.6,
+          scrollTrigger: { trigger: content, start: "top 80%", toggleActions: "play none none reverse" }
+        });
+      }
+    })();
+    /* =========================
+       CTA
+       ========================= */
+    (function ctaSection(){
+      const cta = document.querySelector(".section_cta");
+      if (!cta) return;
+      const block      = cta.querySelector(".uui-padding-vertical-xhuge") || cta;
+      const headWrap   = cta.querySelector(".cta_section-heading");
+      const sub        = cta.querySelector(".cta_subtitle, .text-size-medium");
+      const form       = cta.querySelector(".uui-cta10_form, .uui-form_component, form");
+      const formInputs = cta.querySelectorAll("input:not([type='submit']):not([type='hidden']), textarea, select, .w-input");
+      const btn        = cta.querySelector(".button-main, .w-button, button[type='submit'], input[type='submit']");
+      const policy     = cta.querySelector(".cta_section-privacy-policy, .text-size-small");
+      gsap.from(block, {
+        y: 24, autoAlpha: 0, scale: 0.99, duration: 0.8,
+        scrollTrigger: { trigger: cta, start: "top 80%", toggleActions: "play none none reverse" }
+      });
+      if (headWrap) {
+        gsap.from(headWrap.querySelectorAll("h2, .heading-style-h2"), {
+          y: 18, autoAlpha: 0, duration: 0.6,
+          scrollTrigger: { trigger: headWrap, start: "top 85%", toggleActions: "play none none reverse" }
+        });
+      }
+      if (sub) {
+        gsap.from(sub, {
+          y: 14, autoAlpha: 0, duration: 0.55, delay: 0.05,
+          scrollTrigger: { trigger: headWrap || cta, start: "top 85%", toggleActions: "play none none reverse" }
+        });
+      }
+      if (form) {
+        const toStagger = [...formInputs];
+        if (btn) toStagger.push(btn);
+        if (toStagger.length) {
+          gsap.from(toStagger, {
+            y: 14, autoAlpha: 0, stagger: 0.07, duration: 0.5,
+            scrollTrigger: { trigger: form, start: "top 85%", toggleActions: "play none none reverse" }
+          });
+        }
+      }
+      if (policy) {
+        gsap.from(policy, {
+          y: 10, autoAlpha: 0, duration: 0.45, delay: 0.05,
+          scrollTrigger: { trigger: form || cta, start: "top 85%", toggleActions: "play none none reverse" }
+        });
+      }
+      // Button micro-interaction
+      if (btn) {
+        const enter = () => gsap.to(btn, { y: -2, scale: 1.02, duration: 0.2, ease: "power1.out" });
+        const leave = () => gsap.to(btn, { y:  0, scale: 1.00, duration: 0.2, ease: "power1.out" });
+        ["mouseenter","focusin"].forEach(ev => btn.addEventListener(ev, enter));
+        ["mouseleave","focusout","blur"].forEach(ev => btn.addEventListener(ev, leave));
+      }
+    })();
+    // Safety: refresh once Webflow finishes lazy render/layout
+    setTimeout(() => ScrollTrigger.refresh(), 150);
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+})();
+</script>
+<link href="/css/custom-nav.css?v=1.1" rel="stylesheet" type="text/css" />
+</body>
+</html>
