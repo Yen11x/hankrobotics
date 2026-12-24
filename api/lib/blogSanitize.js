@@ -100,7 +100,7 @@ const UNLINKED_SENTENCE_REWRITES = [
   ],
   [
     'See 40-year recertification cleaning in Miami.',
-    'Cleaning can also be part of 40-year recertification in Miami.',
+    'Cleaning can be part of preparing a building for 40-year recertification in Miami.',
   ],
   [
     ' You can read more about how this works on our building facade cleaning page.',
@@ -108,7 +108,7 @@ const UNLINKED_SENTENCE_REWRITES = [
   ],
   [
     'You can also explore our building facade cleaning services to understand what is included in a typical program.',
-    'It is also useful to understand what is included in a typical building facade cleaning program.',
+    'It helps to know what is included in a typical building facade cleaning program.',
   ],
   [
     'We go into the difference between moss, lichen and algae on our roof moss removal page.',
