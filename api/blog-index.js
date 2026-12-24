@@ -1,63 +1,76 @@
 const fs = require('fs');
 const path = require('path');
 const { query } = require('./lib/db');
-const { escapeHtml, cleanTitle, cleanCategory, resolveImageUrl } = require('./lib/blogSanitize');
+const { escapeHtml, cleanTitle } = require('./lib/blogSanitize');
 
+// blog.html is served by Vercel as a static file at /blog (cleanUrls), and the
+// filesystem takes precedence over the /blog -> /api/blog-index rewrite. The
+// template therefore lives in blog-template.html, which has no /blog route.
 let cachedBlogHtml = null;
 function getBlogTemplate() {
   if (!cachedBlogHtml) {
-    cachedBlogHtml = fs.readFileSync(path.join(process.cwd(), 'blog.html'), 'utf8');
+    cachedBlogHtml = fs.readFileSync(path.join(process.cwd(), 'blog-template.html'), 'utf8');
   }
   return cachedBlogHtml;
 }
 
+// Return the inner HTML of <div id="news-container">...</div>, matching nested divs.
+function getContainerContents(html) {
+  const open = /<div([^>]*id="news-container"[^>]*)>/i.exec(html);
+  if (!open) return null;
+  const start = open.index + open[0].length;
+  const tag = /<div\b[^>]*>|<\/div\s*>/gi;
+  tag.lastIndex = start;
+  let depth = 1;
+  let m;
+  while ((m = tag.exec(html))) {
+    if (m[0][1] === '/') {
+      depth--;
+      if (depth === 0) return { open, start, end: m.index, closeEnd: m.index + m[0].length };
+    } else if (!/\/>$/.test(m[0])) {
+      depth++;
+    }
+  }
+  return null;
+}
+
 module.exports = async (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   try {
     const { rows } = await query(`
-      SELECT id, title, category, description, author, url_slug, created_at,
-        CASE
-          WHEN image_url LIKE 'data:%' AND url_slug IS NOT NULL AND url_slug <> ''
-            THEN '/api/blogs/image?slug=' || url_slug
-          ELSE image_url
-        END AS image_url
+      SELECT id, title, url_slug
       FROM news
       WHERE url_slug IS NOT NULL AND url_slug <> ''
       ORDER BY created_at DESC
     `);
 
+    // Same placeholder filter as js/blog.js.
     const posts = rows.filter(p => {
       const t = (p.title || '').toLowerCase();
-      return !t.includes('sample blog') && !t.includes('test post');
+      const s = (p.url_slug || '').toLowerCase();
+      return !t.includes('sample blog') && !t.includes('test post') &&
+        !s.includes('sample-blog') && !s.includes('test-post');
     });
 
-    const cardsHtml = posts.map(post => {
-      const title = cleanTitle(post.title);
-      const cat = cleanCategory(post.category);
-      const desc = String(post.description || '').replace(/\s+/g, ' ').trim();
-      const shortDesc = desc.length > 150 ? desc.slice(0, 147) + '...' : desc;
-      const img = resolveImageUrl(post);
-      const dateStr = post.created_at ? new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-      return '<a href="/blog/' + encodeURIComponent(post.url_slug) + '" class="ssr-blog-card" style="display:flex;flex-direction:column;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;">' +
-        '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(title) + '" loading="lazy" width="600" height="338" style="width:100%;height:200px;object-fit:cover;display:block;">' +
-        '<div style="padding:18px;display:flex;flex-direction:column;gap:8px;flex:1;">' +
-          '<div style="font-size:12px;color:#E5F937;text-transform:uppercase;letter-spacing:0.04em;">' + escapeHtml(cat) + (dateStr ? ' &middot; ' + escapeHtml(dateStr) : '') + '</div>' +
-          '<h3 style="margin:0;font-size:18px;line-height:1.35;color:#fff;">' + escapeHtml(title) + '</h3>' +
-          (shortDesc ? '<p style="margin:0;font-size:14px;line-height:1.5;color:#bbb;">' + escapeHtml(shortDesc) + '</p>' : '') +
-        '</div>' +
-      '</a>';
-    }).join('');
+    const linksHtml = posts.map(post =>
+      '<li><a href="/blog/' + encodeURIComponent(post.url_slug) + '">' + escapeHtml(cleanTitle(post.title)) + '</a></li>'
+    ).join('');
+
+    // The links sit in <noscript>, which browsers that run JavaScript never
+    // display. The template's loading skeletons stay in place, and js/blog.js
+    // loads the posts exactly as before, so visitors see no change.
+    const listHtml = '<noscript><nav class="ssr-blog-links" aria-label="All blog posts"><ul>' + linksHtml + '</ul></nav></noscript>';
 
     let html = getBlogTemplate();
-    html = html.replace(/<h1([^>]*id="featured-title"[^>]*)>[\s\S]*?<\/h1>/i, '<h1$1>Drone &amp; Exterior Cleaning Blog</h1>');
-    html = html.replace(/<div([^>]*id="news-container"[^>]*)>[\s\S]*?<\/div>/i, '<div$1>' + cardsHtml + '</div>');
-    html = html.replace(/<\/head>/i, '  <script>window.__SSR_BLOG_INDEX__ = true;</script>\n</head>');
+    const c = getContainerContents(html);
+    if (c) {
+      html = html.slice(0, c.start) + listHtml + html.slice(c.start);
+    }
 
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     return res.status(200).send(html);
   } catch (error) {
     console.error('SSR blog index error:', error);
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(200).send(getBlogTemplate());
   }
 };
