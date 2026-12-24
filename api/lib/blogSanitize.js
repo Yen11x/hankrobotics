@@ -1,9 +1,9 @@
 function escapeHtml(str) {
   return String(str || '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&' + 'amp;')
+    .replace(/</g, '&' + 'lt;')
+    .replace(/>/g, '&' + 'gt;')
+    .replace(/"/g, '&' + 'quot;')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,7 +52,7 @@ const MISSING_LINK_PATHS = new Set([
 ]);
 
 function isMissingLinkHref(href) {
-  let h = String(href || '').trim().replace(/&/gi, '&');
+  let h = String(href || '').trim().replace(new RegExp('&' + 'amp;', 'gi'), '&');
   if (!h || h.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(h)) return false;
   let path;
   if (h.startsWith('//')) h = 'https:' + h;
