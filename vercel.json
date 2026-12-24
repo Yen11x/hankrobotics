@@ -3,8 +3,16 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/blog",
+      "destination": "/api/blog-index"
+    },
+    {
       "source": "/blog/:slug",
-      "destination": "/blog-detail"
+      "destination": "/api/blog-render?slug=:slug"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/api/reviews-render"
     },
     {
       "source": "/sitemap.xml",
@@ -16,6 +24,80 @@
       "source": "/hank-ai",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hankrobotics.com"
+        }
+      ],
+      "destination": "https://www.hankrobotics.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:city.html",
+      "destination": "/locations/:city",
+      "permanent": true
+    },
+    {
+      "source": "/residential-window-cleaning",
+      "destination": "/services/residential-window-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/drone-window-cleaning-near-me",
+      "destination": "/services/drone-window-cleaning-near-me",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-cleaning-deerfield-beach",
+      "destination": "/services/commercial-cleaning-deerfield-beach",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-window-cleaning-near-me",
+      "destination": "/services/commercial-window-cleaning",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/news-detail-demo(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|css|js|woff2))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "functions": {

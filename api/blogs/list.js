@@ -19,15 +19,28 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { rows: posts } = await query('SELECT * FROM news ORDER BY created_at DESC');
+    const { rows: posts } = await query(`
+      SELECT
+        id,
+        title,
+        category,
+        description,
+        author,
+        url_slug,
+        created_at,
+        updated_at,
+        CASE
+          WHEN image_url LIKE 'data:%' AND url_slug IS NOT NULL AND url_slug <> ''
+            THEN '/api/blogs/image?slug=' || url_slug
+          WHEN image_url LIKE 'data:%'
+            THEN '/api/blogs/image?id=' || id::text
+          ELSE image_url
+        END AS image_url
+      FROM news
+      ORDER BY created_at DESC
+    `);
 
-    const debugInfo = {
-      table: 'news',
-      count: posts.length,
-      envSet: { database: !!process.env.DATABASE_URL }
-    };
-
-    return sendSuccess(res, { posts, debug: debugInfo });
+    return sendSuccess(res, { posts, count: posts.length });
   } catch (error) {
     console.error('Error fetching blog posts:', error);
     return sendError(res, 500, 'Failed to fetch blog posts');
