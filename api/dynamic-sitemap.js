@@ -12,6 +12,7 @@ function escapeXml(str) {
 const STATIC_PAGES = [
   "/",
   "/about",
+  "/40-year-recertification",
   "/blog",
   "/building-facade-cleaning/florida",
   "/building-facade-cleaning/florida/boca-raton",
