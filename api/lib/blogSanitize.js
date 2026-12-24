@@ -79,6 +79,31 @@ function sanitizeArticleHtml(rawHtml) {
     [/href=(["'])(?:https?:\/\/(?:www\.)?hankrobotics\.com)?\/industIndustries\/hospitality-hotels\/?\1/gi, 'href="/industries/hospitality-hotels"'],
     [/https?:\/\/(?:www\.)?linkedin\.com\/company\/hank-robotics(?=["'\/]|$)(?!-llc)/gi, 'https://www.linkedin.com/company/hank-robotics-llc/'],
   ];
+  // Old or wrong internal paths in post content -> the live page (avoids 404s and redirect hops)
+  const pathFixes = {
+    '/blog/solar-panel-cleaning-cost-what-florida-property-owners-actually-pay': '/blog/what-you-need-to-know-solar-panel-cleaning-in-miami',
+    '/blog/storefront-window-cleaning-why-retail-glass-needs-its-own-approach': '/services/commercial-window-cleaning',
+    '/blog/beyond-the-boom-lift-miami-drone-cleaning': '/blog/drone-cleaning-vs-boom-lift-cost-time-and-damage-risk-hank-robotics',
+    '/blog/does-roof-cleaning-lower-cooling-costs-florida': '/blog/does-roof-cleaning-lower-cooling-costs-in-florida',
+    '/building-facade-washing': '/services/building-facade-cleaning',
+    '/services/facade-cleaning-near-me': '/services/building-facade-cleaning',
+    '/services/exterior-building-cleaning-near-me': '/services/building-facade-cleaning',
+    '/services/soft-wash-boca-raton': '/roof-cleaning/florida/boca-raton',
+    '/services/window-cleaning-miami-beach': '/drone-window-cleaning/florida/miami-beach',
+    '/services/roof-cleaning-coral-gables': '/roof-cleaning/florida/coral-gables',
+  };
+  for (const [from, to] of Object.entries(pathFixes)) {
+    const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    linkFixes.push([
+      new RegExp('href=(["\'])(?:https?:\\/\\/(?:www\\.)?hankrobotics\\.com)?' + escaped + '\\/?\\1', 'gi'),
+      'href="' + to + '"',
+    ]);
+  }
+  // Insurance wording: total coverage is $6M ($2M GL + $3M excess + $1M auto, plus workers' comp)
+  linkFixes.push(
+    [/\$5M in liability coverage \(\$2M general plus \$3M excess\)/g, "$$6M in insurance coverage ($$2M general liability, $$3M excess liability and $$1M commercial auto, plus workers' compensation)"],
+    [/\$5M in liability coverage/g, '$$6M in insurance coverage'],
+  );
   for (const [pattern, replacement] of linkFixes) {
     html = html.replace(pattern, replacement);
   }
@@ -103,7 +128,6 @@ const BROKEN_LINK_TARGETS = {
   '/services/facade-cleaning': '/services/building-facade-cleaning',
   '/services/building-washing': '/services/building-facade-cleaning',
   '/customers/jw-marriott': '/blog/how-hank-robotics-helped-jw-marriott-cut-faade-cleaning-costs-by-45',
-  '/40-year-recertification': '/thermal-imaging-scan-home-inspection/florida',
   '/services/roof-moss-removal': '/blog/moss-mold-and-roof-condition-how-they-affect-your-quote',
   '/roof-cleaning-cost-calculator': '/property-cleaning-tools',
   '/industries/mixed-use-developments': '/industries/commercial-real-estate',
@@ -124,6 +148,28 @@ function fixBrokenInternalLinks(html) {
 function useWwwInternalLinks(html) {
   return html.replace(/(href=(["']))http:\/\/(?:www\.)?hankrobotics\.com/gi, '$1https://www.hankrobotics.com')
     .replace(/(href=(["']))https:\/\/hankrobotics\.com(?=[\/"'#?]|$)/gi, '$1https://www.hankrobotics.com');
+}
+
+// Replace the inner HTML of the first element with id="<id>", matching the element's
+// real closing tag (a non-greedy regex would stop at the first nested </div>).
+function replaceInnerById(html, id, inner, attrsPatch) {
+  const open = new RegExp('<([a-z0-9]+)([^>]*\\sid="' + id + '"[^>]*)>', 'i');
+  const m = open.exec(html);
+  if (!m) return html;
+  const tag = m[1];
+  const start = m.index;
+  const contentStart = start + m[0].length;
+  const tagRe = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'gi');
+  tagRe.lastIndex = contentStart;
+  let depth = 1, t;
+  while ((t = tagRe.exec(html))) {
+    if (t[1] === '/') depth -= 1; else if (!/\/>$/.test(t[0])) depth += 1;
+    if (depth === 0) {
+      const attrs = attrsPatch ? attrsPatch(m[2]) : m[2];
+      return html.slice(0, start) + '<' + tag + attrs + '>' + inner + html.slice(t.index);
+    }
+  }
+  return html;
 }
 
 function getServiceHubForPost(post) {
@@ -164,6 +210,7 @@ function buildDescription(post, cleanBodyHtml) {
 
 module.exports = {
   escapeHtml,
+  replaceInnerById,
   cleanTitle,
   cleanCategory,
   resolveImageUrl,

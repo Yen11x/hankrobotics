@@ -11,6 +11,7 @@ const PROD_BRANCH = process.env.SITE_PROD_BRANCH || 'main';
 const MODEL = process.env.SITE_AGENT_MODEL || 'claude-opus-5-5';
 const EFFORT = process.env.SITE_AGENT_EFFORT || 'high';
 const MAX_ITERATIONS = 30;
+const DEFAULT_MAX_TOKENS = Number(process.env.SITE_AGENT_MAX_TOKENS) || 16000;
 const MAX_FILES_PER_COMMIT = 40;
 const READ_MAX_LINES = 400;
 const SEARCH_MAX_FILES = 40;
@@ -114,6 +115,16 @@ const TOOLS = [
     input_schema: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string', minLength: 1 } }, required: ['path', 'content'], additionalProperties: false },
   },
   {
+    name: 'clone_file',
+    description: 'Copy an existing page to a NEW path (staged). Use this to start a new page from the closest existing page so the <head>, navigation bar and footer stay identical, then rewrite the content between them with replace_lines. Fails if the target exists.',
+    input_schema: { type: 'object', properties: { source_path: { type: 'string' }, path: { type: 'string', description: 'New file path, e.g. services/drone-roof-cleaning.html' } }, required: ['source_path', 'path'], additionalProperties: false },
+  },
+  {
+    name: 'replace_lines',
+    description: 'Replace an inclusive range of lines (1-based, as shown by read_file) with new_text. Use it for large replacements such as swapping the whole content between the navigation and the footer of a page. Read the file first in this turn; line numbers change after each edit, so read again before another replace_lines on the same file.',
+    input_schema: { type: 'object', properties: { path: { type: 'string' }, start_line: { type: 'integer', minimum: 1 }, end_line: { type: 'integer', minimum: 1 }, new_text: { type: 'string' } }, required: ['path', 'start_line', 'end_line', 'new_text'], additionalProperties: false },
+  },
+  {
     name: 'add_uploaded_file',
     description: 'Stage a file the admin attached to this message so it can be referenced from a page. Returns the URL path to use (for example /images/uploads/2026-12/pool-deck.jpg). Call this before pointing an <img src> or link at the upload.',
     input_schema: { type: 'object', properties: { upload_id: { type: 'string', description: 'The id listed in the attachments note, e.g. upload_1' }, filename: { type: 'string', description: 'Desired file name without folder, e.g. pinecrest-pool-deck.jpg' } }, required: ['upload_id', 'filename'], additionalProperties: false },
@@ -141,6 +152,13 @@ How to work
 6. If the request is ambiguous, could affect many pages, or you cannot find the section, ask a short clarifying question instead of guessing. Make no changes in that turn.
 7. Never touch admin pages, API code, configuration or scripts under js/admin*. The system refuses those paths anyway.
 8. Work in the admin's language (English unless they write otherwise).
+
+Building a new page from a design (for example a Figma frame sent by the Figma sync)
+- Start from the closest existing page: clone_file it to the new path (services/ for a service, locations/ or <service>/florida/<city>.html for a city page, about.html for anything else). Then read the clone and use replace_lines to swap everything between the end of the navigation bar and the start of the footer for sections that implement the design. Keep <head>, nav and footer; update <title>, meta description, og/twitter tags and the canonical link for the new URL.
+- Use the exact headings, copy, buttons and image placement from the design; do not invent prices, statistics or claims that are not in it. Reproduce the layout, colours and spacing with existing site classes where they fit and a <style> block in the page for the rest. Mobile must work (max-width media queries, flexible grids).
+- Images attached with the design must be staged with add_uploaded_file and referenced with descriptive alt text; where the design has an image you were not given, use an existing site image that fits or a neutral dark block.
+- Exactly one <h1>. Phone number, address and legal names must match the rest of the site.
+- Reply with 1 to 4 sentences describing the page you built; the Figma sync forwards your reply to the admin.
 
 Reply format
 - When you made changes: 1 to 4 short sentences in plain language saying what changed and where (page names, not file paths or tool names). The interface shows the admin a preview link and a publish button, so do not mention branches, commits, previews or publishing.
@@ -198,8 +216,9 @@ function attachmentsNote(attachments) {
  * @param {Array}  opts.attachments [{ name, type, data (base64), size }]
  * @param {object} [opts.deps]   injectable { client, gh } for tests
  */
-async function runSiteAgent({ thread, history, text, attachments = [], deps = {} }) {
+async function runSiteAgent({ thread, history, text, attachments = [], deps = {}, maxTokens }) {
   const client = deps.client || new Anthropic();
+  const maxOutputTokens = Math.max(4000, Math.min(Number(maxTokens) || DEFAULT_MAX_TOKENS, 128000));
   const git = deps.gh || gh;
 
   // --- repository snapshot for this run -----------------------------------
@@ -307,6 +326,34 @@ async function runSiteAgent({ thread, history, text, attachments = [], deps = {}
       return `Created ${np} (staged).`;
     },
 
+    async clone_file({ source_path, path: p }) {
+      const src = normalizePath(source_path);
+      const np = normalizePath(p);
+      if (!src || !isReadablePath(src) || !/\.html$/i.test(src)) throw new Error(`Cannot clone ${source_path}: not a readable page`);
+      if (!np || !isEditablePath(np)) throw new Error(`Creating ${p} is not allowed`);
+      if (tree.has(np) || staged.has(np)) throw new Error(`${np} already exists`);
+      const content = await readText(src);
+      if (content === null) throw new Error(`File not found: ${src}`);
+      staged.set(np, { content, before: null, action: 'added' });
+      return `Created ${np} as a copy of ${src} (${content.split('\n').length} lines, staged). Read it, then replace_lines the content between the navigation and the footer.`;
+    },
+
+    async replace_lines({ path: p, start_line, end_line, new_text }) {
+      const np = normalizePath(p);
+      if (!np || !isEditablePath(np)) throw new Error(`Editing ${p} is not allowed`);
+      const content = await readText(np);
+      if (content === null) throw new Error(`File not found: ${np}`);
+      const lines = content.split('\n');
+      const start = Number(start_line); const end = Number(end_line);
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > lines.length) {
+        throw new Error(`Invalid line range ${start_line}-${end_line}; the file has ${lines.length} lines`);
+      }
+      const updated = [...lines.slice(0, start - 1), ...String(new_text || '').split('\n'), ...lines.slice(end)].join('\n');
+      const prev = staged.get(np);
+      staged.set(np, { content: updated, before: prev ? prev.before : content, action: prev ? prev.action : 'modified' });
+      return `Replaced lines ${start}-${end} of ${np}; the file now has ${updated.split('\n').length} lines.`;
+    },
+
     async add_uploaded_file({ upload_id, filename }) {
       const idx = Number(String(upload_id).replace(/^upload_/, '')) - 1;
       const a = attachments[idx];
@@ -350,17 +397,19 @@ async function runSiteAgent({ thread, history, text, attachments = [], deps = {}
     usage.iterations++;
     const params = {
       model: MODEL,
-      max_tokens: 16000,
+      max_tokens: maxOutputTokens,
       system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
       tools: TOOLS,
       messages,
       output_config: { effort: EFFORT },
     };
+    // Streaming lets a single response carry a whole page (tens of thousands of
+    // tokens) without tripping the SDK's non-streaming timeout guard.
     let response;
     if (useFallbacks) {
-      response = await client.beta.messages.create({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
+      response = await client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }).finalMessage();
     } else {
-      response = await client.messages.create(params);
+      response = await client.messages.stream(params).finalMessage();
     }
     if (response.usage) {
       usage.input_tokens += response.usage.input_tokens || 0;
@@ -434,7 +483,7 @@ async function runSiteAgent({ thread, history, text, attachments = [], deps = {}
       throw new Error(`Too many files changed in one request (${staged.size}); limit is ${MAX_FILES_PER_COMMIT}. Nothing was committed.`);
     }
     if (!branchSha) await git.createBranch(thread.branch, baseSha);
-    const firstLine = (text || 'Site edit').split('\n')[0].trim().slice(0, 72);
+    const firstLine = (thread.title && thread.title !== 'New request' ? thread.title : (text || 'Site edit')).split('\n')[0].trim().slice(0, 72);
     const message = `Site editor: ${firstLine}\n\nThread #${thread.id} via the admin site editor.`;
     commitSha = await git.commitFiles({
       branch: thread.branch,

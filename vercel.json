@@ -25,6 +25,38 @@
   ],
   "redirects": [
     {
+      "source": "/api/_templates/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-detail",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>.+)"
+        }
+      ],
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog-detail",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/reviews.html",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
       "source": "/hank-ai",
       "destination": "/",
       "permanent": true
@@ -154,6 +186,21 @@
     },
     "api/site-editor/approve.js": {
       "maxDuration": 60
+    },
+    "api/blog-render.js": {
+      "includeFiles": "{api/_templates/blog-detail.html,404.html}"
+    },
+    "api/blog-index.js": {
+      "includeFiles": "api/_templates/blog.html"
+    },
+    "api/reviews-render.js": {
+      "includeFiles": "api/_templates/reviews.html"
+    },
+    "api/figma/webhook.js": {
+      "maxDuration": 60
+    },
+    "api/figma/sync.js": {
+      "maxDuration": 300
     }
   }
 }

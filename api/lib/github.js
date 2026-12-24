@@ -101,6 +101,12 @@ async function commitFiles({ branch, baseSha, message, files }) {
   return commit.sha;
 }
 
+// Fire a repository_dispatch event (starts GitHub Actions workflows listening
+// for it). The token needs Contents: write.
+async function dispatchEvent(eventType, payload) {
+  await gh('POST', `/repos/${repo()}/dispatches`, { event_type: eventType, client_payload: payload || {} });
+}
+
 // Merge `head` into `base`. Returns the merge commit SHA, or null when there was
 // nothing to merge. Throws with status 409 on a conflict.
 async function mergeBranches(base, head, message) {
@@ -110,6 +116,7 @@ async function mergeBranches(base, head, message) {
 
 module.exports = {
   repo,
+  dispatchEvent,
   getBranchSha,
   createBranch,
   deleteBranch,

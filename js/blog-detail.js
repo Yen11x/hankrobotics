@@ -1,8 +1,8 @@
 // =============================================================================
 // BLOG DETAIL PAGE - Load Article by Slug from URL or ID from Query Param
-// VERSION: 1.2
+// VERSION: 1.3
 // =============================================================================
-console.log('--- blog-detail.js loaded (v1.2) ---');
+console.log('--- blog-detail.js loaded (v1.3) ---');
 
 
 
@@ -22,7 +22,11 @@ if (document.readyState === 'loading') {
 window.addEventListener('hashchange', initializeDetailPage);
 
 async function initializeDetailPage() {
-  if (window.__SSR_BLOG_POST__ && !window.location.hash) return;
+  if (window.__SSR_BLOG_POST__ && !window.location.hash) {
+    // Server already rendered the article (see api/blog-render.js); only wire up share links.
+    if (typeof window.__SSR_BLOG_POST__ === 'object') setupShareButtons(window.__SSR_BLOG_POST__);
+    return;
+  }
   try {
     let articleIdentifier = null;
     let searchType = 'id';

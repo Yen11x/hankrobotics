@@ -6,14 +6,14 @@ const { escapeHtml } = require('./lib/blogSanitize');
 let cachedReviewsHtml = null;
 function getReviewsTemplate() {
   if (!cachedReviewsHtml) {
-    cachedReviewsHtml = fs.readFileSync(path.join(process.cwd(), 'reviews.html'), 'utf8');
+    cachedReviewsHtml = fs.readFileSync(path.join(__dirname, '_templates', 'reviews.html'), 'utf8');
   }
   return cachedReviewsHtml;
 }
 
 module.exports = async (req, res) => {
   try {
-    const { rows: reviews } = await query('SELECT author_name, role, rating, comment, created_at FROM reviews ORDER BY created_at DESC');
+    const { rows: reviews } = await query('SELECT name AS author_name, role, rating, text AS comment, created_at FROM reviews ORDER BY created_at DESC');
 
     let html = getReviewsTemplate();
     if (reviews.length > 0) {

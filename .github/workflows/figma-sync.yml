@@ -1,0 +1,53 @@
+name: Figma page sync
+
+# Builds website pages from new or changed frames in the Figma file. Runs when
+# /api/figma/webhook (Vercel) dispatches "figma-sync", hourly as a fallback, or
+# by hand. Each page is built by the site-editor agent on its own edit/<thread>
+# branch; deploy.yml then publishes a preview and an admin approves it in
+# /admin-site-editor.html. Nothing here touches main.
+#
+# Repository secrets: DATABASE_URL, ANTHROPIC_API_KEY, FIGMA_TOKEN,
+# SITE_EDITOR_GITHUB_TOKEN (fine-grained PAT, Contents: read & write; a PAT so
+# that pushes to edit/* branches trigger deploy.yml, which the built-in token
+# would not). Repository variables: FIGMA_FILE_KEY, FIGMA_CANVAS (optional).
+
+on:
+  repository_dispatch:
+    types: [figma-sync]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      frame:
+        description: 'Frame name or node id to (re)build; empty = scan and build what is queued'
+        required: false
+        default: ''
+
+concurrency:
+  group: figma-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Scan Figma and build queued pages
+        run: node scripts/figma-sync.js
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FILE_KEY: ${{ vars.FIGMA_FILE_KEY }}
+          FIGMA_CANVAS: ${{ vars.FIGMA_CANVAS }}
+          GITHUB_TOKEN: ${{ secrets.SITE_EDITOR_GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          FRAME: ${{ github.event.inputs.frame }}
