@@ -86,6 +86,28 @@ function sanitizeArticleHtml(rawHtml) {
   return html.trim();
 }
 
+// Replace the inner HTML of the first element with id="<id>", matching the element's
+// real closing tag (a non-greedy regex would stop at the first nested </div>).
+function replaceInnerById(html, id, inner, attrsPatch) {
+  const open = new RegExp('<([a-z0-9]+)([^>]*\\sid="' + id + '"[^>]*)>', 'i');
+  const m = open.exec(html);
+  if (!m) return html;
+  const tag = m[1];
+  const start = m.index;
+  const contentStart = start + m[0].length;
+  const tagRe = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'gi');
+  tagRe.lastIndex = contentStart;
+  let depth = 1, t;
+  while ((t = tagRe.exec(html))) {
+    if (t[1] === '/') depth -= 1; else if (!/\/>$/.test(t[0])) depth += 1;
+    if (depth === 0) {
+      const attrs = attrsPatch ? attrsPatch(m[2]) : m[2];
+      return html.slice(0, start) + '<' + tag + attrs + '>' + inner + html.slice(t.index);
+    }
+  }
+  return html;
+}
+
 function getServiceHubForPost(post) {
   const haystack = ((post.title || '') + ' ' + (post.category || '') + ' ' + (post.url_slug || '')).toLowerCase();
   if (/roof|shingle|soft[- ]wash/.test(haystack)) {
@@ -124,6 +146,7 @@ function buildDescription(post, cleanBodyHtml) {
 
 module.exports = {
   escapeHtml,
+  replaceInnerById,
   cleanTitle,
   cleanCategory,
   resolveImageUrl,

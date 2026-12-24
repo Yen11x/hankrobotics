@@ -9,6 +9,7 @@ const {
   sanitizeArticleHtml,
   getServiceHubForPost,
   buildDescription,
+  replaceInnerById,
 } = require('./lib/blogSanitize');
 
 let cachedTemplate = null;
@@ -25,6 +26,8 @@ function get404Html() {
   if (!cached404) {
     try {
       cached404 = fs.readFileSync(path.join(process.cwd(), '404.html'), 'utf8');
+      // 404.html links its assets relatively; under /blog/<slug> they need a base URL.
+      if (!/<base\s/i.test(cached404)) cached404 = cached404.replace(/<head([^>]*)>/i, '<head$1><base href="/">');
     } catch {
       cached404 = '<!DOCTYPE html><html><head><title>404 Not Found | Hank Robotics</title><meta name="robots" content="noindex"></head><body><h1>404 - Page Not Found</h1><p><a href="/blog">Back to Blog</a></p></body></html>';
     }
@@ -77,7 +80,7 @@ module.exports = async (req, res) => {
     const readMinutes = Math.max(1, Math.ceil(wordCount / 220));
 
     const { rows: relatedRows } = await query(`
-      SELECT id, title, category, description, url_slug, created_at
+      SELECT id, title, category, description, url_slug, created_at, image_url
       FROM news
       WHERE url_slug IS NOT NULL AND lower(url_slug) <> lower($1)
       ORDER BY
@@ -122,7 +125,7 @@ module.exports = async (req, res) => {
       '<meta name="twitter:description" content="' + escapeHtml(description) + '">',
       '<meta name="twitter:image" content="' + escapeHtml(ogImageUrl) + '">',
       '<script type="application/ld+json">' + JSON.stringify(ldJson) + '</script>',
-      '<script>window.__SSR_BLOG_POST__ = true;</script>',
+      '<script>window.__SSR_BLOG_POST__ = ' + JSON.stringify({ id: post.id, title, url_slug: post.url_slug || slug }).replace(/</g, '\\u003c') + ';</script>',
     ].join('\n  ');
 
     let html = getTemplate();
@@ -136,30 +139,33 @@ module.exports = async (req, res) => {
     html = html.replace(/<span([^>]*id="article-category"[^>]*)><\/span>/i, '<span$1>' + escapeHtml(category) + '</span>');
     html = html.replace(/<h1([^>]*id="article-title"[^>]*)><\/h1>/i, '<h1$1>' + escapeHtml(title) + '</h1>');
     html = html.replace(/<p([^>]*id="article-excerpt"[^>]*)><\/p>/i, '<p$1>' + escapeHtml(description) + '</p>');
-    html = html.replace(/<span([^>]*id="article-author"[^>]*)>[^<]*<\/span>/i, '<span$1>' + escapeHtml(authorName) + '</span>');
+    html = html.replace(/<(div|span)([^>]*id="article-author"[^>]*)>[^<]*<\/\1>/i, '<$1$2>' + escapeHtml(authorName) + '</$1>');
     html = html.replace(/<span([^>]*id="article-date"[^>]*)>[^<]*<\/span>/i, '<span$1>' + escapeHtml(formatDate(post.created_at)) + '</span>');
     html = html.replace(/<span([^>]*id="article-read-time"[^>]*)>[^<]*<\/span>/i, '<span$1>' + readMinutes + ' min read</span>');
     html = html.replace(/<img([^>]*id="article-image"[^>]*)>/i, '<img id="article-image" class="article-featured-image" src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(title) + '" loading="eager">');
 
     const serviceCtaHtml =
-      '<div class="ssr-service-hub-cta" style="margin:36px 0;padding:20px 24px;border:1px solid rgba(229,249,55,0.35);border-radius:10px;background:rgba(255,255,255,0.03);">' +
-      '<p style="margin:0 0 8px 0;font-weight:700;color:#fff;">Need exterior cleaning in Miami-Dade, Broward, or Palm Beach County?</p>' +
-      '<p style="margin:0;"><a href="' + escapeHtml(serviceHub.url) + '" style="color:#E5F937;text-decoration:underline;font-weight:600;">' + escapeHtml(serviceHub.label) + ' &rarr;</a> &nbsp;|&nbsp; <a href="/contact" style="color:#E5F937;text-decoration:underline;">Request a Free Quote</a></p>' +
+      '<div class="ssr-service-hub-cta" style="margin:36px 0;padding:20px 24px;border:2px solid #000;border-radius:10px;background:#f9f9f9;">' +
+      '<p style="margin:0 0 10px 0;font-weight:700;color:#000;">Need exterior cleaning in Miami-Dade, Broward, or Palm Beach County?</p>' +
+      '<p style="margin:0;color:#333;"><a href="' + escapeHtml(serviceHub.url) + '" style="color:#000;text-decoration:underline;font-weight:600;">' + escapeHtml(serviceHub.label) + ' &rarr;</a> &nbsp;|&nbsp; <a href="/contact" style="color:#000;text-decoration:underline;">Request a Free Quote</a></p>' +
       '</div>';
 
-    html = html.replace(/<div([^>]*id="article-description"[^>]*)>[\s\S]*?<\/div>/i, '<div$1>' + cleanBody + serviceCtaHtml + '</div>');
+    html = replaceInnerById(html, 'article-description', cleanBody + serviceCtaHtml);
 
     if (relatedRows.length > 0) {
+      // Same markup js/blog-detail.js builds, so the template's .read-next-card styles apply.
       const cardsHtml = relatedRows.map(r => {
         const rt = cleanTitle(r.title);
-        const rc = cleanCategory(r.category);
-        return '<a href="/blog/' + encodeURIComponent(r.url_slug) + '" style="display:block;padding:18px;border:1px solid rgba(255,255,255,0.12);border-radius:10px;text-decoration:none;color:#fff;background:rgba(255,255,255,0.03);">' +
-          '<div style="font-size:12px;color:#E5F937;text-transform:uppercase;margin-bottom:6px;">' + escapeHtml(rc) + '</div>' +
-          '<div style="font-size:16px;font-weight:700;line-height:1.35;">' + escapeHtml(rt) + '</div>' +
-          '</a>';
+        return '<a href="/blog/' + encodeURIComponent(r.url_slug) + '" class="read-next-card">' +
+          '<img src="' + escapeHtml(resolveImageUrl(r)) + '" alt="' + escapeHtml(rt) + '" class="read-next-card-image" loading="lazy">' +
+          '<div class="read-next-card-content">' +
+            '<div class="read-next-card-title">' + escapeHtml(rt) + '</div>' +
+            '<div class="read-next-card-date">' + escapeHtml(formatDate(r.created_at)) + '</div>' +
+          '</div>' +
+        '</a>';
       }).join('');
-      html = html.replace(/<section([^>]*id="read-next-container"[^>]*)style="display:\s*none;?"/i, '<section$1style="display: block;"');
-      html = html.replace(/<div([^>]*id="read-next-grid"[^>]*)><\/div>/i, '<div$1>' + cardsHtml + '</div>');
+      html = html.replace(/<(div|section)([^>]*id="read-next-container"[^>]*)style="display:\s*none;?"/i, '<$1$2style="display: block;"');
+      html = replaceInnerById(html, 'read-next-grid', cardsHtml);
     }
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

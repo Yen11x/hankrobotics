@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { query } = require('./lib/db');
-const { escapeHtml, cleanTitle, cleanCategory, resolveImageUrl } = require('./lib/blogSanitize');
+const { escapeHtml, cleanTitle, cleanCategory, resolveImageUrl, replaceInnerById } = require('./lib/blogSanitize');
 
 let cachedBlogHtml = null;
 function getBlogTemplate() {
@@ -37,19 +37,35 @@ module.exports = async (req, res) => {
       const shortDesc = desc.length > 150 ? desc.slice(0, 147) + '...' : desc;
       const img = resolveImageUrl(post);
       const dateStr = post.created_at ? new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-      return '<a href="/blog/' + encodeURIComponent(post.url_slug) + '" class="ssr-blog-card" style="display:flex;flex-direction:column;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;">' +
-        '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(title) + '" loading="lazy" width="600" height="338" style="width:100%;height:200px;object-fit:cover;display:block;">' +
-        '<div style="padding:18px;display:flex;flex-direction:column;gap:8px;flex:1;">' +
-          '<div style="font-size:12px;color:#E5F937;text-transform:uppercase;letter-spacing:0.04em;">' + escapeHtml(cat) + (dateStr ? ' &middot; ' + escapeHtml(dateStr) : '') + '</div>' +
-          '<h3 style="margin:0;font-size:18px;line-height:1.35;color:#fff;">' + escapeHtml(title) + '</h3>' +
-          (shortDesc ? '<p style="margin:0;font-size:14px;line-height:1.5;color:#bbb;">' + escapeHtml(shortDesc) + '</p>' : '') +
+      // Same look as the cards js/blog.js builds: white card, black title, grey excerpt.
+      return '<a href="/blog/' + encodeURIComponent(post.url_slug) + '" class="ssr-blog-card" style="background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.1);display:flex;flex-direction:column;color:inherit;">' +
+        '<div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#f0f0f0;">' +
+          '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(title) + '" loading="lazy" width="480" height="600" style="width:100%;height:100%;object-fit:cover;display:block;">' +
+        '</div>' +
+        '<div style="padding:16px;display:flex;flex-direction:column;text-align:left;flex:1;">' +
+          '<div style="font-size:12px;color:#666;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">' + escapeHtml(cat) + (dateStr ? ' &middot; ' + escapeHtml(dateStr) : '') + '</div>' +
+          '<h3 style="margin:0 0 8px 0;font-size:16px;font-weight:700;line-height:1.3;color:#000;">' + escapeHtml(title) + '</h3>' +
+          (shortDesc ? '<p style="margin:0 0 12px 0;font-size:13px;line-height:1.4;color:#666;flex-grow:1;">' + escapeHtml(shortDesc) + '</p>' : '') +
+          '<div style="font-size:13px;font-weight:700;color:#000;">Read more &rarr;</div>' +
         '</div>' +
       '</a>';
     }).join('');
 
     let html = getBlogTemplate();
     html = html.replace(/<h1([^>]*id="featured-title"[^>]*)>[\s\S]*?<\/h1>/i, '<h1$1>Drone &amp; Exterior Cleaning Blog</h1>');
-    html = html.replace(/<div([^>]*id="news-container"[^>]*)>[\s\S]*?<\/div>/i, '<div$1>' + cardsHtml + '</div>');
+    html = replaceInnerById(html, 'news-container', cardsHtml);
+
+    // Featured hero: point the image and CTA at the newest post (the client does the same).
+    const featured = posts[0];
+    if (featured) {
+      // css/blog.css hides the hero until JS fills it; we fill it here instead.
+      html = html.replace(/(<section[^>]*id="featured-section"[^>]*style=")/i, '$1display: block; ');
+      const fUrl = '/blog/' + encodeURIComponent(featured.url_slug);
+      html = html.replace(/<a([^>]*id="featured-link"[^>]*)href="#"/i, '<a$1href="' + fUrl + '"');
+      html = html.replace(/<a([^>]*)href="#"([^>]*id="featured-link"[^>]*)/i, '<a$1href="' + fUrl + '"$2');
+      html = html.replace(/<img([^>]*id="featured-image"[^>]*)src=""([^>]*)alt="[^"]*"/i,
+        '<img$1src="' + escapeHtml(resolveImageUrl(featured)) + '"$2alt="' + escapeHtml(cleanTitle(featured.title)) + '"');
+    }
     html = html.replace(/<\/head>/i, '  <script>window.__SSR_BLOG_INDEX__ = true;</script>\n</head>');
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

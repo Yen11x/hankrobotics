@@ -3,81 +3,9 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const fs = require('fs');
-const { query } = require('./api/lib/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// Simple markdown to HTML parser for SSR
-function parseMarkdown(content) {
-    if (!content) return '';
-    
-    let lines = content.split('\n');
-    let html = '';
-    let inList = false;
-    let listType = '';
-
-    for (let line of lines) {
-        line = line.trim();
-        if (!line) {
-            if (inList) {
-                html += `</${listType}>\n`;
-                inList = false;
-            }
-            continue;
-        }
-
-        // Headings
-        if (line.startsWith('### ')) {
-            if (inList) { html += `</${listType}>\n`; inList = false; }
-            html += `<h3>${line.substring(4)}</h3>\n`;
-        } else if (line.startsWith('## ')) {
-            if (inList) { html += `</${listType}>\n`; inList = false; }
-            html += `<h2>${line.substring(3)}</h2>\n`;
-        } else if (line.startsWith('# ')) {
-            if (inList) { html += `</${listType}>\n`; inList = false; }
-            html += `<h1>${line.substring(2)}</h1>\n`;
-        } 
-        // Lists
-        else if (line.startsWith('- ') || line.startsWith('* ')) {
-            if (!inList || listType !== 'ul') {
-                if (inList) html += `</${listType}>\n`;
-                html += '<ul>\n';
-                inList = true;
-                listType = 'ul';
-            }
-            html += `<li>${line.substring(2)}</li>\n`;
-        } else if (/^\d+\.\s/.test(line)) {
-            if (!inList || listType !== 'ol') {
-                if (inList) html += `</${listType}>\n`;
-                html += '<ol>\n';
-                inList = true;
-                listType = 'ol';
-            }
-            html += `<li>${line.replace(/^\d+\.\s/, '')}</li>\n`;
-        }
-        // Blockquotes
-        else if (line.startsWith('> ')) {
-            if (inList) { html += `</${listType}>\n`; inList = false; }
-            html += `<blockquote>${line.substring(2)}</blockquote>\n`;
-        }
-        // Paragraphs
-        else {
-            if (inList) { html += `</${listType}>\n`; inList = false; }
-            // Bold & Italic
-            let formatted = line
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>');
-            html += `<p>${formatted}</p>\n`;
-        }
-    }
-
-    if (inList) {
-        html += `</${listType}>\n`;
-    }
-
-    return html;
-}
 
 // Middleware
 app.use(bodyParser.json({ limit: '6mb' }));
@@ -109,52 +37,14 @@ app.use('/api', async (req, res) => {
     res.status(404).json({ error: 'API endpoint not found' });
 });
 
-// Handle blog detail routes with SSR for SEO
-app.get('/blog/:slug', async (req, res) => {
-    try {
-        const slug = req.params.slug.toLowerCase();
-        const filePath = path.join(__dirname, 'blog-detail.html');
-        
-        if (!fs.existsSync(filePath)) {
-            return res.status(404).sendFile(path.join(__dirname, '404.html'));
-        }
-
-        let html = fs.readFileSync(filePath, 'utf8');
-
-        // Fetch data from Postgres
-        const { rows } = await query('SELECT * FROM news WHERE lower(url_slug) = lower($1) LIMIT 1', [slug]);
-        const post = rows[0];
-
-        if (!post) {
-            console.error('SSR: Post not found for slug:', slug);
-            // Still send the template, client-side JS will handle 404
-            return res.sendFile(filePath);
-        }
-
-        // Inject data into HTML for Search Engines & AI
-        const title = `${post.title} | Hank Robotics`;
-        const description = post.description || 'Read the latest news from Hank Robotics';
-        const content = parseMarkdown(post.content || post.description || '');
-        const canonical = `https://www.hankrobotics.com/blog/${post.url_slug}`;
-
-        html = html.replace(/<title id="page-title">.*?<\/title>/, `<title id="page-title">${title}</title>`);
-        html = html.replace(/<meta id="page-description" name="description" content=".*?">/, `<meta id="page-description" name="description" content="${description}">`);
-        html = html.replace(/<link id="canonical-link" rel="canonical" href=".*?">/, `<link id="canonical-link" rel="canonical" href="${canonical}">`);
-        
-        // Inject content into the placeholders
-        html = html.replace(/<h1 class="article-title" id="article-title"><\/h1>/, `<h1 class="article-title" id="article-title">${post.title}</h1>`);
-        html = html.replace(/<p class="article-subtitle" id="article-excerpt"><\/p>/, `<p class="article-subtitle" id="article-excerpt">${post.description || ''}</p>`);
-        html = html.replace(/<div class="article-content" id="article-description"><\/div>/, `<div class="article-content" id="article-description">${content}</div>`);
-        
-        // Also update initial display states to prevent flash of empty content
-        html = html.replace('id="loading-state" class="loading-state" style="text-align: left; padding: 60px 0;"', 'id="loading-state" class="loading-state" style="display: none;"');
-        html = html.replace('id="article-content" style="display: none;"', 'id="article-content" style="display: block;"');
-
-        res.send(html);
-    } catch (err) {
-        console.error('SSR Critical Error:', err);
-        res.sendFile(path.join(__dirname, 'blog-detail.html'));
-    }
+// Blog pages are server-rendered by the same functions Vercel runs
+// (see the /blog rewrites in vercel.json), so local dev matches production.
+app.get('/sitemap.xml', (req, res) => require('./api/dynamic-sitemap')(req, res));
+app.get('/reviews', (req, res) => require('./api/reviews-render')(req, res));
+app.get('/blog', (req, res) => require('./api/blog-index')(req, res));
+app.get('/blog/:slug', (req, res) => {
+    req.query = { ...req.query, slug: req.params.slug };
+    return require('./api/blog-render')(req, res);
 });
 
 // Handle extensionless HTML routes
