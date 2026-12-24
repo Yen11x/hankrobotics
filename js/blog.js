@@ -15,6 +15,7 @@ if (document.readyState === 'loading') {
 }
 
 async function initializeBlogPage() {
+  if (window.__SSR_BLOG_INDEX__) return;
   try {
     // Initialize Webflow for navbar interaction
     if (window.Webflow) {

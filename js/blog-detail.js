@@ -22,6 +22,7 @@ if (document.readyState === 'loading') {
 window.addEventListener('hashchange', initializeDetailPage);
 
 async function initializeDetailPage() {
+  if (window.__SSR_BLOG_POST__ && !window.location.hash) return;
   try {
     let articleIdentifier = null;
     let searchType = 'id';
