@@ -17,6 +17,10 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/dynamic-sitemap"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/api/not-found"
     }
   ],
   "redirects": [
