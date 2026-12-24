@@ -60,6 +60,41 @@
       "source": "/commercial-window-cleaning-near-me",
       "destination": "/services/commercial-window-cleaning",
       "permanent": true
+    },
+    {
+      "source": "/building-facade-washing",
+      "destination": "/services/building-facade-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/building-facade-washing/florida/:city",
+      "destination": "/building-facade-cleaning/florida/:city",
+      "permanent": true
+    },
+    {
+      "source": "/services/facade-cleaning-near-me",
+      "destination": "/services/building-facade-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/services/exterior-building-cleaning-near-me",
+      "destination": "/services/building-facade-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/services/roof-cleaning-coral-gables",
+      "destination": "/roof-cleaning/florida/coral-gables",
+      "permanent": true
+    },
+    {
+      "source": "/services/soft-wash-boca-raton",
+      "destination": "/roof-cleaning/florida/boca-raton",
+      "permanent": true
+    },
+    {
+      "source": "/services/window-cleaning-miami-beach",
+      "destination": "/drone-window-cleaning/florida/miami-beach",
+      "permanent": true
     }
   ],
   "headers": [
@@ -82,7 +117,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/((?!blogs/image).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -91,11 +126,20 @@
       ]
     },
     {
-      "source": "/(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|css|js|woff2))",
+      "source": "/(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|woff2))",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(?:css|js))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
         }
       ]
     }

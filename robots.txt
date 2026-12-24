@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin-
+Allow: /api/blogs/image
 Disallow: /api/
 Disallow: /news-detail-demo
 
