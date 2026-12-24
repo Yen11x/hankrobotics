@@ -1,9 +1,9 @@
 function escapeHtml(str) {
   return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>')
+    .replace(/"/g, '"')
     .replace(/'/g, '&#39;');
 }
 
@@ -52,7 +52,7 @@ const MISSING_LINK_PATHS = new Set([
 ]);
 
 function isMissingLinkHref(href) {
-  let h = String(href || '').trim().replace(/&amp;/gi, '&');
+  let h = String(href || '').trim().replace(/&/gi, '&');
   if (!h || h.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(h)) return false;
   let path;
   if (h.startsWith('//')) h = 'https:' + h;
@@ -80,6 +80,56 @@ function unwrapMissingLinks(html) {
     // Keep the anchor text. If the link had no visible words, drop it entirely.
     return inner.replace(/<[^>]+>/g, '').trim() ? inner : '';
   });
+}
+
+
+// Exact sentences left behind after missing links are unwrapped.
+// Each replacement keeps the meaning and does not add a link or a price.
+const UNLINKED_SENTENCE_REWRITES = [
+  [
+    'For the cost side of this decision, Solar Panel Cleaning Cost: what Florida property owners actually pay breaks down real 2026 pricing to compare against any quote you receive.',
+    'For the cost side of this decision, compare real 2026 pricing against any quote you receive.',
+  ],
+  [
+    'Read our guide on whether roof cleaning lowers cooling costs in Florida to understand the potential benefits and limitations.',
+    'It is worth understanding the potential benefits and limitations of roof cleaning for cooling costs in Florida.',
+  ],
+  [
+    '<strong>Get an Instant Roof Cleaning Estimate</strong>',
+    'You can also ask Hank Robotics for a roof cleaning estimate.',
+  ],
+  [
+    'See 40-year recertification cleaning in Miami.',
+    'Cleaning can also be part of 40-year recertification in Miami.',
+  ],
+  [
+    ' You can read more about how this works on our building facade cleaning page.',
+    '',
+  ],
+  [
+    'You can also explore our building facade cleaning services to understand what is included in a typical program.',
+    'It is also useful to understand what is included in a typical building facade cleaning program.',
+  ],
+  [
+    'We go into the difference between moss, lichen and algae on our roof moss removal page.',
+    'Moss, lichen and algae are different kinds of growth, and that difference affects how a roof is treated.',
+  ],
+  [
+    'How retail glass differs is covered separately, and the contrast is instructive.',
+    'Retail glass differs from office glass, and the contrast is instructive.',
+  ],
+  [
+    ' You can learn more about combining services on our facade cleaning services page.',
+    '',
+  ],
+];
+
+function rewordSentencesAroundRemovedLinks(html) {
+  let out = html;
+  for (const [from, to] of UNLINKED_SENTENCE_REWRITES) {
+    if (out.includes(from)) out = out.split(from).join(to);
+  }
+  return out;
 }
 
 function sanitizeArticleHtml(rawHtml) {
@@ -137,6 +187,11 @@ function sanitizeArticleHtml(rawHtml) {
 
   // Remove links to pages that do not exist, keeping their anchor text
   html = unwrapMissingLinks(html);
+
+  // Some unwrapped sentences still tell the reader to open a page or click a
+  // button that is no longer linked. Reword only those sentences so they read
+  // as plain text. Sentences that already read normally are left alone.
+  html = rewordSentencesAroundRemovedLinks(html);
 
   return html.trim();
 }
