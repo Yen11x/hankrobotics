@@ -24,7 +24,6 @@ module.exports = async (req, res) => {
       const buf = Buffer.from(match[2], 'base64');
       res.setHeader('Content-Type', mime);
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400');
-      res.setHeader('X-Robots-Tag', 'noindex');
       return res.status(200).send(buf);
     }
 
