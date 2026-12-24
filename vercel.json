@@ -159,12 +159,6 @@
     },
     "api/reviews-render.js": {
       "includeFiles": "reviews.html"
-    },
-    "api/figma/webhook.js": {
-      "maxDuration": 60
-    },
-    "api/figma/sync.js": {
-      "maxDuration": 300
     }
   }
 }
