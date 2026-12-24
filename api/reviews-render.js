@@ -13,7 +13,7 @@ function getReviewsTemplate() {
 
 module.exports = async (req, res) => {
   try {
-    const { rows: reviews } = await query('SELECT author_name, role, rating, comment, created_at FROM reviews ORDER BY created_at DESC');
+    const { rows: reviews } = await query('SELECT name AS author_name, role, rating, text AS comment, created_at FROM reviews ORDER BY created_at DESC');
 
     let html = getReviewsTemplate();
     if (reviews.length > 0) {

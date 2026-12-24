@@ -21,6 +21,11 @@
   ],
   "redirects": [
     {
+      "source": "/api/_templates/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/blog-detail",
       "has": [
         {
