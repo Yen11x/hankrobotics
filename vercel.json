@@ -21,6 +21,33 @@
   ],
   "redirects": [
     {
+      "source": "/blog-detail",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>.+)"
+        }
+      ],
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog-detail",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/reviews.html",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
       "source": "/hank-ai",
       "destination": "/",
       "permanent": true
@@ -152,13 +179,13 @@
       "maxDuration": 60
     },
     "api/blog-render.js": {
-      "includeFiles": "{blog-detail.html,404.html}"
+      "includeFiles": "{api/_templates/blog-detail.html,404.html}"
     },
     "api/blog-index.js": {
-      "includeFiles": "blog.html"
+      "includeFiles": "api/_templates/blog.html"
     },
     "api/reviews-render.js": {
-      "includeFiles": "reviews.html"
+      "includeFiles": "api/_templates/reviews.html"
     }
   }
 }

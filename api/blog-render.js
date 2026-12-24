@@ -17,7 +17,7 @@ let cached404 = null;
 
 function getTemplate() {
   if (!cachedTemplate) {
-    cachedTemplate = fs.readFileSync(path.join(process.cwd(), 'blog-detail.html'), 'utf8');
+    cachedTemplate = fs.readFileSync(path.join(__dirname, '_templates', 'blog-detail.html'), 'utf8');
   }
   return cachedTemplate;
 }
@@ -25,7 +25,7 @@ function getTemplate() {
 function get404Html() {
   if (!cached404) {
     try {
-      cached404 = fs.readFileSync(path.join(process.cwd(), '404.html'), 'utf8');
+      cached404 = fs.readFileSync(path.join(__dirname, '..', '404.html'), 'utf8');
       // 404.html links its assets relatively; under /blog/<slug> they need a base URL.
       if (!/<base\s/i.test(cached404)) cached404 = cached404.replace(/<head([^>]*)>/i, '<head$1><base href="/">');
     } catch {

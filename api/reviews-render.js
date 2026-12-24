@@ -6,7 +6,7 @@ const { escapeHtml } = require('./lib/blogSanitize');
 let cachedReviewsHtml = null;
 function getReviewsTemplate() {
   if (!cachedReviewsHtml) {
-    cachedReviewsHtml = fs.readFileSync(path.join(process.cwd(), 'reviews.html'), 'utf8');
+    cachedReviewsHtml = fs.readFileSync(path.join(__dirname, '_templates', 'reviews.html'), 'utf8');
   }
   return cachedReviewsHtml;
 }

@@ -6,7 +6,7 @@ const { escapeHtml, cleanTitle, cleanCategory, resolveImageUrl, replaceInnerById
 let cachedBlogHtml = null;
 function getBlogTemplate() {
   if (!cachedBlogHtml) {
-    cachedBlogHtml = fs.readFileSync(path.join(process.cwd(), 'blog.html'), 'utf8');
+    cachedBlogHtml = fs.readFileSync(path.join(__dirname, '_templates', 'blog.html'), 'utf8');
   }
   return cachedBlogHtml;
 }
