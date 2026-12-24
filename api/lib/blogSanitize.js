@@ -30,6 +30,58 @@ function resolveImageUrl(post) {
   return img;
 }
 
+// Links stored in blog posts that point to addresses which were never built or were
+// named differently. Unknown non-blog addresses fall through to the homepage with
+// status 200, and these blog addresses return 404. Until the stored posts are edited,
+// drop the link when the post is rendered and keep the visible words.
+// /40-year-recertification is listed because the page is not published yet; remove it
+// from this list once that page exists.
+const MISSING_LINK_PATHS = new Set([
+  '/40-year-recertification',
+  '/customers/jw-marriott',
+  '/services/facade-cleaning',
+  '/services/building-washing',
+  '/services/roof-moss-removal',
+  '/roof-cleaning-cost-calculator',
+  '/industries/mixed-use-developments',
+  '/personas/renewable-energy-operator',
+  '/blog/solar-panel-cleaning-cost-what-florida-property-owners-actually-pay',
+  '/blog/storefront-window-cleaning-why-retail-glass-needs-its-own-approach',
+  '/blog/beyond-the-boom-lift-miami-drone-cleaning',
+  '/blog/does-roof-cleaning-lower-cooling-costs-florida',
+]);
+
+function isMissingLinkHref(href) {
+  let h = String(href || '').trim().replace(/&amp;/gi, '&');
+  if (!h || h.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(h)) return false;
+  let path;
+  if (h.startsWith('//')) h = 'https:' + h;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(h)) {
+    let u;
+    try { u = new URL(h); } catch (_) { return false; }
+    const host = u.hostname.toLowerCase();
+    if (host !== 'hankrobotics.com' && host !== 'www.hankrobotics.com') return false;
+    path = u.pathname;
+  } else {
+    // Relative hrefs resolve against /blog/<slug>, same as the browser.
+    try { path = new URL(h, 'https://www.hankrobotics.com/blog/post').pathname; } catch (_) { return false; }
+  }
+  try { path = decodeURIComponent(path); } catch (_) { /* keep encoded path */ }
+  path = path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  return MISSING_LINK_PATHS.has(path.toLowerCase());
+}
+
+function unwrapMissingLinks(html) {
+  return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi, (full, attrs, inner) => {
+    const m = attrs.match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i);
+    if (!m) return full;
+    const href = m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3];
+    if (!isMissingLinkHref(href)) return full;
+    // Keep the anchor text. If the link had no visible words, drop it entirely.
+    return inner.replace(/<[^>]+>/g, '').trim() ? inner : '';
+  });
+}
+
 function sanitizeArticleHtml(rawHtml) {
   let html = String(rawHtml || '');
   if (!html) return '';
@@ -82,6 +134,9 @@ function sanitizeArticleHtml(rawHtml) {
   for (const [pattern, replacement] of linkFixes) {
     html = html.replace(pattern, replacement);
   }
+
+  // Remove links to pages that do not exist, keeping their anchor text
+  html = unwrapMissingLinks(html);
 
   return html.trim();
 }
