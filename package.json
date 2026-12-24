@@ -10,12 +10,15 @@
     "express": "^4.18.2",
     "pdf-parse": "^2.4.5",
     "pdf2json": "^4.0.3",
-    "pg": "^8.23.0"
+    "pg": "^8.23.0",
+    "@vercel/functions": "^4.0.8"
   },
   "scripts": {
     "dev": "node server.js",
     "build": "echo 'Static site'",
-    "start": "node server.js"
+    "start": "node server.js",
+    "figma:sync": "node scripts/figma-sync.js",
+    "figma:webhook": "node scripts/figma-webhook.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
