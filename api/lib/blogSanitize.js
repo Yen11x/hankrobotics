@@ -83,7 +83,47 @@ function sanitizeArticleHtml(rawHtml) {
     html = html.replace(pattern, replacement);
   }
 
+  html = fixBrokenInternalLinks(html);
+  html = useWwwInternalLinks(html);
+
   return html.trim();
+}
+
+// Broken internal links in post bodies -> closest existing page.
+// Applied when a post is rendered, so the stored blog content is not changed.
+// Links to URLs that currently redirect (including the redirected competing and
+// Palm Beach pages) are deliberately left alone until that decision is made.
+const BROKEN_LINK_TARGETS = {
+  // Links to blog posts that no longer exist
+  '/blog/solar-panel-cleaning-cost-what-florida-property-owners-actually-pay': '/blog/what-you-need-to-know-solar-panel-cleaning-in-miami',
+  '/blog/storefront-window-cleaning-why-retail-glass-needs-its-own-approach': '/services/commercial-window-cleaning',
+  '/blog/beyond-the-boom-lift-miami-drone-cleaning': '/blog/drone-cleaning-vs-boom-lift-cost-time-and-damage-risk-hank-robotics',
+  '/blog/does-roof-cleaning-lower-cooling-costs-florida': '/blog/does-roof-cleaning-lower-cooling-costs-in-florida',
+  // Links to pages that do not exist
+  '/services/facade-cleaning': '/services/building-facade-cleaning',
+  '/services/building-washing': '/services/building-facade-cleaning',
+  '/customers/jw-marriott': '/blog/how-hank-robotics-helped-jw-marriott-cut-faade-cleaning-costs-by-45',
+  '/40-year-recertification': '/thermal-imaging-scan-home-inspection/florida',
+  '/services/roof-moss-removal': '/blog/moss-mold-and-roof-condition-how-they-affect-your-quote',
+  '/roof-cleaning-cost-calculator': '/property-cleaning-tools',
+  '/industries/mixed-use-developments': '/industries/commercial-real-estate',
+  '/personas/renewable-energy-operator': '/industries/solar-farms',
+};
+
+function fixBrokenInternalLinks(html) {
+  return html.replace(
+    /href=(["'])(?:https?:\/\/(?:www\.)?hankrobotics\.com)?(\/[^"'#?]*)\/?\1/gi,
+    (match, quote, pathname) => {
+      const target = BROKEN_LINK_TARGETS[pathname.toLowerCase()];
+      return target ? 'href=' + quote + target + quote : match;
+    }
+  );
+}
+
+// Non-www internal links (https://hankrobotics.com/...) -> https://www.hankrobotics.com/...
+function useWwwInternalLinks(html) {
+  return html.replace(/(href=(["']))http:\/\/(?:www\.)?hankrobotics\.com/gi, '$1https://www.hankrobotics.com')
+    .replace(/(href=(["']))https:\/\/hankrobotics\.com(?=[\/"'#?]|$)/gi, '$1https://www.hankrobotics.com');
 }
 
 function getServiceHubForPost(post) {
