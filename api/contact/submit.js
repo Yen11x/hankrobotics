@@ -21,13 +21,13 @@ module.exports = async (req, res) => {
     // Thank-you question ("what almost stopped you?"): appends the answer to the
     // submission it belongs to. Only once, and only within 30 minutes of it.
     if (req.body && req.body.feedback_for) {
-      const id = Number(req.body.feedback_for);
+      const id = String(req.body.feedback_for).slice(0, 64);
       const answer = String(req.body.feedback || '').trim().slice(0, 1000);
       if (!id || !answer) return sendError(res, 400, 'Missing feedback');
       await query(
         `UPDATE contact_submissions
             SET message = COALESCE(message, '') || E'\n\n[What almost stopped them] ' || $1
-          WHERE id = $2
+          WHERE id::text = $2
             AND created_at > NOW() - INTERVAL '30 minutes'
             AND COALESCE(message, '') NOT LIKE '%[What almost stopped them]%'`,
         [answer, id]
