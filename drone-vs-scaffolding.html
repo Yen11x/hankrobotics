@@ -1301,13 +1301,18 @@
       .dvs-table td:nth-child(3) { color: #a9a9a9; }
       .dvs-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
       .dvs-split img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; }
+      .dvs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+      .dvs-pair figure { margin: 0; }
+      .dvs-pair img { width: 100%; height: 520px; object-fit: cover; border-radius: 12px; display: block; }
+      .dvs-pair figcaption { font-size: 16px; color: #cfcfcf; margin-top: 10px; line-height: 1.5; }
+      .dvs-pair figcaption b { color: #E5F937; }
       .dvs-faq-item { border-bottom: 1px solid #262626; padding: 18px 0; }
       .dvs-faq-item summary { font-size: 20px; font-weight: 600; cursor: pointer; }
       .dvs-faq-item p { margin: 12px 0 0; font-size: 17px; }
       @media (max-width: 900px) {
         .dvs h1 { font-size: 38px; } .dvs-hero-inner { padding: 130px 20px 40px; }
         .dvs-section { padding: 40px 20px; } .dvs-verdict, .dvs-split { grid-template-columns: 1fr; }
-        .dvs-split img { height: 280px; } .dvs-table { font-size: 15px; } .dvs-table th, .dvs-table td { padding: 12px 8px; }
+        .dvs-split img { height: 280px; } .dvs-pair { grid-template-columns: 1fr; } .dvs-pair img { height: 360px; } .dvs-table { font-size: 15px; } .dvs-table th, .dvs-table td { padding: 12px 8px; }
       }
     </style>
     <div class="dvs">
@@ -1361,13 +1366,22 @@
       </section>
 
       <section class="dvs-section">
+        <h2>What each looks like on site</h2>
+        <p>Lifts and scaffolds bring heavy equipment to the building; a drone brings one tethered aircraft and a crew that stays on the ground.</p>
+        <div class="dvs-pair">
+          <figure><img src="/images/drone-vs-scaffolding-lift-setup.webp" alt="Boom lift set up beside a home for high-access exterior work" loading="lazy" width="619" height="1100"><figcaption><b>Lift access:</b> heavy equipment on the property and a worker up at height.</figcaption></figure>
+          <figure><img style="object-position: center top;" src="/images/drone-vs-scaffolding-condo-wall-drone.webp" alt="Tethered drone cleaning a condo wall while the crew stays on the ground" loading="lazy" width="619" height="1100"><figcaption><b>Drone access:</b> nothing touches the building and nobody leaves the ground.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="dvs-section">
         <div class="dvs-split">
           <div>
             <h2>What drone cleaning costs</h2>
             <p>Hank Robotics prices <a href="/services/building-facade-cleaning">building facade cleaning</a> at $0.30 to $0.65 per sq ft and <a href="/services/drone-window-cleaning">drone window cleaning</a> at $5 to $15 per window. There is no separate charge for access equipment, because there is none to rent.</p>
             <p>Every job is covered by $6M in insurance and flown by FAA Part 107 certified pilots, with a 7-day spotless guarantee.</p>
           </div>
-          <img src="/images/CitiM3.jpeg" alt="Condo tower facade cleaned by drone in Miami" loading="lazy" width="800" height="1000">
+          <img style="object-position: center 15%;" src="/images/drone-vs-scaffolding-high-rise-drone.webp" alt="Hank Robotics drone cleaning a high-rise condo facade with the crew on the ground" loading="lazy" width="619" height="1100">
         </div>
       </section>
 
