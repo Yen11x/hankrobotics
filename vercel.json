@@ -136,6 +136,11 @@
       "source": "/blog/how-hank-robotics-prices-drone-window-cleaning-transparent-cost-breakdown",
       "destination": "/drone-window-cleaning-cost",
       "permanent": true
+    },
+    {
+      "source": "/soft-wash-roof-cleaning/florida/boca-raton",
+      "destination": "/roof-cleaning/florida/boca-raton",
+      "permanent": true
     }
   ],
   "headers": [

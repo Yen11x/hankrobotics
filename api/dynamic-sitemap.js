@@ -154,7 +154,6 @@ const STATIC_PAGES = [
   "/services/water-towers",
   "/soft-wash-roof-cleaning",
   "/soft-wash-roof-cleaning/florida",
-  "/soft-wash-roof-cleaning/florida/boca-raton",
   "/soft-wash-roof-cleaning/florida/coral-gables",
   "/soft-wash-roof-cleaning/florida/fort-lauderdale",
   "/soft-wash-roof-cleaning/florida/golden-beach",
