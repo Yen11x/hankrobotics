@@ -658,7 +658,7 @@ async function showPreview(type) {
   const data = {
     propertyAddress: address,
     clientName: `${firstName} ${lastName}`.trim() || 'Valued Client',
-    dateStr: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+    dateStr: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     quoteId: 'EST-' + Math.floor(1000 + Math.random() * 9000),
     priceRange: priceRange,
     typeTitle: type === 'window' ? 'Window Cleaning' : (type === 'facade' ? 'Facade Cleaning' : 'Roof Washing'),
@@ -751,7 +751,7 @@ async function downloadPDF(type) {
   const data = {
     propertyAddress: address,
     clientName: `${firstName} ${lastName}`.trim() || 'Valued Client',
-    dateStr: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+    dateStr: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     quoteId: 'EST-' + Math.floor(1000 + Math.random() * 9000),
     priceRange: priceRange,
     typeTitle: type === 'window' ? 'Window Cleaning' : (type === 'facade' ? 'Facade Cleaning' : 'Roof Washing'),

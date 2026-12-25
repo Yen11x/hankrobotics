@@ -192,16 +192,19 @@ function getQuoteHTML(data, forPdf = false) {
   // Page 3 Calculations
   const highPriceStr = priceRange.split('–')[1] || priceRange;
   const highPrice = parseFloat(highPriceStr.replace(/[^0-9.]/g, '')) || 0;
-  const currencySymbol = priceRange.match(/[£$€]/)?.[0] || '£';
+  const currencySymbol = '$'; // Hank Robotics quotes are always in US dollars
   
   const lineItems = [];
-  if (typeTitle.toLowerCase().includes('facade')) {
-    lineItems.push({ service: 'Surveying', desc: 'Initial site assessment and drone flight planning.', price: highPrice * 0.15 });
-    lineItems.push({ service: 'Scanning', desc: 'High-resolution thermal and RGB facade scanning.', price: highPrice * 0.35 });
-    lineItems.push({ service: 'Modelling', desc: 'Digital twin creation and defect mapping analysis.', price: highPrice * 0.40 });
+  const t = typeTitle.toLowerCase();
+  if (t.includes('facade')) {
+    lineItems.push({ service: 'Site Assessment', desc: 'On-site assessment and drone flight planning.', price: highPrice * 0.15 });
+    lineItems.push({ service: 'Facade Cleaning', desc: 'Low-pressure soft wash of the building facade by drone.', price: highPrice * 0.75 });
     lineItems.push({ service: 'Expenses', desc: 'Travel, equipment logistics, and insurance.', price: highPrice * 0.10 });
+  } else if (t.includes('roof')) {
+    lineItems.push({ service: 'Roof Soft Wash', desc: 'Low-pressure soft wash roof cleaning by drone.', price: highPrice * 0.90 });
+    lineItems.push({ service: 'Expenses', desc: 'Setup, logistics, and safety management.', price: highPrice * 0.10 });
   } else {
-    lineItems.push({ service: 'Window Cleaning', desc: 'Full exterior window cleaning via autonomous drone.', price: highPrice * 0.90 });
+    lineItems.push({ service: 'Window Cleaning', desc: 'Full exterior window cleaning by FAA Part 107 drone pilots.', price: highPrice * 0.90 });
     lineItems.push({ service: 'Expenses', desc: 'Setup, logistics, and safety management.', price: highPrice * 0.10 });
   }
 
@@ -210,9 +213,9 @@ function getQuoteHTML(data, forPdf = false) {
   const vat = 0;
   const grandTotal = subtotal;
 
-  const costFormatter = new Intl.NumberFormat('en-GB', { 
-    style: 'currency', 
-    currency: currencySymbol === '£' ? 'GBP' : (currencySymbol === '$' ? 'USD' : 'EUR'),
+  const costFormatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
     maximumFractionDigits: 0
   });
 
