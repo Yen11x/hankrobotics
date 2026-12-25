@@ -13,6 +13,7 @@ const STATIC_PAGES = [
   "/",
   "/about",
   "/40-year-recertification",
+  "/drone-pressure-washing",
   "/drone-vs-boom-lift",
   "/drone-vs-scaffolding",
   "/drone-window-cleaning-cost",
