@@ -6,9 +6,11 @@
  *   phone_click     click on any tel: link            (key event)
  *   email_click     click on any mailto: link
  *   whatsapp_click  click on a WhatsApp link           (key event)
- *   generate_lead   a lead saved by the site's API: contact form, cost
- *                   calculator or Hank AI chat, with lead_source (key event)
- *   form_submit     any other form submit; newsletter_signup for subscribes
+ *   chat_lead       the Hank AI chat saved a lead (key event)
+ *
+ * Contact forms (contact_form_submit) and the cost calculator (quote_* and
+ * quote_complete) are already tracked by the "Hank - dataLayer events" tag in
+ * Tag Manager (GTM-KQK26PKG), so this file does not count them again.
  *   ai_referral     visit that came from an AI assistant (ChatGPT, Perplexity,
  *                   Gemini, Copilot, Claude...), once per session, with ai_source
  */
@@ -76,14 +78,7 @@
     }
   }, true);
 
-  // Leads: counted only when the site's own lead API answers OK, so failed or
-  // invalid submissions never count. Covers contact forms, the cost calculator
-  // and the Hank AI chat lead capture.
-  var LEAD_ENDPOINTS = [
-    [/\/api\/contact\/submit/i, 'contact_form'],
-    [/\/api\/property-cleaning-tools\/submit/i, 'cost_calculator'],
-    [/\/api\/chat\/lead(\?|$)/i, 'hank_ai_chat']
-  ];
+  // Hank AI chat leads: counted only when /api/chat/lead answers OK
   if (typeof window.fetch === 'function' && !window.__hankFetchTracked) {
     window.__hankFetchTracked = true;
     var origFetch = window.fetch;
@@ -91,28 +86,10 @@
       var url = typeof input === 'string' ? input : (input && input.url) || '';
       var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
       var p = origFetch.apply(this, arguments);
-      if (method === 'POST') {
-        for (var i = 0; i < LEAD_ENDPOINTS.length; i++) {
-          if (LEAD_ENDPOINTS[i][0].test(url)) {
-            var leadSource = LEAD_ENDPOINTS[i][1];
-            p.then(function (res) {
-              if (res && res.ok) send('generate_lead', { lead_source: leadSource });
-            }).catch(function () {});
-            break;
-          }
-        }
+      if (method === 'POST' && /\/api\/chat\/lead(\?|$)/i.test(url)) {
+        p.then(function (res) { if (res && res.ok) send('chat_lead', {}); }).catch(function () {});
       }
       return p;
     };
   }
-
-  // Every other form submit is logged as form_submit (not a key event)
-  if (/^\/admin/i.test(location.pathname)) return;
-  document.addEventListener('submit', function (ev) {
-    var form = ev.target;
-    if (!form || form.tagName !== 'FORM') return;
-    var id = form.id || form.getAttribute('name') || form.getAttribute('data-name') || 'form';
-    if (/search/i.test(id) || form.getAttribute('role') === 'search') return;
-    send(/subscribe|newsletter/i.test(id) ? 'newsletter_signup' : 'form_submit', { form_id: id });
-  }, true);
 })();
