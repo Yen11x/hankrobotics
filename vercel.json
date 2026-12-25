@@ -25,6 +25,11 @@
   ],
   "redirects": [
     {
+      "source": "/services/building-facade-cleaning",
+      "destination": "/building-facade-cleaning/florida",
+      "permanent": true
+    },
+    {
       "source": "/api/_templates/:path*",
       "destination": "/",
       "permanent": true
@@ -99,7 +104,7 @@
     },
     {
       "source": "/building-facade-washing",
-      "destination": "/services/building-facade-cleaning",
+      "destination": "/building-facade-cleaning/florida",
       "permanent": true
     },
     {
@@ -109,12 +114,12 @@
     },
     {
       "source": "/services/facade-cleaning-near-me",
-      "destination": "/services/building-facade-cleaning",
+      "destination": "/building-facade-cleaning/florida",
       "permanent": true
     },
     {
       "source": "/services/exterior-building-cleaning-near-me",
-      "destination": "/services/building-facade-cleaning",
+      "destination": "/building-facade-cleaning/florida",
       "permanent": true
     },
     {
