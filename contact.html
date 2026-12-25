@@ -822,7 +822,13 @@ margin: 0rem !important;
                     <input type="submit" value="Send Message" data-wait="Please wait..." class="button-main w-button" style="width: 100%; padding: 20px; font-size: 18px;">
                   </form>
                   <div class="success-message w-form-done">
-                    <div style="color: #000;">Thank you! Your message has been sent.</div>
+                    <div style="color: #000;">Thank you! Your message has been sent. We'll get back to you within one business day.</div>
+                    <div data-hank-feedback style="display: none; margin-top: 16px; text-align: left;">
+                      <label for="hank-feedback" style="display: block; color: #000; font-weight: 600; margin-bottom: 8px;">One quick question: what almost stopped you from reaching out?</label>
+                      <textarea id="hank-feedback" maxlength="1000" placeholder="Price, timing, not sure drones would work... anything helps." style="width: 100%; min-height: 80px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; color: #000;"></textarea>
+                      <button type="button" class="button-main w-button" style="margin-top: 10px;">Send answer</button>
+                      <div data-hank-feedback-done style="display: none; color: #000; margin-top: 8px;">Thanks, that helps us a lot.</div>
+                    </div>
                   </div>
                   <div class="error-message w-form-fail">
                     <div style="color: #ff0000;">Oops! Something went wrong while submitting the form.</div>
