@@ -13,6 +13,8 @@ const STATIC_PAGES = [
   "/",
   "/about",
   "/40-year-recertification",
+  "/drone-vs-scaffolding",
+  "/roof-cleaning-cost-miami",
   "/blog",
   "/building-facade-cleaning/florida",
   "/building-facade-cleaning/florida/boca-raton",
