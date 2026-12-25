@@ -66,6 +66,7 @@ jobs:
                - logic that is definitely wrong regardless of input
                - changes that would break the live site: a redirect loop, a rewrite or header that hides a live page, a vercel.json functions entry for a file that does not exist, a page left with placeholder text in its title, meta description or body, a removed page that is still linked from the sitemap or navigation
                - secrets or credentials committed in the diff
+               - a clear violation of a rule in the repository's CLAUDE.md, if that file exists: wrong prices or business details, claims the rules forbid, tracking or SEO elements the rules say must stay. Quote the rule you are applying.
                Do not flag style, naming, or suggestions. If you are not sure an issue is real, verify it by reading the code; if you still cannot confirm it, drop it.
             3. For each confirmed issue, post one inline comment with mcp__github_inline_comment__create_inline_comment on the relevant line, stating what breaks and why.
             4. Finish by posting exactly one summary comment with `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`. Its first line must be the literal marker `<!-- claude-review-verdict -->`, its second line `**Verdict: PASS**` if no issues were confirmed or `**Verdict: FAIL**` otherwise, followed by a short list of the confirmed issues (or the sentence "No issues found. Checked the diff for bugs and for changes that would break the live site.").
