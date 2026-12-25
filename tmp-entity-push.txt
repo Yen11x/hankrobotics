@@ -1,0 +1,1 @@
+entity check &amp; and &quot; and &#x27; and &times;
