@@ -1,14 +1,19 @@
 name: Claude Code Review
 
-# Reviews every pull request targeting main and posts findings as inline
-# PR comments. It is read-only: it never edits code or pushes.
+# Reviews every pull request targeting main, posts a PASS or FAIL verdict with
+# inline comments for confirmed bugs, and merges the PR itself on PASS.
 #
-# Needs:
-#   1. The Claude GitHub App installed on this repo: https://github.com/apps/claude
-#   2. One repository secret, either
-#        ANTHROPIC_API_KEY        (Claude Console key, billed per token), or
-#        CLAUDE_CODE_OAUTH_TOKEN  (from `claude setup-token`, uses a Claude subscription)
-#      and the matching input below uncommented.
+# The reviewer is read-only: it cannot edit files or push. Merging is done by
+# a separate job with the workflow token, and only when all of these hold:
+#   - the review job posted an explicit "Verdict: PASS" for this run
+#   - the PR is not a draft and does not carry the "hold" label
+#   - branch protection on main is satisfied (the "review" check is required)
+#
+# Because the merge is made with GITHUB_TOKEN, the resulting push does not
+# start the deploy workflow on its own, so the merge job dispatches it.
+#
+# Needs: the Claude GitHub App installed on this repo, and the repository
+# secret ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN, see below).
 
 on:
   pull_request:
@@ -23,26 +28,98 @@ jobs:
   review:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: read
       pull-requests: read
       issues: read
       id-token: write
+    outputs:
+      verdict: ${{ steps.verdict.outputs.verdict }}
     steps:
       - name: Check out
         uses: actions/checkout@v6
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+
+      - name: Record start time
+        id: start
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Review pull request
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
-          plugins: "code-review@claude-plugins-official"
-          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
-          # Read-only tools a review needs. Edit and Write stay disallowed, and the
-          # checkout token is read-only, so the run cannot change code or push.
-          claude_args: '--max-turns 20 --allowedTools "Bash(git:*),Bash(gh:*),Read,Grep,Glob,Agent,Task,Skill,mcp__github_inline_comment__create_inline_comment" --disallowedTools "Edit,Write"'
+          # Read-only tools. Edit and Write stay disallowed, and the checkout
+          # token is read-only, so the run cannot change code or push.
+          claude_args: '--max-turns 40 --allowedTools "Bash(git:*),Bash(gh pr:*),Bash(gh api:*),Read,Grep,Glob,Agent,Task,mcp__github_inline_comment__create_inline_comment" --disallowedTools "Edit,Write"'
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }} and post a verdict. Never skip this review, whatever the size or apparent triviality of the change.
+
+            Context: this is a static marketing site (hankrobotics.com) served by Vercel with a small Node/Express API under api/. Merging to main deploys to production automatically, so the review is the last check before the live site.
+
+            Steps:
+            1. Run `gh pr view ${{ github.event.pull_request.number }}` for the title and description, and `gh pr diff ${{ github.event.pull_request.number }}` for the full diff. The repository is checked out at the PR head, so you can read any file for context.
+            2. Look only for high-signal problems in the changed code:
+               - code that will not parse or run (syntax errors, missing requires, unresolved references, invalid JSON in vercel.json)
+               - logic that is definitely wrong regardless of input
+               - changes that would break the live site: a redirect loop, a rewrite or header that hides a live page, a vercel.json functions entry for a file that does not exist, a page left with placeholder text in its title, meta description or body, a removed page that is still linked from the sitemap or navigation
+               - secrets or credentials committed in the diff
+               - a clear violation of a rule in the repository's CLAUDE.md, if that file exists: wrong prices or business details, claims the rules forbid, tracking or SEO elements the rules say must stay. Quote the rule you are applying.
+               Do not flag style, naming, or suggestions. If you are not sure an issue is real, verify it by reading the code; if you still cannot confirm it, drop it.
+            3. For each confirmed issue, post one inline comment with mcp__github_inline_comment__create_inline_comment on the relevant line, stating what breaks and why.
+            4. Finish by posting exactly one summary comment with `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`. Its first line must be the literal marker `<!-- claude-review-verdict -->`, its second line `**Verdict: PASS**` if no issues were confirmed or `**Verdict: FAIL**` otherwise, followed by a short list of the confirmed issues (or the sentence "No issues found. Checked the diff for bugs and for changes that would break the live site.").
+
+            Rules: do not edit files, do not push, do not approve or merge. Post the verdict comment even if something earlier in the review went wrong; in that case use FAIL and say what went wrong.
+
+      - name: Read verdict
+        id: verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SINCE: ${{ steps.start.outputs.at }}
+        run: |
+          body=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+            --jq "[.[] | select(.user.login == \"claude[bot]\") | select(.created_at >= \"$SINCE\") | select(.body | startswith(\"<!-- claude-review-verdict -->\"))] | last | .body // empty")
+          if [ -z "$body" ]; then
+            echo "No verdict comment was posted for this run; treating as FAIL." >&2
+            echo "verdict=none" >> "$GITHUB_OUTPUT"; exit 1
+          fi
+          if printf '%s' "$body" | grep -q '^\*\*Verdict: PASS\*\*'; then
+            echo "verdict=pass" >> "$GITHUB_OUTPUT"
+          else
+            echo "verdict=fail" >> "$GITHUB_OUTPUT"
+            printf '%s\n' "$body" >&2; exit 1
+          fi
+
+  merge:
+    needs: review
+    if: >-
+      needs.review.outputs.verdict == 'pass' &&
+      github.event.pull_request.draft == false &&
+      !contains(join(github.event.pull_request.labels.*.name, ','), 'hold')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Merge the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          gh pr merge "$PR" --repo "${{ github.repository }}" --merge --delete-branch \
+            --subject "Merge pull request #$PR from $HEAD_REF" \
+            --body "$TITLE
+
+          Auto-merged after the Claude review passed."
+
+      - name: Start the production deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
