@@ -4,6 +4,38 @@ let currentFacadeStep = 1;
 let currentRoofStep = 1;
 let autocompleteInitialized = false;
 
+// Load heavy third-party scripts only when they are needed (speed):
+// Google Maps when someone starts typing an address, PDF libraries when
+// someone downloads a quote.
+const HANK_MAPS_SRC = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyCtoM346Xm-ZO5WuaW_tVLsES1auomzu1g&libraries=places&callback=initAutocomplete';
+const HANK_PDF_SRCS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+];
+const hankScriptLoads = {};
+function loadScriptOnce(src) {
+  if (!hankScriptLoads[src]) {
+    hankScriptLoads[src] = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src="' + src + '"]');
+      if (existing && existing.dataset.loaded === '1') return resolve();
+      const s = existing || document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+      s.onerror = () => { delete hankScriptLoads[src]; reject(new Error('Failed to load ' + src)); };
+      if (!existing) document.head.appendChild(s);
+    });
+  }
+  return hankScriptLoads[src];
+}
+function ensureMaps() {
+  if (typeof google !== 'undefined' && google.maps && google.maps.places) { initAutocomplete(); return; }
+  loadScriptOnce(HANK_MAPS_SRC).catch((e) => console.error(e));
+}
+function ensurePdfLibs() {
+  return Promise.all(HANK_PDF_SRCS.map(loadScriptOnce));
+}
+
+
 // Modal and Tab Management
 function openToolModal() {
   document.getElementById('toolModal').classList.add('is-active');
@@ -355,6 +387,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof google !== 'undefined' && google.maps && google.maps.places) {
     initAutocomplete();
   }
+  // Otherwise load Google Maps the first time someone uses an address box,
+  // and let typing enable the Next button even before Maps arrives.
+  [['address-input', 'btn-next-1'], ['facade-address-input', 'facade-btn-next-1'], ['roof-address-input', 'roof-btn-next-1']].forEach(([id, btnId]) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    ['focus', 'pointerdown'].forEach((ev) => input.addEventListener(ev, ensureMaps, { once: true }));
+    input.addEventListener('input', () => {
+      const nextBtn = document.getElementById(btnId);
+      if (nextBtn && input.value.trim().length > 5) nextBtn.disabled = false;
+    });
+  });
 });
 
 // Pricing Calculation for Window Cleaning
@@ -1016,6 +1059,7 @@ function closePreview() {
 }
 
 async function downloadPDF(type) {
+  await ensurePdfLibs();
   const { jsPDF } = window.jspdf;
   let prefix = '';
   if (type === 'facade') prefix = 'facade-';
