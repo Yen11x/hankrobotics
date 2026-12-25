@@ -1272,129 +1272,186 @@
 
   <main>
     <style>
-      .rcm { background: #000; color: #fff; font-family: 'Libre Franklin', sans-serif; }
-      .rcm a { color: #E5F937; }
-      .rcm-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; max-width: 1300px; margin: 0 auto; padding: 150px 40px 64px; align-items: center; box-sizing: border-box; }
-      .rcm-eyebrow { font-family: 'Geist Mono', monospace; color: #E5F937; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; margin: 0 0 16px; }
-      .rcm h1 { font-size: 52px; line-height: 1.08; font-weight: 700; margin: 0 0 20px; }
-      .rcm-lead { font-size: 19px; line-height: 1.6; color: #d8d8d8; margin: 0 0 28px; }
-      .rcm-price { display: flex; align-items: baseline; gap: 12px; margin: 0 0 28px; }
-      .rcm-price b { font-size: 64px; color: #E5F937; line-height: 1; }
-      .rcm-price span { font-size: 18px; color: #cfcfcf; }
-      .rcm-cta { display: inline-block; background: #E5F937; color: #000 !important; font-weight: 700; letter-spacing: 1px; font-size: 15px; padding: 18px 36px; border-radius: 4px; text-decoration: none; }
-      .rcm-call { display: block; margin-top: 14px; color: #fff !important; font-size: 16px; }
-      .rcm-hero img { width: 100%; height: 520px; object-fit: cover; object-position: center 30%; border-radius: 12px; }
-      .rcm-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-      .rcm-ba figure { margin: 0; }
-      .rcm-ba img, .rcm-wide { width: 100%; border-radius: 10px; display: block; }
-      .rcm-ba img { aspect-ratio: 16/9; object-fit: cover; }
-      .rcm-ba figcaption { font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #E5F937; margin-top: 10px; }
-      .rcm-wide { margin: 8px 0 24px; aspect-ratio: 8/3; object-fit: cover; }
-      .rcm-section { max-width: 1100px; margin: 0 auto; padding: 56px 40px; box-sizing: border-box; }
-      .rcm h2 { font-size: 38px; margin: 0 0 18px; font-weight: 700; }
-      .rcm p { font-size: 18px; line-height: 1.65; color: #d8d8d8; }
-      .rcm-table { width: 100%; border-collapse: collapse; margin: 24px 0 12px; font-size: 18px; }
-      .rcm-table th, .rcm-table td { text-align: left; padding: 16px 18px; border-bottom: 1px solid #2a2a2a; }
-      .rcm-table th { color: #E5F937; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
-      .rcm-table td:last-child { font-weight: 700; }
-      .rcm-note { font-size: 15px !important; color: #9a9a9a !important; }
-      .rcm-factors { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 24px; }
-      .rcm-factor { border: 1px solid #2a2a2a; border-radius: 10px; padding: 24px; }
-      .rcm-factor h3 { margin: 0 0 8px; font-size: 21px; color: #fff; }
-      .rcm-factor p { margin: 0; font-size: 16px; }
-      .rcm-band { background: #E5F937; color: #000; }
-      .rcm-band .rcm-section { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-      .rcm-band h2 { color: #000; margin: 0; font-size: 32px; }
-      .rcm-band .rcm-cta { background: #000; color: #E5F937 !important; }
-      .rcm-list { font-size: 18px; line-height: 1.7; padding-left: 22px; }
-      .rcm-list li { color: #d8d8d8 !important; font-size: 18px; margin-bottom: 6px; } .rcm-list li b { color: #fff; }
-      .rcm-faq-item { border-bottom: 1px solid #2a2a2a; padding: 18px 0; }
-      .rcm-faq-item summary { font-size: 20px; font-weight: 600; cursor: pointer; }
-      .rcm-faq-item p { margin: 12px 0 0; font-size: 17px; }
-      @media (max-width: 900px) {
-        .rcm-hero { grid-template-columns: 1fr; padding: 120px 20px 40px; }
-        .rcm h1 { font-size: 38px; } .rcm-hero img { height: 300px; }
-        .rcm-section { padding: 40px 20px; } .rcm-factors { grid-template-columns: 1fr; }
+      .rc { --ink:#000; --paper:#fff; --lime:#E5F937; --muted:#a3a39e; --line:#2a2a2a; background:var(--ink); color:var(--paper); font-family:'Libre Franklin',sans-serif; }
+      .rc a { color:var(--lime); }
+      .rc a:focus-visible, .rc input:focus-visible, .rc summary:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+      .rc-wrap { max-width:1240px; margin:0 auto; padding:0 40px; box-sizing:border-box; }
+      .rc h1 { font-size:clamp(44px,6.2vw,88px); line-height:.95; letter-spacing:-.035em; font-weight:700; margin:0 0 24px; max-width:9ch; }
+      .rc h2 { font-size:clamp(30px,3.4vw,46px); line-height:1.05; letter-spacing:-.025em; font-weight:700; margin:0 0 20px; }
+      .rc p, .rc li, .rc td, .rc th, .rc label, .rc figcaption { font-family:'Libre Franklin',sans-serif; }
+      .rc h3 { font-weight:700 !important; font-family:'Libre Franklin',sans-serif; }
+      .rc p { font-size:18px; line-height:1.6; color:#d9d9d4; max-width:62ch; }
+      .rc-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:56px; padding-top:150px; padding-bottom:88px; align-items:end; }
+      .rc-lead { font-size:20px !important; margin:0 0 40px; }
+      .rc-calc { border-top:2px solid var(--lime); padding-top:28px; max-width:560px; }
+      .rc-calc label { display:flex; justify-content:space-between; font-size:16px; color:var(--muted); margin-bottom:14px; }
+      .rc-calc label output { color:var(--paper); font-weight:600; }
+      .rc-range { -webkit-appearance:none; appearance:none; width:100%; height:4px; background:linear-gradient(to right,var(--lime) var(--fill,29%),#3a3a3a var(--fill,29%)); border-radius:2px; margin:0 0 30px; cursor:pointer; }
+      .rc-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--lime); border:5px solid var(--ink); box-shadow:0 0 0 1px var(--lime); }
+      .rc-range::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--lime); border:5px solid var(--ink); box-shadow:0 0 0 1px var(--lime); }
+      .rc-total { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
+      .rc-total b { font-size:clamp(64px,8vw,112px); line-height:.9; letter-spacing:-.04em; color:var(--lime); font-weight:700; font-variant-numeric:tabular-nums; }
+      .rc-total span { font-size:17px; color:var(--muted); }
+      .rc-fine { font-size:15px !important; color:var(--muted) !important; margin:0 0 28px; }
+      .rc-actions { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+      .rc-btn { display:inline-block; background:var(--lime); color:#000 !important; font-weight:700; font-size:16px; padding:19px 34px; border-radius:2px; text-decoration:none; }
+      .rc-btn:hover { background:#fff; }
+      .rc-tel { color:var(--paper) !important; font-size:17px; text-decoration:none; border-bottom:1px solid #555; padding-bottom:2px; }
+      .rc-hero figure { margin:0; }
+      .rc-hero img { width:100%; height:640px; object-fit:cover; object-position:center 25%; display:block; }
+      .rc-hero figcaption { font-size:14px; color:var(--muted); margin-top:12px; }
+      .rc-sec { padding-top:96px; padding-bottom:96px; border-top:1px solid var(--line); }
+      .rc-split { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; align-items:start; }
+      .rc-table { width:100%; border-collapse:collapse; font-size:19px; font-variant-numeric:tabular-nums; }
+      .rc-table th { text-align:left; font-weight:400; color:var(--muted); font-size:15px; padding:0 0 14px; border-bottom:1px solid var(--line); }
+      .rc-table td { padding:18px 0; border-bottom:1px solid var(--line); }
+      .rc-table td:last-child, .rc-table th:last-child { text-align:right; }
+      .rc-table td:last-child { font-weight:700; }
+      .rc-ba { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:40px; }
+      .rc-ba figure { margin:0; position:relative; }
+      .rc-ba img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+      .rc-ba figcaption { position:absolute; left:20px; bottom:18px; background:#000; color:#fff; font-size:15px; font-weight:600; padding:8px 14px; }
+      .rc-ba figure:last-child figcaption { background:var(--lime); color:#000; }
+      .rc-factors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; margin-top:44px; }
+      .rc-factors div { border-top:1px solid #555; padding-top:20px; }
+      .rc-factors h3 { font-size:21px; margin:0 0 10px; font-weight:700; letter-spacing:-.01em; }
+      .rc-factors p { font-size:16px; margin:0; }
+      .rc-band { background:var(--lime); color:#000; }
+      .rc-band .rc-wrap { display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap; padding-top:56px; padding-bottom:56px; }
+      .rc-band h2 { color:#000; margin:0; max-width:18ch; }
+      .rc-band .rc-btn { background:#000; color:var(--lime) !important; }
+      .rc-band .rc-btn:hover { background:#222; }
+      .rc-why { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center; }
+      .rc-why img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+      .rc-why ul { list-style:none; padding:0; margin:0 0 28px; }
+      .rc-why li { font-size:18px; line-height:1.55; color:#d9d9d4; padding:16px 0; border-bottom:1px solid var(--line); }
+      .rc-why li b { color:#fff; display:block; font-size:19px; margin-bottom:2px; }
+      .rc-faq { max-width:820px; }
+      .rc-q { border-bottom:1px solid var(--line); }
+      .rc-q summary { list-style:none; cursor:pointer; font-size:21px; font-weight:600; padding:24px 44px 24px 0; position:relative; letter-spacing:-.01em; }
+      .rc-q summary::-webkit-details-marker { display:none; }
+      .rc-q summary::after { content:'+'; position:absolute; right:4px; top:18px; font-size:30px; font-weight:400; color:var(--lime); }
+      .rc-q[open] summary::after { content:'\2212'; }
+      .rc-q p { margin:0 0 26px; font-size:17px; }
+      @media (max-width:960px) {
+        .rc-wrap { padding:0 20px; }
+        .rc-hero { grid-template-columns:1fr; padding-top:118px; padding-bottom:56px; gap:40px; }
+        .rc-hero img { height:420px; }
+        .rc-split, .rc-why { grid-template-columns:1fr; gap:36px; }
+        .rc-factors { grid-template-columns:1fr 1fr; gap:28px 20px; }
+        .rc-sec { padding-top:64px; padding-bottom:64px; }
+        .rc-ba { grid-template-columns:1fr; }
       }
     </style>
-    <div class="rcm">
-      <section class="rcm-hero">
+    <div class="rc">
+      <section class="rc-wrap rc-hero">
         <div>
-          <p class="rcm-eyebrow">Roof cleaning cost · Miami-Dade, Broward, Palm Beach</p>
           <h1>Roof Cleaning Cost in Miami</h1>
-          <p class="rcm-lead">Roof cleaning in Miami costs from $0.21 per sq ft with Hank Robotics. Our drones soft wash tile, barrel, shingle and flat roofs, so no one walks on your roof and nothing cracks.</p>
-          <div class="rcm-price"><b>$0.21</b><span>per sq ft, starting price</span></div>
-          <a class="rcm-cta" href="/property-cleaning-tools">Get an Instant Quote</a>
-          <a class="rcm-call" href="tel:+17868496871">or call (786) 849-6871</a>
+          <p class="rc-lead">Roof cleaning in Miami costs from $0.21 per sq ft with Hank Robotics. Our drones soft wash tile, barrel, shingle and flat roofs, so no one walks on your roof and nothing cracks.</p>
+          <div class="rc-calc">
+            <label for="rc-size">Your roof size <output id="rc-size-out" for="rc-size">3,000 sq ft</output></label>
+            <input class="rc-range" id="rc-size" type="range" min="1000" max="8000" step="100" value="3000" aria-describedby="rc-fine">
+            <div class="rc-total"><b id="rc-price">$630</b><span>starting price</span></div>
+            <p class="rc-fine" id="rc-fine">At $0.21 per sq ft. Steep pitch, two or more stories and heavy staining add to it.</p>
+            <div class="rc-actions">
+              <a class="rc-btn" href="/property-cleaning-tools">Get my exact quote</a>
+              <a class="rc-tel" href="tel:+17868496871">Call (786) 849-6871</a>
+            </div>
+          </div>
         </div>
-        <img src="/images/roof-cleaning-cost-miami-drone-soft-wash.webp" alt="Hank Robotics drone soft washing a tile roof in South Florida" loading="eager" width="619" height="1100">
+        <figure>
+          <img src="/images/roof-cleaning-cost-miami-drone-soft-wash.webp" alt="Hank Robotics drone soft washing a tile roof in South Florida" loading="eager" fetchpriority="high" width="619" height="1100">
+          <figcaption>Soft washing a tile roof. The crew stays on the ground.</figcaption>
+        </figure>
       </section>
 
-      <section class="rcm-section">
-        <h2>Roof cleaning prices by roof size</h2>
-        <p>Your price is the roof area times the per-square-foot rate. These are starting prices for a single-story home with normal algae staining:</p>
-        <table class="rcm-table">
-          <thead><tr><th>Roof area</th><th>Hank Robotics price</th></tr></thead>
-          <tbody>
-            <tr><td>1,500 sq ft</td><td>from $315</td></tr>
-            <tr><td>2,000 sq ft</td><td>from $420</td></tr>
-            <tr><td>2,500 sq ft</td><td>from $525</td></tr>
-            <tr><td>3,000 sq ft</td><td>from $630</td></tr>
-            <tr><td>4,000 sq ft</td><td>from $840</td></tr>
-            <tr><td>5,000 sq ft</td><td>from $1,050</td></tr>
-          </tbody>
-        </table>
-        <p class="rcm-note">Starting prices at $0.21 per sq ft. Steep pitch, two or more stories and heavy staining add to the price; the calculator includes them.</p>
+      <section class="rc-wrap rc-sec">
+        <div class="rc-split">
+          <div>
+            <h2>Roof cleaning prices by roof size</h2>
+            <p>Your price is the roof area times $0.21. These are starting prices for a single-story home with normal algae staining. The calculator measures your roof from satellite imagery and adds pitch, height and staining.</p>
+          </div>
+          <table class="rc-table">
+            <thead><tr><th scope="col">Roof area</th><th scope="col">Starting price</th></tr></thead>
+            <tbody>
+            <tr><td>1,500 sq ft</td><td>$315</td></tr>
+            <tr><td>2,000 sq ft</td><td>$420</td></tr>
+            <tr><td>2,500 sq ft</td><td>$525</td></tr>
+            <tr><td>3,000 sq ft</td><td>$630</td></tr>
+            <tr><td>4,000 sq ft</td><td>$840</td></tr>
+            <tr><td>5,000 sq ft</td><td>$1,050</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <section class="rcm-section">
+      <section class="rc-wrap rc-sec">
         <h2>What you get for the price</h2>
-        <p>The same tile roof in South Florida before and after one Hank Robotics soft wash. The black streaks are algae, and they come off at the root.</p>
-        <div class="rcm-ba">
+        <p>The same South Florida tile roof before and after one soft wash. The black streaks are algae, and the wash kills it at the root.</p>
+        <div class="rc-ba">
           <figure><img src="/images/roof-cleaning-cost-miami-tile-before.webp" alt="Barrel tile roof with black algae streaks before soft wash roof cleaning" loading="lazy" width="1400" height="788"><figcaption>Before</figcaption></figure>
           <figure><img src="/images/roof-cleaning-cost-miami-tile-after.webp" alt="The same barrel tile roof after Hank Robotics drone soft wash" loading="lazy" width="1400" height="788"><figcaption>After</figcaption></figure>
         </div>
       </section>
 
-      <section class="rcm-section">
+      <section class="rc-wrap rc-sec">
         <h2>What changes the price</h2>
-        <div class="rcm-factors">
-          <div class="rcm-factor"><h3>Roof size</h3><p>The biggest factor. Measured from satellite imagery in the calculator, then confirmed on site.</p></div>
-          <div class="rcm-factor"><h3>Material</h3><p>Concrete and clay tile, barrel tile, shingle and flat roofs each get a matched solution and rinse.</p></div>
-          <div class="rcm-factor"><h3>Pitch and height</h3><p>Steeper and taller roofs take more flight time, but never a ladder or a worker on the roof.</p></div>
-          <div class="rcm-factor"><h3>Staining</h3><p>Black streaks are algae. Heavy growth, moss or lichen may need a second treatment.</p></div>
+        <div class="rc-factors">
+          <div><h3>Roof size</h3><p>The biggest factor. Measured from satellite imagery, then confirmed on site.</p></div>
+          <div><h3>Material</h3><p>Concrete and clay tile, barrel tile, shingle and flat roofs each get a matched solution and rinse.</p></div>
+          <div><h3>Pitch and height</h3><p>Steeper and taller roofs take more flight time, never a ladder or a worker on the roof.</p></div>
+          <div><h3>Staining</h3><p>Heavy growth, moss or lichen may need a second treatment.</p></div>
         </div>
       </section>
 
-      <section class="rcm-band">
-        <div class="rcm-section">
+      <section class="rc-band">
+        <div class="rc-wrap">
           <h2>See your exact price in about a minute.</h2>
-          <a class="rcm-cta" href="/property-cleaning-tools">Open the calculator</a>
+          <a class="rc-btn" href="/property-cleaning-tools">Open the calculator</a>
         </div>
       </section>
 
-      <section class="rcm-section">
-        <h2>Why Miami homeowners choose drone roof cleaning</h2>
-        <img class="rcm-wide" src="/images/roof-cleaning-cost-miami-half-clean.webp" alt="Tile roof halfway through a drone soft wash, clean on one side and stained on the other" loading="lazy" width="1400" height="525">
-        <ul class="rcm-list">
-          <li><b>No foot traffic.</b> Tiles crack under a worker's weight; the drone never touches them.</li>
-          <li><b>Soft wash, not pressure.</b> Low pressure removes algae without stripping granules or coatings.</li>
-          <li><b>Insured.</b> $6M in insurance coverage, FAA Part 107 certified pilots.</li>
-          <li><b>Guaranteed.</b> Spotless within 7 days or we come back free.</li>
-        </ul>
-        <p>Learn more about the service on our <a href="/services/roof-cleaning">drone roof cleaning</a> page, or see how drones compare in <a href="/drone-vs-scaffolding">drone vs scaffolding</a>.</p>
+      <section class="rc-wrap rc-sec">
+        <div class="rc-why">
+          <div>
+            <h2>Why Miami homeowners choose drone roof cleaning</h2>
+            <ul>
+              <li><b>No foot traffic</b>Tiles crack under a worker's weight. The drone never touches them.</li>
+              <li><b>Soft wash, not pressure</b>Low pressure removes algae without stripping granules or coatings.</li>
+              <li><b>Insured and certified</b>$6M in insurance coverage and FAA Part 107 certified pilots.</li>
+              <li><b>Guaranteed</b>Spotless within 7 days or we come back free.</li>
+            </ul>
+            <p>More on the service: <a href="/services/roof-cleaning">drone roof cleaning</a>. Comparing access methods for a building: <a href="/drone-vs-scaffolding">drone vs scaffolding</a>.</p>
+          </div>
+          <img src="/images/roof-cleaning-cost-miami-half-clean.webp" alt="Tile roof halfway through a drone soft wash, clean on one side and stained on the other" loading="lazy" width="1400" height="525">
+        </div>
       </section>
 
-      <section class="rcm-section">
-        <h2>Roof cleaning cost questions</h2>
-        <details class="rcm-faq-item"><summary>How much does roof cleaning cost in Miami?</summary><p>Hank Robotics soft washes roofs from $0.21 per sq ft. A 2,000 sq ft roof starts around $420 and a 3,000 sq ft roof around $630. The exact price depends on roof size, pitch, material and how heavy the staining is. The <a href="/property-cleaning-tools">instant quote calculator</a> gives a price in about a minute.</p></details>
-        <details class="rcm-faq-item"><summary>Why is drone roof cleaning priced per square foot?</summary><p>Most of the work scales with roof area: chemical, water and flight time. Pricing per square foot keeps quotes fair for a small house and a large estate alike, and lets you check the math yourself.</p></details>
-        <details class="rcm-faq-item"><summary>Is soft washing safe for tile and barrel roofs?</summary><p>Yes. Soft washing uses low pressure and a cleaning solution that kills algae at the root. The drone never touches the roof and no one walks on it, so tiles don't crack under a worker's weight.</p></details>
-        <details class="rcm-faq-item"><summary>How long does a roof cleaning take?</summary><p>Most single-family roofs are done in one visit of a few hours. Larger estates and commercial flat roofs can take a day.</p></details>
-        <details class="rcm-faq-item"><summary>Do you clean commercial and HOA roofs?</summary><p>Yes. Flat commercial roofs, condo buildings and HOA communities are priced the same way, per square foot, with a site walk for larger properties. See <a href="/services/commercial-roof-cleaning-near-me">commercial roof cleaning</a>.</p></details>
-        <details class="rcm-faq-item"><summary>Are you insured?</summary><p>Yes. Hank Robotics carries $6M in insurance coverage: $2M general liability, $3M excess liability, $1M commercial auto, plus workers' compensation. Ask for a certificate of insurance with your quote.</p></details>
+      <section class="rc-wrap rc-sec">
+        <div class="rc-faq">
+          <h2>Roof cleaning cost questions</h2>
+        <details class="rc-q"><summary>How much does roof cleaning cost in Miami?</summary><p>Hank Robotics soft washes roofs from $0.21 per sq ft. A 2,000 sq ft roof starts around $420 and a 3,000 sq ft roof around $630. The exact price depends on roof size, pitch, material and how heavy the staining is. The <a href="/property-cleaning-tools">instant quote calculator</a> gives a price in about a minute.</p></details>
+        <details class="rc-q"><summary>Why is drone roof cleaning priced per square foot?</summary><p>Most of the work scales with roof area: chemical, water and flight time. Pricing per square foot keeps quotes fair for a small house and a large estate alike, and lets you check the math yourself.</p></details>
+        <details class="rc-q"><summary>Is soft washing safe for tile and barrel roofs?</summary><p>Yes. Soft washing uses low pressure and a cleaning solution that kills algae at the root. The drone never touches the roof and no one walks on it, so tiles don't crack under a worker's weight.</p></details>
+        <details class="rc-q"><summary>How long does a roof cleaning take?</summary><p>Most single-family roofs are done in one visit of a few hours. Larger estates and commercial flat roofs can take a day.</p></details>
+        <details class="rc-q"><summary>Do you clean commercial and HOA roofs?</summary><p>Yes. Flat commercial roofs, condo buildings and HOA communities are priced the same way, per square foot, with a site walk for larger properties. See <a href="/services/commercial-roof-cleaning-near-me">commercial roof cleaning</a>.</p></details>
+        <details class="rc-q"><summary>Are you insured?</summary><p>Yes. Hank Robotics carries $6M in insurance coverage: $2M general liability, $3M excess liability, $1M commercial auto, plus workers' compensation. Ask for a certificate of insurance with your quote.</p></details>
+        </div>
       </section>
     </div>
+    <script>
+      (function () {
+        var r = document.getElementById('rc-size'); if (!r) return;
+        var out = document.getElementById('rc-size-out'), price = document.getElementById('rc-price');
+        function upd() {
+          var v = +r.value;
+          out.textContent = v.toLocaleString('en-US') + ' sq ft';
+          price.textContent = '$' + Math.round(v * 0.21).toLocaleString('en-US');
+          r.style.setProperty('--fill', ((v - r.min) / (r.max - r.min) * 100) + '%');
+        }
+        r.addEventListener('input', upd); upd();
+      })();
+    </script>
   </main>
 
   <!-- Footer -->
