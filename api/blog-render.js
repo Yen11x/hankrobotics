@@ -4,6 +4,7 @@ const { query } = require('./lib/db');
 const {
   escapeHtml,
   cleanTitle,
+  seoTitle,
   cleanCategory,
   resolveImageUrl,
   sanitizeArticleHtml,
@@ -90,7 +91,7 @@ module.exports = async (req, res) => {
     `, [post.url_slug || slug, category]);
 
     const serviceHub = getServiceHubForPost(post);
-    const pageTitle = title.length > 52 ? title : title + ' | Hank Robotics';
+    const pageTitle = seoTitle(post.title);
     const ldJson = {
       '@context': 'https://schema.org',
       '@type': 'Article',

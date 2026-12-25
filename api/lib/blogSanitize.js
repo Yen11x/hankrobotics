@@ -14,6 +14,33 @@ function cleanTitle(rawTitle) {
   return t.trim();
 }
 
+// Title tag for search results: keeps the full post title as the H1, but trims
+// the <title> to about 60 characters so Google does not cut it mid-word.
+function seoTitle(rawTitle) {
+  const title = cleanTitle(rawTitle).replace(/\s*\|\s*Hank Robotics$/i, '').trim();
+  const brand = ' | Hank Robotics';
+  if ((title + brand).length <= 60) return title + brand;
+  if (title.length <= 60) return title;
+  const parts = title.split(/\s*(?::|\s[\u2013\u2014-]\s|\|)\s*/);
+  const head = (parts[0] || '').trim();
+  if (head.length >= 20 && head.length <= 60) {
+    const tail = title.slice(title.indexOf(head) + head.length).replace(/^\s*(?::|[\u2013\u2014-]|\|)\s*/, '');
+    let withTail = '';
+    for (const chunk of tail.split(/,\s*/)) {
+      const next = (withTail || head + ': ') + (withTail ? ', ' : '') + chunk.trim();
+      if (next.length > 60) break;
+      withTail = next;
+    }
+    if (withTail && /,/.test(tail)) return withTail.replace(/\s+(and|or)$/i, '');
+    return (head + brand).length <= 60 ? head + brand : head;
+  }
+  let cut = title.slice(0, 58);
+  cut = cut.slice(0, cut.lastIndexOf(' ') > 30 ? cut.lastIndexOf(' ') : cut.length);
+  cut = cut.replace(/[\s,;:\-\u2013\u2014&]+$/, '');
+  cut = cut.replace(/\s+(and|or|the|for|of|to|in|a|an|with|on|vs\.?)$/i, '');
+  return cut;
+}
+
 function cleanCategory(rawCat) {
   const c = String(rawCat || 'News').trim();
   if (/^wnidow cleaning$/i.test(c)) return 'Window Cleaning';
@@ -174,6 +201,9 @@ function replaceInnerById(html, id, inner, attrsPatch) {
 
 function getServiceHubForPost(post) {
   const haystack = ((post.title || '') + ' ' + (post.category || '') + ' ' + (post.url_slug || '')).toLowerCase();
+  if (/drone/.test(haystack) && /roof/.test(haystack)) {
+    return { url: '/services/roof-cleaning', label: 'See Our Drone Roof Cleaning Service' };
+  }
   if (/roof|shingle|soft[- ]wash/.test(haystack)) {
     return { url: '/roof-cleaning/florida', label: 'Explore South Florida Roof Cleaning Services' };
   }
@@ -212,6 +242,7 @@ module.exports = {
   escapeHtml,
   replaceInnerById,
   cleanTitle,
+  seoTitle,
   cleanCategory,
   resolveImageUrl,
   sanitizeArticleHtml,
