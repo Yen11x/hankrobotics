@@ -42,7 +42,7 @@
     if (!s) return '';
     var d = new Date(s);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   }
   function base64Bytes(b64) { return Math.floor((b64.length * 3) / 4); }
 

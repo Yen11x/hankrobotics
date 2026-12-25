@@ -174,6 +174,9 @@ function replaceInnerById(html, id, inner, attrsPatch) {
 
 function getServiceHubForPost(post) {
   const haystack = ((post.title || '') + ' ' + (post.category || '') + ' ' + (post.url_slug || '')).toLowerCase();
+  if (/drone/.test(haystack) && /roof/.test(haystack)) {
+    return { url: '/services/roof-cleaning', label: 'See Our Drone Roof Cleaning Service' };
+  }
   if (/roof|shingle|soft[- ]wash/.test(haystack)) {
     return { url: '/roof-cleaning/florida', label: 'Explore South Florida Roof Cleaning Services' };
   }

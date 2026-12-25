@@ -155,10 +155,47 @@ function showSuccessMessage(formElement) {
   const successDiv = formElement.parentElement?.querySelector('.w-form-done');
   if (successDiv) {
     successDiv.style.display = 'block';
+    const feedback = successDiv.querySelector('[data-hank-feedback]');
+    if (feedback && window.__hankLastSubmissionId) {
+      // Keep the thank-you box open so they can answer the follow-up question.
+      setupThankYouQuestion(feedback, window.__hankLastSubmissionId);
+      return;
+    }
+    if (feedback) feedback.style.display = 'none';
     setTimeout(() => {
       successDiv.style.display = 'none';
     }, CONFIG.successMessageDuration);
   }
+}
+
+/**
+ * Thank-you question: "What almost stopped you from reaching out?"
+ * Answers are added to the same contact submission (admin panel).
+ */
+function setupThankYouQuestion(box, submissionId) {
+  box.style.display = 'block';
+  const input = box.querySelector('textarea');
+  const button = box.querySelector('button');
+  const done = box.querySelector('[data-hank-feedback-done]');
+  if (!input || !button || button.dataset.wired) return;
+  button.dataset.wired = '1';
+  button.addEventListener('click', async (ev) => {
+    ev.preventDefault();
+    const answer = input.value.trim();
+    if (!answer) { input.focus(); return; }
+    button.disabled = true;
+    try {
+      await fetch('/api/contact/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ feedback_for: submissionId, feedback: answer })
+      });
+    } catch (e) {}
+    (window.dataLayer = window.dataLayer || []).push({ event: 'thankyou_feedback' });
+    input.style.display = 'none';
+    button.style.display = 'none';
+    if (done) done.style.display = 'block';
+  });
 }
 
 /**
@@ -408,6 +445,10 @@ async function storeContactSubmission(formData, metadata = {}) {
     }
 
     console.log('✅ Contact submission stored');
+    try {
+      const body = await response.json();
+      if (body && body.data && body.data.id) window.__hankLastSubmissionId = body.data.id;
+    } catch (e) {}
     return true;
   } catch (error) {
     console.error('Error storing contact submission:', error);

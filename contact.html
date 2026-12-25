@@ -28,7 +28,7 @@
   <!-- Calendly link widget CSS -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <script src="js/navbar-handler.js" type="text/javascript"></script>
   <style>
@@ -429,6 +429,8 @@
   <meta property="og:url" content="https://www.hankrobotics.com/contact">
   <meta property="og:image" content="https://www.hankrobotics.com/images/miami_arial_view_2000x1125.jpg">
   <meta name="twitter:card" content="summary_large_image">
+<script src="/js/hank-tracking.js" defer></script>
+<script src="/js/hank-perf.js" defer></script>
 </head>
 <body class="bg-black">
   <div class="page-wrapper">
@@ -732,9 +734,9 @@ margin: 0rem !important;
 
   <main class="main-wrapper">
     <section class="get-in-touch-hero">
-      <video autoplay loop muted playsinline poster="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-poster-00001.jpg" class="hero-video-bg">
-        <source src="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-transcode.mp4" type="video/mp4">
-        <source src="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-transcode.webm" type="video/webm">
+      <video preload="none" autoplay loop muted playsinline poster="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-poster-00001.jpg" class="hero-video-bg">
+        <source data-src="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-transcode.mp4" type="video/mp4">
+        <source data-src="videos/688cca40da41a37b7554f8a5_856142-hd_1920_1080_30fps-transcode.webm" type="video/webm">
       </video>
       <div class="hero-overlay"></div>
       <div class="hero-content">
@@ -779,8 +781,8 @@ margin: 0rem !important;
             <!-- Video Column -->
             <div class="video-column">
               <div class="video-container">
-                <video autoplay loop muted playsinline poster="videos/Jw-Marriotttt-poster-00001.jpg">
-                  <source src="videos/Jw-Marriotttt-transcode.mp4" type="video/mp4">
+                <video preload="none" autoplay loop muted playsinline poster="videos/Jw-Marriotttt-poster-00001.jpg">
+                  <source data-src="videos/Jw-Marriotttt-transcode.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -820,7 +822,13 @@ margin: 0rem !important;
                     <input type="submit" value="Send Message" data-wait="Please wait..." class="button-main w-button" style="width: 100%; padding: 20px; font-size: 18px;">
                   </form>
                   <div class="success-message w-form-done">
-                    <div style="color: #000;">Thank you! Your message has been sent.</div>
+                    <div style="color: #000;">Thank you! Your message has been sent. We'll get back to you within one business day.</div>
+                    <div data-hank-feedback style="display: none; margin-top: 16px; text-align: left;">
+                      <label for="hank-feedback" style="display: block; color: #000; font-weight: 600; margin-bottom: 8px;">One quick question: what almost stopped you from reaching out?</label>
+                      <textarea id="hank-feedback" maxlength="1000" placeholder="Price, timing, not sure drones would work... anything helps." style="width: 100%; min-height: 80px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; color: #000;"></textarea>
+                      <button type="button" class="button-main w-button" style="margin-top: 10px;">Send answer</button>
+                      <div data-hank-feedback-done style="display: none; color: #000; margin-top: 8px;">Thanks, that helps us a lot.</div>
+                    </div>
                   </div>
                   <div class="error-message w-form-fail">
                     <div style="color: #ff0000;">Oops! Something went wrong while submitting the form.</div>
@@ -1380,8 +1388,6 @@ margin: 0rem !important;
   <script src="js/webhook-integration.js" type="text/javascript"></script>
   <script src="js/property-cleaning-tools.js" type="text/javascript"></script>
   <!-- PDF Generation Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
     function openCalendly() {
       if (typeof Calendly !== 'undefined') {
@@ -1402,6 +1408,5 @@ margin: 0rem !important;
       }
     });
   </script>
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtoM346Xm-ZO5WuaW_tVLsES1auomzu1g&libraries=places&callback=initAutocomplete" async defer onerror="console.error('Failed to load Google Maps API. Please check your API key.')"></script>
 </body>
 </html>
