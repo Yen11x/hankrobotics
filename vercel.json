@@ -131,6 +131,11 @@
       "source": "/services/window-cleaning-miami-beach",
       "destination": "/drone-window-cleaning/florida/miami-beach",
       "permanent": true
+    },
+    {
+      "source": "/blog/how-hank-robotics-prices-drone-window-cleaning-transparent-cost-breakdown",
+      "destination": "/drone-window-cleaning-cost",
+      "permanent": true
     }
   ],
   "headers": [
