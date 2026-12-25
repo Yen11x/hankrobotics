@@ -123,6 +123,7 @@ const STATIC_PAGES = [
   "/roof-cleaning/florida/palm-beach",
   "/roof-cleaning/florida/pinecrest",
   "/roof-cleaning/florida/wellington",
+  "/services/building-facade-cleaning",
   "/services/commercial-cleaning-deerfield-beach",
   "/services/commercial-exterior-window-cleaning/florida",
   "/services/commercial-exterior-window-cleaning/florida/hialeah",
