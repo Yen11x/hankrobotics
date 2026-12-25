@@ -17,16 +17,24 @@
 (function () {
   'use strict';
 
+  // GA4 is loaded once, by Tag Manager (GTM-KQK26PKG). Events go to the
+  // dataLayer as custom events; the "CE - Hank leads" trigger forwards them to
+  // GA4 through the "GA4 - Hank lead events" tag.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+
   function send(name, params) {
     try {
       params = params || {};
-      params.page_path = location.pathname;
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', name, params);
-      } else {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push(Object.assign({ event: name }, params));
+      var target = window;
+      if (framed) {
+        // Inside the chat widget (/gpt.html on another page) no tags load,
+        // so report through the page around it.
+        try { target = window.parent; params.from_chat_widget = true; } catch (e) { return; }
       }
+      params.page_path = target.location.pathname;
+      target.dataLayer = target.dataLayer || [];
+      target.dataLayer.push(Object.assign({ event: name }, params));
     } catch (e) { /* never break the page */ }
   }
 
