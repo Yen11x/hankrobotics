@@ -46,5 +46,13 @@ hankrobotics.com is a static HTML site for Hank Robotics, a Miami drone exterior
 - Heavy scripts (Google Maps, jsPDF, html2canvas, `js/quote-template.js`) load on demand only.
 
 ## Content
-- Real job photos only, no stock. Plain, specific language; no AI tells (buzzwords, em-dash chains).
+- Plain, specific language; no AI tells (buzzwords, em-dash chains).
+
+## Real photos only
+- Every image and video on the site must come from a real Hank Robotics job, crew or piece of equipment. Source: Hanu's media library ("Hank Website Media").
+- Never allowed: AI-generated images (ChatGPT, Midjourney, Higgsfield, etc.), stock photos, other companies' drone photos or videos, watermarked images, or AI spokespeople.
+- No exceptions for card backgrounds, icons-as-photos, hero images, OG images or video posters.
+- Flag any new or changed image whose file name suggests AI or stock (for example `ChatGPT Image`, `framer-img`, `landscape-`, `shutterstock`, `istock`, `unsplash`, a UUID name, or a competitor or other country in the name). Ask where it came from before merging.
+- If no real photo exists for a section, use a plain design (color, icon or text) and tell Hanu; do not fill the gap with stock or AI.
+- Name new photos after what they show (e.g. `real-jw-marriott-drone-glass.webp`), WebP, under ~400 KB, with alt text that describes the real job.
 - Phone number visible near the top of key pages; one main call to action per section.
